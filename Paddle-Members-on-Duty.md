@@ -7,3 +7,14 @@ Paddle development members take turns being responsible from **9:00 am** to **7:
 * Wednesday：gangliao (liaogang)
 * Thursday：luotao1 (luotao)
 * Friday: backyes (wangyanfei)
+
+Once an issue or PR comes in, the member on duty should assign it to a team member in 15 minutes.
+
+Once a member is assigned to an issue, s/he should give the first comment in 30 minutes.
+
+Once a member is assigned to a PR, s/he should give the first comment in 3 hours.
+
+Each PR should be assigned to 1 or 2 reviewers.
+
+It is recommended that each issue is assigned to 1 or 2 reviewers.
+
