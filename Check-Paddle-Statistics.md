@@ -15,3 +15,5 @@ https://hub.docker.com/v2/repositories/paddledev/paddle/
    ```
 curl -u wangkuiyi --header 'Accept: application/vnd.github.spiderman-preview' https://api.github.com/repos/baidu/Paddle/traffic/clones
    ```
+
+   For more details, please refer to Github Traffic API (in preview stage) [document](https://developer.github.com/v3/repos/traffic/).
