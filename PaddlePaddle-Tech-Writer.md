@@ -34,3 +34,7 @@
 * 『PaddlePaddle Tech Writer』是由热爱深度学习、并愿为中国深度学习开源平台贡献自己力量的伙伴们组成。
 * 『PaddlePaddle Tech Writer Group』主要负责文档的多语言化（Translated）、教程撰写（Tutorial）、设计有趣的深度学习示例（Interesting examples）。
 * 如果您擅长上述任何一项，非常期待您的加入>[加入我们](https://github.com/PaddlePaddle/Paddle/issues/787)
+
+
+***
+###[如何在Github上提交我的任务？](https://github.com/dayhaha/Paddle/wiki/Github:-how-to-fork-and-create-pull-request)
