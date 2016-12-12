@@ -19,15 +19,15 @@
 ***
 ## 感谢全体贡献者
 * [@livc](https://github.com/livc)
-* @CrossLee1
-* @maurise-yq-hu
-* @StrangerG
-* @water1981
-* @dayhaha
+* [@CrossLee1](https://github.com/CrossLee1)
+* [@maurise-yq-hu](https://github.com/maurise-yq-hu)
+* [@StrangerG](https://github.com/StrangerG)
+* [@water1981](https://github.com/water1981)
+* [@dayhaha](https://github.com/dayhaha)
 
 ***
 ## 当前校对人员
-* @zhangjcqq
+* [@zhangjcqq](https://github.com/zhangjcqq)
 
 ***
 ## 关于：PaddlePaddle Tech Writer
@@ -39,5 +39,4 @@
 ***
 FAQ
 * [如何在Github上提交我的任务？](https://github.com/dayhaha/Paddle/wiki/Github:-how-to-fork-and-create-pull-request) @dayhaha
-
 
