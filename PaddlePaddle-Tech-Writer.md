@@ -37,7 +37,7 @@
 
 
 ***
-####[如何在Github上提交我的任务？](https://github.com/dayhaha/Paddle/wiki/Github:-how-to-fork-and-create-pull-request)
-
+FAQ
+* [如何在Github上提交我的任务？](https://github.com/dayhaha/Paddle/wiki/Github:-how-to-fork-and-create-pull-request) @dayhaha
 
 
