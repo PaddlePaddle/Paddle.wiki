@@ -18,7 +18,7 @@
 
 ***
 ## 感谢全体贡献者
-* @livc
+* [@livc](https://github.com/livc)
 * @CrossLee1
 * @maurise-yq-hu
 * @StrangerG
