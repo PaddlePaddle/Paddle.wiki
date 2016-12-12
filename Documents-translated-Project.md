@@ -1,4 +1,4 @@
-
+<body style="font-size: 12px;">
 ### 当前汉化进度
 [Milestone:Documents translated into Chinese] (https://github.com/PaddlePaddle/Paddle/milestone/5)
 
@@ -11,3 +11,4 @@
 | 	demo/embedding_model	| 	@water1981	| 		| 	进行中	| 	未开始	| 		| 
 | 	demo/recommendation	| 	@dayhaha	| 		| 	进行中	| 	未开始	| 		| 
 
+</body>
