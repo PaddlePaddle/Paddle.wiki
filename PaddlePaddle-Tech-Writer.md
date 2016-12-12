@@ -25,6 +25,7 @@
 * [@StrangerG](https://github.com/StrangerG)
 * [@water1981](https://github.com/water1981)
 * [@dayhaha](https://github.com/dayhaha)
+* [@jiangfeng](https://github.com/jiangfeng) 
 
 ***
 ## 当前校对人员
