@@ -4,11 +4,11 @@
 
 | 	章节	| 	译者	| 	校对	| 	翻译进度	| 	校对进度	| 
 | 	-------------	| 	:-------------	| 	:------------	| 	:------------	| 	:------------	| 
-| 	demo/semantic_role_labeling	| 	@livc	| 	@zhangjcqq	| 	已完成	| 	已完成	| 
-| 	demo/imagenet model 	| 	@CrossLee1	| 		| 	已完成	| 	进行中	| 
+| 	demo/semantic_role_labeling	| 	@livc	| 	@zhangjcqq	| 	**已完成**	| 	**已完成**	| 
+| 	demo/imagenet model 	| 	@CrossLee1	| 		| 	**已完成**	| 	进行中	| 
 | 	demo/image classification	| 	@maurise-yq-hu	| 		| 	进行中	| 	未开始	| 
 | 	demo/text generation	| 	@StrangerG	| 		| 	进行中	| 	未开始	| 
-| 	demo/embedding_model	| 	@water1981	| 		| 	已完成	| 	进行中	| 
+| 	demo/embedding_model	| 	@water1981	| 		| 	**已完成**	| 	进行中	| 
 | 	demo/recommendation	| 	@dayhaha	| 		| 	进行中	| 	未开始	| 
 *注:每一章都关联到若干小节，所以翻译者可以不只一人，进行中的翻译也可以继续添加翻译者。 我们非常缺有经验的校对人员，如有意加入，请[联系我们](https://github.com/PaddlePaddle/Paddle/issues/787)，感谢大家对PaddlePaddle开源工作的支持与帮助。
 
