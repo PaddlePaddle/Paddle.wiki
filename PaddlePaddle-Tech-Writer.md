@@ -17,7 +17,7 @@
 ## 待认领任务
 待更新
 
-### 感谢全体贡献者(持续更新)
+## 感谢全体贡献者(持续更新)
 * @livc
 * @CrossLee1
 * @maurise-yq-hu
@@ -25,7 +25,7 @@
 * @water1981
 * @dayhaha
 
-### 当前校对人员(持续更新)
+## 当前校对人员(持续更新)
 * @zhangjcqq
 
 ## 关于：PaddlePaddle Tech Writer
