@@ -2,7 +2,7 @@
 ## 当前汉化任务&进度
 [Milestone:Documents translated into Chinese] (https://github.com/PaddlePaddle/Paddle/milestone/5)
 
-| 	章节	| 	译者	中文全名	| 	校对	| 	翻译进度	| 	校对进度	| 
+| 	章节	| 	译者		| 	校对	| 	翻译进度	| 	校对进度	| 
 | 	-------------	| 	:-------------		| 	:------------	| 	:------------	| 	:------------	| 
 | 	demo/semantic_role_labeling	| 	@livc		| 	@zhangjcqq	| 	done	| 	done	| 
 | 	demo/imagenet model 	| 	@CrossLee1		| 		| 	done	| 	进行中	| 
