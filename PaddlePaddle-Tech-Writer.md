@@ -10,7 +10,7 @@
 | 	demo/text generation	| 	@StrangerG	| 		| 	进行中	| 	未开始	| 
 | 	demo/embedding_model	| 	@water1981	| 		| 	done	| 	进行中	| 
 | 	demo/recommendation	| 	@dayhaha	| 		| 	进行中	| 	未开始	| 
-| 	about	| 	@jiangfeng	| 		| 	未开始	| 	未开始	| 
+| 	about	| 	@jiangfeng	| 		| 	进行中	| 	进行中	| 
 | 	howto/contribute_to_paddle	| 	@livc	| 		| 	done	| 	未开始	| 
 | 	howto/RNN Configuration	| 	@livc	| 		| 	进行中	| 	未开始	| 
 | 	howto/cmd_parameter	| 	待认领	| 		| 	未开始	| 	未开始	| 
