@@ -10,7 +10,8 @@
 ***
 ## 感谢Tutorial贡献者
 * [@wangyang59](https://github.com/wangyang59)
-
+* [@Zrachel](https://github.com/Zrachel)
+	
 ***
 ## 关于：PaddlePaddle Tech Writer
 * 『PaddlePaddle Tech Writer』是由热爱深度学习、并愿为中国深度学习开源平台贡献自己力量的伙伴们组成。
