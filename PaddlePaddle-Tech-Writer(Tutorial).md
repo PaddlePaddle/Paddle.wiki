@@ -2,7 +2,8 @@
 
 | 	章节	| 	作者	| 	教程进度	| 	review进度	| 
 | 	-------------	| 	:-------------	| 	:------------	| 	:------------	| 
-| 	demo/Gan	| 	@wangyang59	| 	未开始	| 	未开始	| 
+| 	demo/Gan	| 	@wangyang59	| 	进行中	| 	未开始	| 
+| 	demo/sequence_tagging	| 	@Zrachel	| 	进行中	| 	未开始	| 
 ## 待认领任务
 待更新
 
