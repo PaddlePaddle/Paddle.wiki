@@ -30,10 +30,12 @@
 * [@jiangfeng](https://github.com/jiangfeng) 
 * [@yebie](https://github.com/yebie)
 * [@zzsu](https://github.com/zzsu)
+
 ***
 ## 当前校对人员
 * [@zhangjcqq](https://github.com/zhangjcqq)
 * [@qingqing01](https://github.com/qingqing01)
+
 ***
 ## 关于：PaddlePaddle Tech Writer
 * 『PaddlePaddle Tech Writer』是由热爱深度学习、并愿为中国深度学习开源平台贡献自己力量的伙伴们组成。
