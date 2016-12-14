@@ -4,6 +4,7 @@
 | 	-------------	| 	:-------------	| 	:------------	| 	:------------	| 
 | 	demo/Gan	| 	@wangyang59	| 	进行中	| 	未开始	| 
 | 	demo/sequence_tagging	| 	@Zrachel	| 	进行中	| 	未开始	| 
+| 	demo/mnist| 	@dayhaha| 	进行中	| 	未开始	| 
 ## 待认领任务
 待更新
 
@@ -11,6 +12,7 @@
 ## 感谢Tutorial贡献者
 * [@wangyang59](https://github.com/wangyang59)
 * [@Zrachel](https://github.com/Zrachel)
+* [@dayhaha](https://github.com/dayhaha)
 	
 ***
 ## 关于：PaddlePaddle Tech Writer
