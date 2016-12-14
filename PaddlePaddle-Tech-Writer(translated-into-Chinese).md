@@ -20,10 +20,6 @@
 *注:每一章都关联到若干小节，所以翻译者可以不只一人，进行中的翻译也可以继续添加翻译者。 我们非常缺有经验的校对人员，如有意加入，请[联系我们](https://github.com/PaddlePaddle/Paddle/issues/787)，感谢大家对PaddlePaddle开源工作的支持与帮助。
 
 ***
-## 待认领任务
-待更新
-
-***
 ## 感谢全体贡献者
 * [@livc](https://github.com/livc)
 * [@CrossLee1](https://github.com/CrossLee1)
