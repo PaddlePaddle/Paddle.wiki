@@ -6,15 +6,15 @@
 | 	-------------	| 	:-------------	| 	:------------	| 	:------------	| 	:------------	| 
 | 	demo/semantic_role_labeling	| 	@livc	| 	@zhangjcqq	| 	done	| 	done	| 
 | 	demo/imagenet_model 	| 	@CrossLee1	| 	@qingqing01	| 	done	| 	done	| 
-| 	demo/image_classification	| 	@maurise-yq-hu	| 		| 	进行中	| 	未开始	| 
-| 	demo/text_generation	| 	@StrangerG	| 		| 	进行中	| 	未开始	| 
-| 	demo/embedding_model	| 	@water1981	| 		| 	done	| 	进行中	| 
-| 	demo/recommendation	| 	@dayhaha	| 		| 	done	| 	未开始	| 
-| 	about	| 	@jiangfeng	| 		| 	进行中	| 	进行中	| 
-| 	howto/contribute_to_paddle	| 	@livc	| 		| 	done	| 	未开始	| 
-| 	howto/RNN_Configuration	| 	@livc	| 		| 	进行中	| 	未开始	| 
+| 	demo/image_classification	| 	@maurise-yq-hu	| @qingqing01	| 	done	| 	未开始	| 
+| 	demo/text_generation	| 	@StrangerG	| @Zrachel	| 	done	| 	未开始	| 
+| 	demo/embedding_model	| 	@water1981	| @lcy-seso	| 	done	| 	进行中	| 
+| 	demo/recommendation	| 	@dayhaha	| @reyoung	| 	done	| 	未开始	| 
+| 	about	| 	@jiangfeng	| @gangliao	| 	done	| 	进行中	| 
+| 	howto/contribute_to_paddle	| 	@livc	| @gangliao	| 	done	| 	未开始	| 
+| 	howto/RNN_Configuration	| 	@livc	| @Zrachel	| 	done	| 	进行中	| 
 | 	howto/cmd_parameter	| 	@CrossLee1	| 		| 	进行中	| 	未开始	| 
-| 	howto/gpu_profiling	| 	@yebie	| 		| 	进行中	| 	未开始	| 
+| 	howto/gpu_profiling	| 	@yebie	| @gangliao	| 	done	| 	未开始	| 
 | 	howto/new_layer 	| 	@zzsu	| 		| 	进行中	| 	未开始	| 
 | 	howto/cluster_train 	| 	@livc	| 		| 	进行中	| 	未开始	| 
 *注:每一章都关联到若干小节，所以翻译者可以不只一人，进行中的翻译也可以继续添加翻译者。 我们非常缺有经验的校对人员，如有意加入，请[联系我们](https://github.com/PaddlePaddle/Paddle/issues/787)，感谢大家对PaddlePaddle开源工作的支持与帮助。
@@ -38,6 +38,7 @@
 * [@Zrachel](https://github.com/Zrachel)
 * [@gangliao](https://github.com/gangliao)
 * [@lcy-seso](https://github.com/lcy-seso)
+* [@reyoung](https://github.com/reyoung)
 
 
 ***
