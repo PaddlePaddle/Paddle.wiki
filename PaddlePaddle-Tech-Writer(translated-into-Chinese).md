@@ -9,7 +9,7 @@
 | 	demo/image_classification	| 	@maurise-yq-hu	| 		| 	进行中	| 	未开始	| 
 | 	demo/text_generation	| 	@StrangerG	| 		| 	进行中	| 	未开始	| 
 | 	demo/embedding_model	| 	@water1981	| 		| 	done	| 	进行中	| 
-| 	demo/recommendation	| 	@dayhaha	| 		| 	进行中	| 	未开始	| 
+| 	demo/recommendation	| 	@dayhaha	| 		| 	done	| 	未开始	| 
 | 	about	| 	@jiangfeng	| 		| 	进行中	| 	进行中	| 
 | 	howto/contribute_to_paddle	| 	@livc	| 		| 	done	| 	未开始	| 
 | 	howto/RNN_Configuration	| 	@livc	| 		| 	进行中	| 	未开始	| 
