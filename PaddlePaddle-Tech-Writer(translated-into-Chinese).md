@@ -35,6 +35,7 @@
 ## 当前校对人员
 * [@zhangjcqq](https://github.com/zhangjcqq)
 * [@qingqing01](https://github.com/qingqing01)
+* [@Zrachel](https://github.com/Zrachel)
 
 ***
 ## 关于：PaddlePaddle Tech Writer
