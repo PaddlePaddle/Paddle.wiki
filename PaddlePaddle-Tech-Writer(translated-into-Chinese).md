@@ -36,6 +36,9 @@
 * [@zhangjcqq](https://github.com/zhangjcqq)
 * [@qingqing01](https://github.com/qingqing01)
 * [@Zrachel](https://github.com/Zrachel)
+* [@gangliao](https://github.com/gangliao)
+* [@lcy-seso](https://github.com/lcy-seso)
+
 
 ***
 ## 关于：PaddlePaddle Tech Writer
