@@ -6,14 +6,14 @@
 | 	-------------	| 	:-------------	| 	:------------	| 	:------------	| 	:------------	| 
 | 	demo/semantic_role_labeling	| 	@livc	| 	@zhangjcqq	| 	done	| 	done	| 
 | 	demo/imagenet_model 	| 	@CrossLee1	| 	@qingqing01	| 	done	| 	done	| 
-| 	demo/image_classification	| 	@maurise-yq-hu	| @qingqing01	| 	done	| 	未开始	| 
-| 	demo/text_generation	| 	@StrangerG	| @Zrachel	| 	done	| 	未开始	| 
+| 	demo/image_classification	| 	@maurise-yq-hu	| @qingqing01	| 	done	| 	done	| 
+| 	demo/text_generation	| 	@StrangerG	| @Zrachel	| 	done	| 	done| 
 | 	demo/embedding_model	| 	@water1981	| @lcy-seso	| 	done	| 	进行中	| 
-| 	demo/recommendation	| 	@dayhaha	| @reyoung	| 	done	| 	未开始	| 
+| 	demo/recommendation	| 	@dayhaha	| @reyoung	| 	done	| 	done	| 
 | 	about	| 	@jiangfeng	| @gangliao	| 	done	| 	done	| 
 | 	howto/contribute_to_paddle	| 	@livc	| @gangliao	| 	done	| 	done	| 
-| 	howto/RNN_Configuration	| 	@livc	| @Zrachel	| 	done	| 	进行中	| 
-| 	howto/cmd_parameter	| 	@CrossLee1	| 		| 	进行中	| 	未开始	| 
+| 	howto/RNN_Configuration	| 	@livc	| @Zrachel	| 	done	| 	done	| 
+| 	howto/cmd_parameter	| 	@CrossLee1	| 		| 	done| 	done	| 
 | 	howto/gpu_profiling	| 	@yebie	| @gangliao	| 	done	| 	done	| 
 | 	howto/new_layer 	| 	@zzsu	| 		| 	进行中	| 	未开始	| 
 | 	howto/cluster_train 	| 	@livc	| @backyes 	| 	done	| 	done	| 
