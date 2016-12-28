@@ -13,7 +13,7 @@
 | 	about	| 	@jiangfeng	| @gangliao	| 	done	| 	done	| 
 | 	howto/contribute_to_paddle	| 	@livc	| @gangliao	| 	done	| 	done	| 
 | 	howto/RNN_Configuration	| 	@livc	| @Zrachel	| 	done	| 	done	| 
-| 	howto/cmd_parameter	| 	@CrossLee1	| 		| 	done| 	done	| 
+| 	howto/cmd_parameter	| 	@CrossLee1	| @qingqing01			| 	done| 	done	| 
 | 	howto/gpu_profiling	| 	@yebie	| @gangliao	| 	done	| 	done	| 
 | 	howto/new_layer 	| 	@zzsu	| 		| 	进行中	| 	未开始	| 
 | 	howto/cluster_train 	| 	@livc	| @backyes 	| 	done	| 	done	| 
