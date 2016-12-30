@@ -8,7 +8,7 @@
 | 	demo/imagenet_model 	| 	@CrossLee1	| 	@qingqing01	| 	done	| 	done	| 
 | 	demo/image_classification	| 	@maurise-yq-hu	| @qingqing01	| 	done	| 	done	| 
 | 	demo/text_generation	| 	@StrangerG	| @Zrachel	| 	done	| 	done| 
-| 	demo/embedding_model	| 	@water1981	| @lcy-seso	| 	done	| 	进行中	| 
+| 	demo/embedding_model	| 	@water1981	| @lcy-seso	| 	done	| 	done| 
 | 	demo/recommendation	| 	@dayhaha	| @reyoung	| 	done	| 	done	| 
 | 	about	| 	@jiangfeng	| @gangliao	| 	done	| 	done	| 
 | 	howto/contribute_to_paddle	| 	@livc	| @gangliao	| 	done	| 	done	| 
