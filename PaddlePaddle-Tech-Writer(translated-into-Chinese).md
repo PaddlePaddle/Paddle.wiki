@@ -39,7 +39,9 @@
 * [@gangliao](https://github.com/gangliao)
 * [@lcy-seso](https://github.com/lcy-seso)
 * [@reyoung](https://github.com/reyoung)
-
+* [@Xreki](https://github.com/Xreki)
+* [@wangkuiyi](https://github.com/wangkuiyi)
+* [@backyes](https://github.com/backyes)
 
 ***
 ## 关于：PaddlePaddle Tech Writer
