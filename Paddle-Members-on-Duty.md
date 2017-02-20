@@ -2,11 +2,19 @@ If you have any issues or pull requests, please feel free to contact us.
 
 Paddle development members take shift being responsible from **9:00 am** to **7:00 pm** (China Standard Time, UTC +8) on weekdays.
 
-* Monday: qingqing01 (dangqingqing), hedaoyuan (hedaoyuan)
-* Tuesday：reyoung (yuyang)
-* Wednesday：gangliao (liaogang)
-* Thursday：luotao1 (luotao)
-* Friday: backyes (wangyanfei)
+```text
+duty:
+  tue:
+    - liaogang@baidu.com
+  mon:
+    - luotao02@baidu.com
+  wed:
+    - hedaoyuan@baidu.com
+  thurs:
+    - dangqingqing@baidu.com
+  fri:
+    - yuyang18@baidu.com
+```
 
 Some Points:
 * Once an issue or PR comes in, the member on duty should assign it to a team member in 15 minutes.
