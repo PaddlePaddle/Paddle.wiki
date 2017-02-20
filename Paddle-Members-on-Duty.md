@@ -4,15 +4,15 @@ Paddle development members take shift being responsible from **9:00 am** to **7:
 
 ```YAML
 mon:
-  - luotao02@baidu.com  
+  - Luotao 
 tue:
-  - liaogang@baidu.com
+  - Gangliao
 wed:
-  - hedaoyuan@baidu.com
+  - Hedaoyuan
 thurs:
-  - dangqingqing@baidu.com
+  - Qingqing01(dang qingqing)
 fri:
-  - yuyang18@baidu.com
+  - reyoung (Yu Yang)
 ```
 
 Some Points:
