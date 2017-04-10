@@ -52,17 +52,17 @@ docker top $CONTAINER_ID # display the running processes of a container
 ```
 We get:
 ```text
-UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
-root                16205               16188               0                   15:45               ?                   00:00:00            nginx: master process nginx -g daemon off;
-syslog              16243               16205               0                   15:45               ?                   00:00:00            nginx: worker process
+UID    PID    PPID    C    STIME    TTY    TIME      CMD
+root   16205  16188   0    15:45    ?      00:00:00  nginx: master process nginx -g daemon off;
+syslog 16243  16205   0    15:45    ?      00:00:00  nginx: worker process
 ```
 On your own linux system:
 ```bash
 ps aux|grep 16205|grep -v grep; ps aux|grep 16243|grep -v grep
 ```
 ```text
-root     16205  0.0  0.0  31876  5300 ?        Ss   15:45   0:00 nginx: master process nginx -g daemon off;
-syslog   16243  0.0  0.0  32264  2844 ?        S    15:45   0:00 nginx: worker process
+root     16205  0.0  0.0  31876  5300 ? Ss 15:45 0:00 nginx: master process nginx -g daemon off;
+syslog   16243  0.0  0.0  32264  2844 ? S  15:45 0:00 nginx: worker process
 ```
 
 More details: https://www.quora.com/What-is-the-overhead-to-have-docker-containers-Running-on-top-of-Vmware-and-hyper-v-hypervisors-hosts
@@ -76,12 +76,14 @@ docker images|grep alpine
 ```
 
 ```text
-alpine                          latest                         baa5d63471ea        5 months ago        4.8 MB
+alpine    latest    baa5d63471ea    5 months ago    4.8 MB
 ```
 
 And it's fully functional:
 ```bash
 docker run -it alpine /bin/sh  
 ```
+
+You can even just run a statically built binary on an empty image (called [scratch](https://hub.docker.com/_/scratch/)): http://blog.xebia.com/create-the-smallest-possible-docker-container/
 
 ## Isolated
