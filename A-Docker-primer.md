@@ -107,3 +107,17 @@ Isolated using namespace and cgroup.
 - user: private UID, GID
 
 More info: https://www.slideshare.net/jpetazzo/anatomy-of-a-container-namespaces-cgroups-some-filesystem-magic-linuxcon, https://www.slideshare.net/jpetazzo/introduction-docker-linux-containers-lxc
+
+## nvidia-docker
+
+Run PaddlePaddle with GPU support requires:
+- nvidia driver
+- CUDA
+- CUDNN
+
+CUDA and CUDNN is packaged inside docker image ([see here](https://github.com/PaddlePaddle/Paddle/blob/develop/Dockerfile#L3)). They don’t have to be installed inside host machine.
+nvidia driver contains the kernel object (ko) and the shared library (so). The ko is already loaded into host kernel. Userspace binary inside the container will need the so file, and the so file needs to match the ko file’s version. It’s no possible to know host machine’s nvidia driver version when packaging docker image.
+
+[nvidia-docker](https://github.com/NVIDIA/nvidia-docker):
+- automatically mounts the correct so file into container.
+- automatically expose GPU devices (/dev/nvidia*) to container.
