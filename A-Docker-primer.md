@@ -87,3 +87,21 @@ docker run -it alpine /bin/sh
 You can even just run a statically built binary on an empty image (called [scratch](https://hub.docker.com/_/scratch/)): http://blog.xebia.com/create-the-smallest-possible-docker-container/
 
 ## Isolated
+
+Isolated using namespace and cgroup. More info: https://www.slideshare.net/jpetazzo/anatomy-of-a-container-namespaces-cgroups-some-filesystem-magic-linuxcon, https://www.slideshare.net/jpetazzo/introduction-docker-linux-containers-lxc
+
+### Cgroup: Resource Metering and Limiting
+
+- CPU
+- Memory
+- Block I/O
+- Network
+- Device node access control (`/dev/*`)
+
+### Namespace
+
+- Pid: process ID tree outside of container not visible
+- Net: private network stack: network interface, routing tables, iptables rules
+- Mnt: process can have their own root fs
+- IPC: own IPC message queues, shared memory
+- user: private UID, GID
