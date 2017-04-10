@@ -76,7 +76,7 @@ docker images|grep alpine
 ```
 
 ```text
-alpine    latest    baa5d63471ea    5 months ago    4.8 MB
+alpine    latest    baa5d63471ea    5 weeks ago    3.99 MB
 ```
 
 And it's fully functional:
