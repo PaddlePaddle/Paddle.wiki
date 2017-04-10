@@ -13,7 +13,7 @@
 @hedaoyuan
 - [ ] ”functions”
 - [ ] overview, Xu Wei (TF Fold, PyTorch, DyNet)
-- [ ] Go re-implementation
+- [ ] Go re-implementation @helinwang
 
 ### Kubernetes cluster
 @typhoonzero
