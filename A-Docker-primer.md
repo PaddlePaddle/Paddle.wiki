@@ -1,6 +1,6 @@
 # A Docker Primer
 
-> "[Docker](http://www.docker.io/) is a great tool for creating and managing **lightweight** **isolated** application environments, a.k.a. containers. Docker is a wonderful layer on top of **Linux containers (LXC)**. If you’re not familiar with Linux containers, the easiest way to think of them is like extremely lightweight VMs – they allow Linux operating systems to host other copies of Linux, safely sharing access to resources without the overhead of something like Xen or VirtualBox."
+> "[Docker](http://www.docker.io/) is a great tool for creating and managing **lightweight** **isolated** application environments, a.k.a. containers. Docker is a wonderful layer on top of Linux containers (LXC). If you’re not familiar with Linux containers, the easiest way to think of them is like extremely lightweight VMs – they allow Linux operating systems to host other copies of Linux, safely sharing access to resources without the overhead of something like Xen or VirtualBox."
 >
 > -- <cite> https://ochronus.com/docker-primer-django/ </cite>
 
@@ -88,7 +88,7 @@ You can even just run a statically built binary on an empty image (called [scrat
 
 ## Isolated
 
-Isolated using namespace and cgroup. More info: https://www.slideshare.net/jpetazzo/anatomy-of-a-container-namespaces-cgroups-some-filesystem-magic-linuxcon, https://www.slideshare.net/jpetazzo/introduction-docker-linux-containers-lxc
+Isolated using namespace and cgroup.
 
 ### Cgroup: Resource Metering and Limiting
 
@@ -105,3 +105,5 @@ Isolated using namespace and cgroup. More info: https://www.slideshare.net/jpeta
 - Mnt: process can have their own root fs
 - IPC: own IPC message queues, shared memory
 - user: private UID, GID
+
+More info: https://www.slideshare.net/jpetazzo/anatomy-of-a-container-namespaces-cgroups-some-filesystem-magic-linuxcon, https://www.slideshare.net/jpetazzo/introduction-docker-linux-containers-lxc
