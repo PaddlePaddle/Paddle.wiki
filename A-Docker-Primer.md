@@ -88,7 +88,7 @@ You can even just run a statically built binary on an empty image (called [scrat
 
 ## Isolated
 
-Isolated using namespace and cgroup.
+Isolation is achieved using namespace and cgroup.
 
 ### Cgroup: Resource Metering and Limiting
 
