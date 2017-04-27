@@ -3,16 +3,34 @@ If you have any issues or pull requests, please feel free to contact us.
 Paddle development members take shift being responsible from **9:00 am** to **7:00 pm** (China Standard Time, UTC +8) on weekdays.
 
 ```YAML
-mon:
-  - Luotao 
-tue:
-  - Gangliao
-wed:
-  - Hedaoyuan
-thurs:
-  - Qingqing01(dang qingqing)
-fri:
-  - reyoung (Yu Yang)
+duty:
+  mon:
+    - gongweibao
+    - luotao
+    - xushaoyong
+    - qijun
+    - wuyi
+  tue:
+    - caoying
+    - liaogang
+    - guosheng
+    - songchuanjiang
+    - lizhao
+  wed:
+    - hedaoyuan
+    - wanghaoshuang
+    - sunxinghai
+    - dongzhihong
+  thurs:
+    - dangqingqing
+    - chengxiaohua
+    - liuyibing
+    - liuyiqun
+  fri:
+    - yuyang
+    - fengjiayi
+    - yangyaming
+    - yanxu
 ```
 
 Some Points:
