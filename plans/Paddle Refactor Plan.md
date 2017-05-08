@@ -31,7 +31,7 @@ Vector         Matrix
 
 ## 解决办法
 
-将整个问题分为三部分解决。对于:
+将整个问题分为三部分解决:
 
 * protobuf ModelConfig的清理，会使用纯C++完成拓扑格式配置，并使用C API想第三方语言暴露拓扑结构配置方法，直接用第三方语言操纵拓扑结构，抛弃Protobuf中间层。实现方法如[PR #1665](https://github.com/PaddlePaddle/Paddle/pull/1665)描述。由: 于洋负责
 * 将`Layer`转换成无状态的`Function`调用。让Paddle从计算处开始，不区分`Parameter`与`Argument`。由: 何道远负责
