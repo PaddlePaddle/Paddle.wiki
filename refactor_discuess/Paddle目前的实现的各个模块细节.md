@@ -350,8 +350,8 @@ SequenceToBatch的步骤：
 假设一条Sequence含有2个word
 - 前向流程图如下：需要额外做2次input的scatterAgent，2次memory的Agent，和1次output的GatherAgent
 
-![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_forward.png)
+ <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_forward.png" width=500>
 
 - 后向流程图如下：需要额外做2次input的scatterAgent，和1次output的GatherAgent
 
-![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png)
+ <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png" width=500>
