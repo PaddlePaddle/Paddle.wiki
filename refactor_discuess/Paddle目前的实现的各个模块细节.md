@@ -185,6 +185,52 @@ IVectorPtr ids;
 ```
 对于Argument.ids这个对象。他是一个整数数组，在一些计算Cost的Layer中，他表示监督学习里，数据中实际的label值。而在Embedding相关的Layer中(TableProjection)，表示一句话中某一个词在词典中的偏移值(词ID)。
 
+# Layer
+
+Layer是Paddle中的一个基类，所有可以被用户使用配置的层，都继承自Layer。而Layer使用的了Argument做为输入和Parameter当做参数。Layer运行在**某一个**设备上，也就是Layer本身只是单线程的。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/81f841da12c385753e5536acef7c27e0/raw/2bcf96c1a7f7749b754a9fd95a83d388fcdaf2c9/layer_base.dot)
+
+Paddle中的Layer是一个基类，用户实现一个Layer的时候，实际上只需要实现`forward`和`backward`两个函数。而具体如何实现每一个层，Paddle中并没有具体要求。
+
+```cpp
+class Layer {
+public:
+  Argument output_;
+  std::vector<LayerPtr> inputs_;
+  std::vector<ParameterPtr> inputParams_;
+  ...
+};
+```
+
+实现Paddle的Forward和Backward函数时，将计算结果保存到`output_`变量中即可。而这一层的输入，使用`inputs_`变量来获取输入的层是哪些，在使用`inputs_[i]->output`来获得输入。而对应每一个输入的参数，使用`inputParams_`来获取。
+
+值得注意的是，Paddle将`Activation`和`dropout`看成Layer基类中的一个功能。并没有特殊的层去做Activation和dropout，而是activation和dropout是每一个Layer的属性。
+
+```cpp
+void backward(std::function<void(Parameter* )> callback);
+```
+
+同时，每一个层的Backward函数，并不仅仅计算完该参数的梯度，还增加了参数(Parameter)中的『更新计数』。当参数中的更新计数等于这个参数在拓扑结构的引用次数后，backward函数会通知调用者，某一个参数反向传播已经计算完成。
+
+Paddle中有一些特别的Layer和特别的实现需要讲解，他们是:
+
+* 我们目前使用`paddle::Function`来重构Layer的实现，进而优化Paddle的Layer包
+* **MixedLayer**: Paddle中实现基于OP和Projection的轻量级配置层
+* **Recurrent Group**: Paddle中实现自定义RNN功能的层。
+
+
+## 使用`paddle::Function`重构Layer
+
+之前说明，Layer中并没有规定用户使用什么方式实现这个Layer。只需要实现`forward`和`backward`两个函数，将计算结果保存在本地的`Argument`中即可。这有如下几个问题:
+
+* 有一些重复性质的代码。譬如输入输出合法性的检查、每一层输入输出形状的推到，将拍平了的Parameter从向量转换成实际使用的参数矩阵。
+* Layer是一个有状态的对象。即将每一个Layer的输出保存了本地作为一个data member。
+	* 这不方便全局对Layer输出的优化。譬如将所有Layer的输出统一申请内存，将部分Layer的输出从显存转移至内存，以便节约显存等等。
+* 区分了Argument和Parameter，即区分了层的输入和参数。但实际上，输入和参数在神经网络里都是一段内存，不应该有所区分。
+  * 实现NeuralArt比较困难。
+  * 有很多操作实现了很多遍。譬如MulOperator和MulProjection。
+  
 ### RNN模型计算
 
 特点：无padding，算的快。
@@ -216,4 +262,3 @@ SequenceToBatch的步骤：
 下面的动图表示reverse=False/True时，SequenceToBatch的步骤。
 
 ![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
-
