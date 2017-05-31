@@ -480,6 +480,16 @@ void backward(std::function<void(Parameter*)> callback) {
 
 ## MultiGradientMachine
 
+MultiGradientMachine是Paddle中实现多显卡多GPU训练的结构。MultiGradientMachine里面包括了多个NeuralNetwork实例，每一个实例是用一个计算单元，或使用一个CPU核心，或使用一个GPU核心。而多CPU核心与多GPU核心的计算的并行，并不完全一致。
+
+
+* 对于多个CPU核心来说，他们都可以访问同一段内存。所以参数分发不是问题。对于梯度聚合来说，只需要在不同线程使用各自的梯度内存，然后再使用多线程加到主线程的梯度上即可。
+* 对于多GPU来说，参数的分发和聚合比较复杂。Paddle自己实现了环形通信过程。即不同的参数具有不同的主卡。在参数分发时，由主卡向他的邻居分发参数，再由他的邻居向他邻居的邻居分发参数。在梯度聚合时，想它最远距离的邻居发送梯度给他的邻居，进而依次发送到自己。
+
+
+## ParallelNerualNetwork
+
+ParallelNerualNetwork在Paddle中实现了模型并行。模型并行，即拓扑结构的不同部分在不同的设备上运行。在Paddle实现中，对不同设备开启了一个计算线程，而在这个线程中，获得输入数据时会进行跨设备的通信。当某一个计算线程的输入数据完整后，开始这一计算线程的计算。当计算完成后，通知下一个设备的线程继续计算。
 
 # ParameterUpdater
 
