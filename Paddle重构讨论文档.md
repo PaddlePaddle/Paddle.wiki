@@ -1,5 +1,3 @@
-# Paddle重构讨论文档
-
 ## Paddle的现状
 
 TBD
