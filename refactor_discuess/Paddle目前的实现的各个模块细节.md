@@ -355,3 +355,15 @@ SequenceToBatch的步骤：
 - 后向流程图如下：需要额外做2次input的scatterAgent，和1次output的GatherAgent
 
  <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png" width=500>
+
+### beam search代码
+
+待补充
+
+## RecurrentGradientMachine重构
+[RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h)和[RecurrentGradientMachine.cpp](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.cpp)是`recurrent_group`实现的C++代码，目前存在的问题如下，希望重构后能解决：
+1. 这部分代码相比其他的layer来说，非常复杂且难以看懂，缺乏总体的设计文档。
+2. `recurrent_group`**很难扩展到更加灵活的RNN结构**。
+   - 之前增加的双层RNN相关代码，是嵌在`RecurrentGradientMachine.cpp`的各个函数中，写起来和调试起来都比较费劲。
+   - 虽然有[recurrent_group的约定文档](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/deep_model/rnn/recurrent_group_cn.md#双层rnn的使用)，但还是特别饶和晕。
+3. `beam search`有一些自定义的剪枝方法，包括`BeamSearchControlCallbacks`、`BeamSearchStatisticsCallbacks`等class。这些方法是用于特定业务，使用场景少，且一直没有文档或示例，理解和维护代码起来很困难。是删掉还是维护文档？
