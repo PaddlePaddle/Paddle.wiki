@@ -50,6 +50,23 @@ Current [CI DashBoard](http://172.19.32.20:8111/)
 # login Password: dev-paddle
 ```
 
+### Projects in CI
+
+Currently, we have three projects in TeamCity CI system.
+
+1. PaddlePaddle CPU and GPU Docker Images
+
+    If new pull requests are merged into develop branch of PaddlePaddle, TeamCity will detect and build new PaddlePaddle images for both CPU and GPU. Then, they will be pushed into Docker Hub automatically.
+
+2. PaddlePaddle GPU Unit Test
+
+    If new pull requests are merged into develop branch of PaddlePaddle, TeamCity will pull the latest PaddlePaddle GPU image and run unit test to validate the modification. Most of pull requests are
+    irrelevant to GPU, thus GPU Unit Test is triggered per hour by TeamCity.
+
+3. PaddlePaddle Book CPU and GPU Docker Images
+
+    If new pull requests are merged into develop branch of PaddlePaddle Book, TeamCity will detect and build new PaddlePaddle Book images for both CPU and GPU. Then, they will be pushed into Docker Hub automatically.
+
 ## Reference
 
 1. TeamCity vs Jenkins for Continuous Integration, https://www.upguard.com/articles/teamcity-vs.-jenkins-for-continuous-integration
