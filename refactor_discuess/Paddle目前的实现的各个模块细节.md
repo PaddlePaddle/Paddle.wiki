@@ -231,7 +231,39 @@ Paddle中有一些特别的Layer和特别的实现需要讲解，他们是:
   * 实现NeuralArt比较困难。
   * 有很多操作实现了很多遍。譬如MulOperator和MulProjection。
 
-  
+在当前的重构过程中，我们正在使用`paddle::Function`来实现Paddle的`forward`与`backward`函数。`paddle::Function`是一个无状态的函数，他的模块图如下图所示:
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/49abce22c7e82ce4f3329e7b6750d958/raw/c58cc6f750334cb5bf688d914f40bc4be0d5cc4c/function.dot)
+
+Function的输入和输出都是`BufferArgs`类型，而BufferArgs类型实际上是`BufferArg`的数组。`BufferArg`直接由`Parameter`和`Argument`转换二来，并在本地没有记录计算状态。这修正了`paddle::Layer`中的问题。
+
+并且使用`Function`类型，可以对层的输入和输出合法性进行统一的检查，预估计算某一个函数需要的`flops`等等。给了Layer的一种同一实现的方式。
+
+在使用`paddle::Function`重构的Layer中，`forward`函数与`backward`函数，分别由若干个`paddle::Function`组成。在forward和backward的过程中，依次调用对应的函数。
+
+## Paddle中的细粒度层--MixedLayer
+
+Paddle整体是一个基于Layer配置的神经网络框架。为了支持更细粒度的神经网络配置，支持配置op和projection，Paddle提供了MixedLayer。
+
+MixedLayer和其他Layer不同，使用的输入类型不直接是其他Layer本身，而是其他Layer的projection或者operation。其他Layer的projection和operation的结果依次相加到MixedLayer的输出中。其中:
+
+* Projection是指含有参数的一种变换，Projection中的参数是可学习的。
+* Operation是没有参数的变换，他的输入为两个Layer的输出。Operation表示某两个Layer直接进行操作。
+
+使用方式如下:
+
+```python
+with mixed_layer(size=200) as mix:
+  mix += table_projection(input=word_id)
+  mix += mul_operator(a=weight1, b=weight2)
+```
+
+而在MixedLayer实现的过程中，添加了两个轻量级类型`Projection`和`Operation`。他们也都有`forward`和`backward`函数。在MixedLayer中，forward与backward依次调用内部projections和operations的`forward`与`backward`函数即可。
+
+值得注意的是: 目前来看，直接提供一个细粒度的操作层远比提供一个特殊的Layer在这个特殊Layer中配置细粒度操作来的方便，直观。`Projection`和`Operation`理应在重构中去掉。
+
+
+
 
   
 # RNN模型计算
@@ -265,3 +297,61 @@ SequenceToBatch的步骤：
 下面的动图表示reverse=False/True时，SequenceToBatch的步骤。
 
 ![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
+
+## RecurrentGradientMachine
+`recurrent_group`是一种任意复杂的RNN单元，用户只需定义RNN在一个时间步内完成的计算，PaddlePaddle负责完成信息和误差在时间序列上的传播。
+
+### 变量介绍
+代码参见[RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h#L294)
+- `InFrameLines`/`OutFrameLines`：即`config_parser.py`的`in_links`和`out_links`
+  - `LinkName`：RNN Group展开后出现的层名
+  - `LayerName`：实际存在的层名
+- `memoryFrameLines`：即配置中的memory记忆单元
+  - `rootLayer`：memory的输入是外部网络中的layer
+  - `biasLayer`：memory的输入是设定的某个值，如0
+  - `bootLayer`：指rootLayer或者biaslayer
+- `frames_`：RNN Group展开后的frame集合
+  - 每个frame可看作一个子网络，包含Group中所有的Layer
+  - 以batch方式进行，frame的个数是序列的长度或subseq的个数
+
+### 计算思路
+
+- 总体思路：序列中的每个frame依次走过每个Layer，前一个frame走完Group中所有的Layer后，后一个frame再走，且后一个frame能引用前一个frame的若干输出(memory)
+- 前向计算思路：
+  1. 计算frames的长度设为N：`getSeqLengthAndStart`函数
+  1. 创建N个子网络： `resizeOrCreateFrames`函数
+  1. 创建InFrameLine的batchIndex（均相同）: `createInFrameInfo`函数
+  1. MemoryFrameLine如果有rootLayer，为其创建batchIndex（不一定相同）： `createMemoryFrameInfo`函数
+  1. 输出的序列格式和输入的一样：`copyIdAndSequenceInfo`函数 
+  1. 连接展开后各子网络间的`InFrameLine`/`OutFrameLine`/`MemoryFrameLine`
+  1. 记忆单元对初始的输入进行前向计算
+  1. 按展开后的Group，各frame依次进行前向计算
+- 后向计算思路：
+  1. 按展开后的Group，各frame依次进行反向计算
+  1. 记忆单元对初始的输入进行反向计算
+
+### AgentLayer
+
+共有六种：
+- `ScatterAgentLayer`/`SequenceScatterAgentLayer`：（拆分输入序列）
+  - Forward：取出当前Frame需要的input片段
+  - Backward：将每个Frame的梯度对应传回给input片段
+  - 区别：前者取一个word，后者取一个subseq
+- `AgentLayer`/`SequenceAgentLayer`:（拆分记忆序列）
+  - Forward: 取出当前Frame需要的memory片段，无Backward
+  - 区别：前者记忆num个word，后者记忆num个seq
+- `GatherAgentLayer`/`SequenceGatherAgentLayer`：（合并输出序列）
+  - Forward：将每个Frame计算出来的output合并成一个新的序列
+  - Backward：将新序列的梯度拆分给每个Frame的output
+  - 区别：前者拼接word，后者拼接subseq
+
+### Frame流程图
+
+假设一条Sequence含有2个word
+- 前向流程图如下：需要额外做2次input的scatterAgent，2次memory的Agent，和1次output的GatherAgent
+
+ <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_forward.png" width=500>
+
+- 后向流程图如下：需要额外做2次input的scatterAgent，和1次output的GatherAgent
+
+ <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png" width=500>
