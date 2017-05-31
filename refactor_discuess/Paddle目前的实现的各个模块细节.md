@@ -24,16 +24,16 @@ Paddle的整体模块如下图所示:
    * [Layer](#layer)
       * [使用paddle::Function重构Layer](#使用paddlefunction重构layer)
       * [Paddle中的细粒度层--MixedLayer](#paddle中的细粒度层--mixedlayer)
-      * [Recurrent Layer](#recurrent-layer)
-      * [RNN模型计算](#rnn模型计算)
-         * [RecurrentGradientMachine](#recurrentgradientmachine)
-            * [变量介绍](#变量介绍)
-            * [计算思路](#计算思路)
-            * [AgentLayer](#agentlayer)
-            * [Frame流程图](#frame流程图)
-            * [beam search代码](#beam-search代码)
-         * [RecurrentGradientMachine重构](#recurrentgradientmachine重构)
+      * [RNN单元](#rnn单元)
+      * [Recurrent Layer Group](#recurrent-layer-group)
    * [GradientMachine](#gradientmachine)
+      * [RecurrentGradientMachine](#recurrentgradientmachine)
+         * [变量介绍](#变量介绍)
+         * [计算思路](#计算思路)
+         * [AgentLayer](#agentlayer)
+         * [Frame流程图](#frame流程图)
+         * [beam search代码](#beam-search代码)
+         * [重构想法](#重构想法)
    * [ParameterUpdater](#parameterupdater)
    * [Trainer](#trainer)
 
@@ -288,25 +288,8 @@ with mixed_layer(size=200) as mix:
 而在MixedLayer实现的过程中，添加了两个轻量级类型`Projection`和`Operation`。他们也都有`forward`和`backward`函数。在MixedLayer中，forward与backward依次调用内部projections和operations的`forward`与`backward`函数即可。
 
 值得注意的是: 目前来看，直接提供一个细粒度的操作层远比提供一个特殊的Layer在这个特殊Layer中配置细粒度操作来的方便，直观。`Projection`和`Operation`理应在重构中去掉。
-
-## Recurrent Layer
-
-Paddle实现了在RNN中，对所有的时间步，定义任意类型的子网络。但是在Paddle的上层中，并没有对RecurrentLayer本身有特殊的接口。即RecurrentLayer本身也是继承自Layer，也是表示神经网络中的一层。
-
-![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/7cc4fdffe8e55bb213227c0ca4e31330/raw/2705f494ff52a24c80c095eaddb215628c77f505/ReurrentLayerGlobal.dot)
-
-
-在RecurrentLayer中，维护了一个`NeuralNetwork`，也就是在RNN每个时间步中的具体操作。而对神经网络的输入，RecurrentLayer借助`ScatterAgentLayer`将输入按照每个时间步打散。对于RNN的输出，再借助于`GatherAgentLayer`按照将各个时间步的输出聚合成一个输出，传递给其他Layer。
-
-![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/9ed1c30a4203205084208d3a03ffe4f8/raw/beffa1baaa9385110717b0984ef4b468971365f2/rnn_global.dot)
-
-有`ScatterAgentLayer`和`GatherAgentLayer`可以针对每一个时间步，进行重复的操作。譬如，如上图所示，对于每一个时间步，均经过了同一个FC Layer。但是只有`ScatterAgentLayer`和`GatherAgentLayer`是不能实现RNN的，因为在不同时间步中，层与层之间是不能够通信的。而实现一个最简单的`Recurrent Layer`，需要跨时间步的通信。对于这种情况，Paddle使用了一种特殊的Layer完成，即『Memory』。
-
-![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/d044787254f7872000b4e2da8a7a6854/raw/d9d7e08dbcc9db6a4e0ded9201a81ee31958e957/rnn_global_mem.dot)
-
-Memory这个Layer可以跨越时间步，一些Layer可以将自己暂存到Memory中，而在下一个时间步中，将暂存在Memory的输出当做这个Layer的输入。
   
-## RNN模型计算
+## RNN单元
 
 特点：无padding，算的快。
 
@@ -338,10 +321,30 @@ SequenceToBatch的步骤：
 
 ![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
 
-### RecurrentGradientMachine
-`recurrent_group`是一种任意复杂的RNN单元，用户只需定义RNN在一个时间步内完成的计算，PaddlePaddle负责完成信息和误差在时间序列上的传播。
+注意：Paddle中的RNN计算都遵循如上并行实现的想法，不管是封装好的RNN模块，如LSTM、GRU等，还是可以灵活定义的Recurrent Layer Group。
 
-#### 变量介绍
+## Recurrent Layer Group
+
+Paddle实现了在RNN中，对所有的时间步，定义任意类型的子网络。用户只需定义RNN在一个时间步内完成的计算，PaddlePaddle负责完成信息和误差在时间序列上的传播。但是在Paddle的上层中，并没有对Recurrent Layer Group本身有特殊的接口。即本身也是继承自Layer，也是表示神经网络中的一层。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/7cc4fdffe8e55bb213227c0ca4e31330/raw/2705f494ff52a24c80c095eaddb215628c77f505/ReurrentLayerGlobal.dot)
+
+
+在Recurrent Layer Group中，维护了一个`NeuralNetwork`（在下面的`RecurrentGradientMachine`中详细介绍），也就是在RNN每个时间步中的具体操作。而对神经网络的输入，Recurrent Layer Group借助`ScatterAgentLayer`将输入按照每个时间步打散。对于RNN的输出，再借助于`GatherAgentLayer`按照将各个时间步的输出聚合成一个输出，传递给其他Layer。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/9ed1c30a4203205084208d3a03ffe4f8/raw/beffa1baaa9385110717b0984ef4b468971365f2/rnn_global.dot)
+
+有`ScatterAgentLayer`和`GatherAgentLayer`可以针对每一个时间步，进行重复的操作。譬如，如上图所示，对于每一个时间步，均经过了同一个FC Layer。但是只有`ScatterAgentLayer`和`GatherAgentLayer`是不能实现RNN的，因为在不同时间步中，层与层之间是不能够通信的。而实现一个最简单的`Recurrent Layer Group`，需要跨时间步的通信。对于这种情况，Paddle使用了一种特殊的Layer完成，即『Memory』。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/d044787254f7872000b4e2da8a7a6854/raw/d9d7e08dbcc9db6a4e0ded9201a81ee31958e957/rnn_global_mem.dot)
+
+Memory这个Layer可以跨越时间步，一些Layer可以将自己暂存到Memory中，而在下一个时间步中，将暂存在Memory的输出当做这个Layer的输入。
+
+# GradientMachine
+
+## RecurrentGradientMachine
+
+### 变量介绍
 代码参见[RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h#L294)
 - `InFrameLines`/`OutFrameLines`：即`config_parser.py`的`in_links`和`out_links`
   - `LinkName`：RNN Group展开后出现的层名
@@ -354,7 +357,7 @@ SequenceToBatch的步骤：
   - 每个frame可看作一个子网络，包含Group中所有的Layer
   - 以batch方式进行，frame的个数是序列的长度或subseq的个数
 
-#### 计算思路
+### 计算思路
 
 - 总体思路：序列中的每个frame依次走过每个Layer，前一个frame走完Group中所有的Layer后，后一个frame再走，且后一个frame能引用前一个frame的若干输出(memory)
 - 前向计算思路：
@@ -370,7 +373,7 @@ SequenceToBatch的步骤：
   1. 按展开后的Group，各frame依次进行反向计算
   1. 记忆单元对初始的输入进行反向计算
 
-#### AgentLayer
+### AgentLayer
 
 共有六种：
 - `ScatterAgentLayer`/`SequenceScatterAgentLayer`：（拆分输入序列）
@@ -385,7 +388,7 @@ SequenceToBatch的步骤：
   - Backward：将新序列的梯度拆分给每个Frame的output
   - 区别：前者拼接word，后者拼接subseq
 
-#### Frame流程图
+### Frame流程图
 
 假设一条Sequence含有2个word
 - 前向流程图如下：需要额外做2次input的scatterAgent，2次memory的Agent，和1次output的GatherAgent
@@ -396,18 +399,17 @@ SequenceToBatch的步骤：
 
  <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png" width=500>
 
-#### beam search代码
+### beam search代码
 
 待补充
 
-### RecurrentGradientMachine重构
+### 重构想法
 [RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h)和[RecurrentGradientMachine.cpp](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.cpp)是`recurrent_group`实现的C++代码，目前存在的问题如下，希望重构后能解决：
 1. 这部分代码相比其他的layer来说，非常复杂且难以看懂，缺乏总体的设计文档。
 2. `recurrent_group`**很难扩展到更加灵活的RNN结构**。
    - 之前增加的双层RNN相关代码，是嵌在`RecurrentGradientMachine.cpp`的各个函数中，写起来和调试起来都比较费劲。
    - 虽然有[recurrent_group的约定文档](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/deep_model/rnn/recurrent_group_cn.md#双层rnn的使用)，但还是特别饶和晕。
 3. `beam search`有一些自定义的剪枝方法，包括`BeamSearchControlCallbacks`、`BeamSearchStatisticsCallbacks`等class。这些方法是用于特定业务，使用场景少，且一直没有文档或示例，理解和维护代码起来很困难。是删掉还是维护文档？
-
 
 # GradientMachine
 
