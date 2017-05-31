@@ -190,10 +190,12 @@ IVectorPtr ids;
 特点：无padding，算的快。
 
 简单实现：sequence by sequence，需要27次计算
-![](./sequence_compute.png)
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/sequence_compute.png)
 
 **并行实现**：batch实现，只需7次计算
-![](./batch_compute.png)
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/batch_compute.png)
 
 - 原始输入数据结构
   - sequence matrix: [C1_s ... Cn_s | ...... | C1_t ... Cn_t]
@@ -212,5 +214,6 @@ SequenceToBatch的步骤：
   - batch中每个单元对应到sequence中每个时刻的索引向量
  
 下面的动图表示reverse=False/True时，SequenceToBatch的步骤。
-![](./Sequence2Batch.gif)
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
 
