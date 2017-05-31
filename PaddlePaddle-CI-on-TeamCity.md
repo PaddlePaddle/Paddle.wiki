@@ -6,6 +6,50 @@ Continuous Integration (CI) is one of the formative concepts, driven by a need t
 
 To reduce the burden of deploying and maintaining PaddlePaddle, we adopted a novel approach whereby we specifically built the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image.
 
+## Build Docker-based CI System
+
+### Launch TeamCity Server Instance
+
+Official TeamCity Server [Docker Image](https://hub.docker.com/r/jetbrains/teamcity-server/)
+
+Here, we launch a TeamCity server on `172.19.32.20` and expose port `8111` to enable visual configuration
+on local browser.
+
+Use the following command to start a container with TeamCity Server:
+
+```bash
+docker run -d --name teamcity-server-instance -p 8111:8111 -v ~/data/teamcity:/data/teamcity jetbrains/teamcity-server
+```
+
+Where `~/data/teamcity` is the host machine directory to serve as TeamCity Data Directory where TeamCity stores project settings and build results. Pass empty directory for the brand new start. When the mapping is not set, you will lose all the TeamCity settings on container shutdown.
+
+### Launch TeamCity Agent Instance
+
+Official TeamCity Agent [Docker Image](https://hub.docker.com/r/jetbrains/teamcity-agent/)
+
+You will need at least one TeamCity agent to run builds. TeamCity build agent connects to the TeamCity server and spawns the actual build processes.
+
+Use the following command to start a container with TeamCity agent running inside:
+
+```bash
+docker run -d --name teamcity-agent-instance -e SERVER_URL="http://172.19.32.20:8111" --privileged  -v /data/teamcity_agent/conf:/data/teamcity_agent/conf -v /var/run/docker.sock:/var/run/docker.sock -v /opt/buildagent/work:/opt/buildagent/work jetbrains/teamcity-agent
+```
+
+where `SERVER_URL="http://172.19.32.20:8111"` is full URL for TeamCity server, accessible by the agent.
+
+**NOTE:** Because we need to build the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image. The container should be run with `—privileged` flag to enable new Docker daemon running within your container.
+
+### PaddlePaddle CI DashBoard
+
+To login and monitor the status of tasks, simply click the following dashboard.
+
+Current [CI DashBoard](http://172.19.32.20:8111/)
+
+```bash
+# login Account: admin
+# login Password: dev-paddle
+```
+
 ## Reference
 
 1. TeamCity vs Jenkins for Continuous Integration, https://www.upguard.com/articles/teamcity-vs.-jenkins-for-continuous-integration
