@@ -297,3 +297,61 @@ SequenceToBatch的步骤：
 下面的动图表示reverse=False/True时，SequenceToBatch的步骤。
 
 ![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
+
+## RecurrentGradientMachine
+`recurrent_group`是一种任意复杂的RNN单元，用户只需定义RNN在一个时间步内完成的计算，PaddlePaddle负责完成信息和误差在时间序列上的传播。
+
+### 变量介绍
+代码参见[RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h#L294)
+- `InFrameLines`/`OutFrameLines`：即`config_parser.py`的`in_links`和`out_links`
+  - `LinkName`：RNN Group展开后出现的层名
+  - `LayerName`：实际存在的层名
+- `memoryFrameLines`：即配置中的memory记忆单元
+  - `rootLayer`：memory的输入是外部网络中的layer
+  - `biasLayer`：memory的输入是设定的某个值，如0
+  - `bootLayer`：指rootLayer或者biaslayer
+- `frames_`：RNN Group展开后的frame集合
+  - 每个frame可看作一个子网络，包含Group中所有的Layer
+  - 以batch方式进行，frame的个数是序列的长度或subseq的个数
+
+### 计算思路
+
+- 总体思路：序列中的每个frame依次走过每个Layer，前一个frame走完Group中所有的Layer后，后一个frame再走，且后一个frame能引用前一个frame的若干输出(memory)
+- 前向计算思路：
+  1. 计算frames的长度设为N：`getSeqLengthAndStart`函数
+  1. 创建N个子网络： `resizeOrCreateFrames`函数
+  1. 创建InFrameLine的batchIndex（均相同）: `createInFrameInfo`函数
+  1. MemoryFrameLine如果有rootLayer，为其创建batchIndex（不一定相同）： `createMemoryFrameInfo`函数
+  1. 输出的序列格式和输入的一样：`copyIdAndSequenceInfo`函数 
+  1. 连接展开后各子网络间的`InFrameLine`/`OutFrameLine`/`MemoryFrameLine`
+  1. 记忆单元对初始的输入进行前向计算
+  1. 按展开后的Group，各frame依次进行前向计算
+- 后向计算思路：
+  1. 按展开后的Group，各frame依次进行反向计算
+  1. 记忆单元对初始的输入进行反向计算
+
+### AgentLayer
+
+共有六种：
+- `ScatterAgentLayer`/`SequenceScatterAgentLayer`：（拆分输入序列）
+  - Forward：取出当前Frame需要的input片段
+  - Backward：将每个Frame的梯度对应传回给input片段
+  - 区别：前者取一个word，后者取一个subseq
+- `AgentLayer`/`SequenceAgentLayer`:（拆分记忆序列）
+  - Forward: 取出当前Frame需要的memory片段，无Backward
+  - 区别：前者记忆num个word，后者记忆num个seq
+- `GatherAgentLayer`/`SequenceGatherAgentLayer`：（合并输出序列）
+  - Forward：将每个Frame计算出来的output合并成一个新的序列
+  - Backward：将新序列的梯度拆分给每个Frame的output
+  - 区别：前者拼接word，后者拼接subseq
+
+### Frame流程图
+
+假设一条Sequence含有2个word
+- 前向流程图如下：需要额外做2次input的scatterAgent，2次memory的Agent，和1次output的GatherAgent
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_forward.png)
+
+- 后向流程图如下：需要额外做2次input的scatterAgent，和1次output的GatherAgent
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png)
