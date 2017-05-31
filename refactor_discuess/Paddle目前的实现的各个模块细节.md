@@ -10,6 +10,30 @@ Paddle的整体模块如下图所示:
 * ParameterUpdater将梯度优化到参数值上。
 * Trainer优化的拓扑结构是Python端的config_parser.py程序生成的。
 
+目录:
+
+   * [Math](#math)
+      * [MemoryHandle](#memoryhandle)
+      * [Matrix/Vector](#matrixvector)
+         * [BaseMatrixT](#basematrixt)
+         * [VectorT](#vectort)
+         * [Matrix](#matrix)
+   * [Parameter/Argument](#parameterargument)
+      * [Parameter](#parameter)
+      * [Argument](#argument)
+   * [Layer](#layer)
+      * [使用paddle::Function重构Layer](#使用paddlefunction重构layer)
+      * [Paddle中的细粒度层--MixedLayer](#paddle中的细粒度层--mixedlayer)
+      * [Recurrent Layer](#recurrent-layer)
+      * [RNN模型计算](#rnn模型计算)
+         * [RecurrentGradientMachine](#recurrentgradientmachine)
+            * [变量介绍](#变量介绍)
+            * [计算思路](#计算思路)
+            * [AgentLayer](#agentlayer)
+            * [Frame流程图](#frame流程图)
+            * [beam search代码](#beam-search代码)
+         * [RecurrentGradientMachine重构](#recurrentgradientmachine重构)
+
 
 # Math
 
