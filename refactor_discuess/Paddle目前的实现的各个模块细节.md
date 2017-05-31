@@ -115,3 +115,73 @@ Matrix支持的数据类型就比较简单，不像Vector支持float和int两种
 * CpuSparseMatrix: CPU稀疏类型矩阵。内部存储三段内存，两组整数数组和一组浮点数数组。CpuSparseMatrix支持两种稀疏表示方式，即CSR和CSC两种稀疏格式。具体参考[wiki](https://en.wikipedia.org/wiki/Sparse_matrix)。无论以何种方式表示稀疏矩阵，两个整数数组表示这个矩阵中哪一个元素非0，浮点数组表示这个非零元素的值。 稀疏矩阵可以不显示的设置稀疏元素值，即浮点数数组可以为NULL。如果为NULL则表示，非零值元素的值为1.
 * GpuSparseMatrix: 与CpuSparseMatrix类似，只是计算操作位于GPU设备中。
 * SparseRowMatrix: SparseRowMatrix是Paddle为了实现神经网络稀疏更新而特殊创造的Matrix。他往往是一个神经网络的参数矩阵。而这个参数矩阵并不包含全量的参数，而是只包含这个参数某些行的稀疏矩阵。但是，这个稀疏矩阵的粒度是行，即要么某一行全为0，要么某一行全有值。并且，使用连续的内存表示所有非稀疏的矩阵行，再加上一个`index`对象表示哪行是空。
+
+
+# Parameter/Argument
+
+Parameter和Arguments表示神经网络中所有的数据和参数。其中Parameter表示神经网络中层与层之间的连接参数，而Argument表示每一层的输入和输出。即Parameter表示下图中的黄色连线，而Argument表示下图中的的输入和输出(Input, Output)。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/e001be14baab551e52fa5457cee088c2/raw/a675f32e37f2a00d934d995b03425cded4712bc4/param_arg.dot)
+
+Parameter与Argument并不只保存了参数值，还同时保存了梯度，动量等信息。
+
+而Parameter/Argument与`Math`模块的关系为:
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/5438a0e148e94e59409cdb589f2df408/raw/82ab1b1ebfe230eea4f1e4aa11d02ee07a3518a7/param_arg_archi.dot)
+
+## Parameter
+
+Parameter是一个字典，他的Key是参数类型(值，梯度，还是动量？), Value是一个`Vector`。即Paddle中的参数值全部拍平了，是一个一维向量。简单的代码表示为:
+
+```cpp
+enum ParameterType {
+  PARAMETER_VALUE,
+  PARAMETER_GRADIENT,
+  PARAMETER_MOMENTUM,
+  ...
+};
+
+struct Parameter {
+  map<PrameterType, VectorPtr> buffers_;
+};
+```
+
+在Parameter类中，主要维护了如下功能:
+
+* 参数的创建和析构。
+* 参数的共享问题，稀疏问题。比如某一层的参数初始化的时候是稀疏的，或者可能被多个CPU线程所共享。
+* 参数初始化工作。
+* 参数的载入和保存。
+* 参数更新过程的计数器。譬如某一个参数在神经网络中使用了多次，需要维护一个计数器确定所有被使用的参数都已经有过更新。
+
+
+## Argument
+
+Argument类是Paddle中表示神经网络每一层输入和输出的参数。他主要包含了输入输出的值和梯度，时间序列信息。其他信息的用途，大部分为各个Layer实现时，每个Layer根据自身需要定义的用途。简单的实现代码如下:
+
+```cpp
+struct Argument {
+  MatrixPtr value;
+  MatrixPtr grad;
+  IVectorPtr sequenceStartPosition;
+  IVectorPtr subSequenceStartPosition;
+  ...
+};
+```
+
+* 输入值信息，value。Value一个神经网络某一层的某一个输入的值。他是一个二维矩阵，矩阵的高度为这一次输入中时间步的数量。如果这个输入不是一个时间序列(Sequence)，那么该矩阵高度，即为batch size。这个矩阵的宽即为全部的每一条数据。譬如输入数据是一个有3个RGB channel的图片，图片为28\*28像素。那么这个图片就很单纯的拍平了成一个向量传递给这个Layer。即矩阵宽度为 28\*28\*3。
+* 输入的梯度信息，grad。Grad是神经网络某一层的某一个输入的梯度。他是由使用该Argument的层，在反向传播的时候负责设置的。
+* sequenceStartPosition，序列数据中每一个条样本开始和结束的位置信息。这里保存了一个整数数组，这个数组是value矩阵的slices。例如sequenceStartPosition=[0, 7, 9, 13]，那么表示该输入有三个样本构成，第一个样本为value[0:7]，第二个样本为value[7:9]，第三个样本为value[9:13]
+* subSequenceStartPosition，子序列中每一个样本开始和结束的位置信息。子序列信息格式和sequenceStartPosition一致，只是反映的是子序列的信息。
+
+Argument中还有其他的一些项目，这些项目基本上会被某一些Layer使用，而实用的方法这些项目的含义和使用这个Argument的Layer有关。譬如
+
+```cpp
+struct Argument {
+...
+IVectorPtr ids;
+...
+};
+```
+对于Argument.ids这个对象。他是一个整数数组，在一些计算Cost的Layer中，他表示监督学习里，数据中实际的label值。而在Embedding相关的Layer中(TableProjection)，表示一句话中某一个词在词典中的偏移值(词ID)。
+
