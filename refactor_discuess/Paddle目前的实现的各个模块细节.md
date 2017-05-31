@@ -185,3 +185,32 @@ IVectorPtr ids;
 ```
 对于Argument.ids这个对象。他是一个整数数组，在一些计算Cost的Layer中，他表示监督学习里，数据中实际的label值。而在Embedding相关的Layer中(TableProjection)，表示一句话中某一个词在词典中的偏移值(词ID)。
 
+### RNN模型计算
+
+特点：无padding，算的快。
+
+简单实现：sequence by sequence，需要27次计算
+![](./sequence_compute.png)
+
+**并行实现**：batch实现，只需7次计算
+![](./batch_compute.png)
+
+- 原始输入数据结构
+  - sequence matrix: [C1_s ... Cn_s | ...... | C1_t ... Cn_t]
+  - Cn_s： 序列s的第n个时刻
+  - 包含多个不定长序列
+  - 每个序列在内存中连续存储
+- RNN计算的数据结构
+  - batch matrix: [C1_s ... C1_t | ...... | Cn_s ... Cn_t]
+  - 相同时刻在内存中连续存储
+  - C1_s ... C1_t：序列s到序列t的第一个时刻
+
+SequenceToBatch的步骤：
+- 计算每个序列长度并排序
+- 计算每个batch
+  - 每个batch数据的长度等于包含当前时刻的序列个数
+  - batch中每个单元对应到sequence中每个时刻的索引向量
+ 
+下面的动图表示reverse=False/True时，SequenceToBatch的步骤。
+![](./Sequence2Batch.gif)
+
