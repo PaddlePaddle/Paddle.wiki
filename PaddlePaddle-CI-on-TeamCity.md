@@ -17,7 +17,9 @@ on local browser.
 docker run -d --name teamcity-server-instance -p 8111:8111 -v ~/data/teamcity:/data/teamcity jetbrains/teamcity-server
 ```
 
-To login and monitor the status of tasks, simply issue the command:
+To login and monitor the status of tasks, simply click the following dashboard.
+
+Current [CI DashBoard](http://172.19.32.20:8111/)
 
 ```bash
 # login Account: admin
