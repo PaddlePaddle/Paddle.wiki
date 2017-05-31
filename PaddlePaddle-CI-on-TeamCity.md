@@ -6,6 +6,31 @@ Continuous Integration (CI) is one of the formative concepts, driven by a need t
 
 To reduce the burden of deploying and maintaining PaddlePaddle, we adopted a novel approach whereby we specifically built the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image.
 
+## Build Docker-based CI System
+
+### Launch TeamCity Server Instance
+
+Here, we launch a TeamCity server on `172.19.32.20` and expose port `8111` to enable visual configuration
+on local browser.
+
+```bash
+docker run -d --name teamcity-server-instance -p 8111:8111 -v ~/data/teamcity:/data/teamcity jetbrains/teamcity-server
+```
+
+To login and monitor the status of tasks, simply issue the command:
+
+```bash
+# login Account: admin
+# login Password: dev-paddle
+```
+
+### Launch TeamCity Agent Instance
+
+```
+docker run -d --name teamcity-agent-instance -e SERVER_URL="http://172.19.32.20:8111" --privileged  -v /data/teamcity_agent/conf:/data/teamcity_agent/conf -v /var/run/docker.sock:/var/run/docker.sock -v /opt/buildagent/work:/opt/buildagent/work jetbrains/teamcity-agent
+```
+
+
 ## Reference
 
 1. TeamCity vs Jenkins for Continuous Integration, https://www.upguard.com/articles/teamcity-vs.-jenkins-for-continuous-integration
