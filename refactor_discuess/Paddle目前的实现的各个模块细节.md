@@ -262,9 +262,22 @@ with mixed_layer(size=200) as mix:
 
 值得注意的是: 目前来看，直接提供一个细粒度的操作层远比提供一个特殊的Layer在这个特殊Layer中配置细粒度操作来的方便，直观。`Projection`和`Operation`理应在重构中去掉。
 
+## Recurrent Layer
+
+Paddle实现了在RNN中，对所有的时间步，定义任意类型的子网络。但是在Paddle的上层中，并没有对RecurrentLayer本身有特殊的接口。即RecurrentLayer本身也是继承自Layer，也是表示神经网络中的一层。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/7cc4fdffe8e55bb213227c0ca4e31330/raw/2705f494ff52a24c80c095eaddb215628c77f505/ReurrentLayerGlobal.dot)
 
 
+在RecurrentLayer中，维护了一个`NeuralNetwork`，也就是在RNN每个时间步中的具体操作。而对神经网络的输入，RecurrentLayer借助`ScatterAgentLayer`将输入按照每个时间步打散。对于RNN的输出，再借助于`GatherAgentLayer`按照将各个时间步的输出聚合成一个输出，传递给其他Layer。
 
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/9ed1c30a4203205084208d3a03ffe4f8/raw/beffa1baaa9385110717b0984ef4b468971365f2/rnn_global.dot)
+
+有`ScatterAgentLayer`和`GatherAgentLayer`可以针对每一个时间步，进行重复的操作。譬如，如上图所示，对于每一个时间步，均经过了同一个FC Layer。但是只有`ScatterAgentLayer`和`GatherAgentLayer`是不能实现RNN的，因为在不同时间步中，层与层之间是不能够通信的。而实现一个最简单的`Recurrent Layer`，需要跨时间步的通信。对于这种情况，Paddle使用了一种特殊的Layer完成，即『Memory』。
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/d044787254f7872000b4e2da8a7a6854/raw/d9d7e08dbcc9db6a4e0ded9201a81ee31958e957/rnn_global_mem.dot)
+
+Memory这个Layer可以跨越时间步，一些Layer可以将自己暂存到Memory中，而在下一个时间步中，将暂存在Memory的输出当做这个Layer的输入。
   
 # RNN模型计算
 
