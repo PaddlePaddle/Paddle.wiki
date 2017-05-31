@@ -33,6 +33,9 @@ Paddle的整体模块如下图所示:
             * [Frame流程图](#frame流程图)
             * [beam search代码](#beam-search代码)
          * [RecurrentGradientMachine重构](#recurrentgradientmachine重构)
+   * [GradientMachine](#gradientmachine)
+   * [ParameterUpdater](#parameterupdater)
+   * [Trainer](#trainer)
 
 
 # Math
@@ -404,3 +407,15 @@ SequenceToBatch的步骤：
    - 之前增加的双层RNN相关代码，是嵌在`RecurrentGradientMachine.cpp`的各个函数中，写起来和调试起来都比较费劲。
    - 虽然有[recurrent_group的约定文档](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/deep_model/rnn/recurrent_group_cn.md#双层rnn的使用)，但还是特别饶和晕。
 3. `beam search`有一些自定义的剪枝方法，包括`BeamSearchControlCallbacks`、`BeamSearchStatisticsCallbacks`等class。这些方法是用于特定业务，使用场景少，且一直没有文档或示例，理解和维护代码起来很困难。是删掉还是维护文档？
+
+
+# GradientMachine
+
+TBD
+# ParameterUpdater
+
+TBD
+
+# Trainer
+
+TBD
