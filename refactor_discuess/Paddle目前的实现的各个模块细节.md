@@ -231,3 +231,34 @@ Paddle中有一些特别的Layer和特别的实现需要讲解，他们是:
   * 实现NeuralArt比较困难。
   * 有很多操作实现了很多遍。譬如MulOperator和MulProjection。
   
+### RNN模型计算
+
+特点：无padding，算的快。
+
+简单实现：sequence by sequence，需要27次计算
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/sequence_compute.png)
+
+**并行实现**：batch实现，只需7次计算
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/batch_compute.png)
+
+- 原始输入数据结构
+  - sequence matrix: [C1_s ... Cn_s | ...... | C1_t ... Cn_t]
+  - Cn_s： 序列s的第n个时刻
+  - 包含多个不定长序列
+  - 每个序列在内存中连续存储
+- RNN计算的数据结构
+  - batch matrix: [C1_s ... C1_t | ...... | Cn_s ... Cn_t]
+  - 相同时刻在内存中连续存储
+  - C1_s ... C1_t：序列s到序列t的第一个时刻
+
+SequenceToBatch的步骤：
+- 计算每个序列长度并排序
+- 计算每个batch
+  - 每个batch数据的长度等于包含当前时刻的序列个数
+  - batch中每个单元对应到sequence中每个时刻的索引向量
+ 
+下面的动图表示reverse=False/True时，SequenceToBatch的步骤。
+
+![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
