@@ -52,7 +52,7 @@ Current [CI DashBoard](http://172.19.32.20:8111/)
 
 ### Projects in CI
 
-Currently, we have three projects in TeamCity CI system.
+Currently, we have three projects on TeamCity CI system.
 
 1. PaddlePaddle CPU and GPU Docker Images
 
@@ -66,6 +66,10 @@ Currently, we have three projects in TeamCity CI system.
 3. PaddlePaddle Book CPU and GPU Docker Images
 
     If new pull requests are merged into develop branch of PaddlePaddle Book, TeamCity will detect and build new PaddlePaddle Book images for both CPU and GPU. Then, they will be pushed into Docker Hub automatically.
+
+### How to Add New Projects in CI system
+
+Please check out [TeamCity Documentation](https://confluence.jetbrains.com/display/TCD10/Creating+and+Editing+Projects) to find more details.
 
 ## Reference
 
