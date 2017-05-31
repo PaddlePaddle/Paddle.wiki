@@ -231,7 +231,20 @@ Paddle中有一些特别的Layer和特别的实现需要讲解，他们是:
   * 实现NeuralArt比较困难。
   * 有很多操作实现了很多遍。譬如MulOperator和MulProjection。
 
-  
+在当前的重构过程中，我们正在使用`paddle::Function`来实现Paddle的`forward`与`backward`函数。`paddle::Function`是一个无状态的函数，他的模块图如下图所示:
+
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/49abce22c7e82ce4f3329e7b6750d958/raw/c58cc6f750334cb5bf688d914f40bc4be0d5cc4c/function.dot)
+
+Function的输入和输出都是`BufferArgs`类型，而BufferArgs类型实际上是`BufferArg`的数组。`BufferArg`直接由`Parameter`和`Argument`转换二来，并在本地没有记录计算状态。这修正了`paddle::Layer`中的问题。
+
+并且使用`Function`类型，可以对层的输入和输出合法性进行统一的检查，预估计算某一个函数需要的`flops`等等。给了Layer的一种同一实现的方式。
+
+在使用`paddle::Function`重构的Layer中，`forward`函数与`backward`函数，分别由若干个`paddle::Function`组成。在forward和backward的过程中，依次调用对应的函数。
+
+## Paddle中的细粒度层--MixedLayer
+
+
+
 
   
 # RNN模型计算
