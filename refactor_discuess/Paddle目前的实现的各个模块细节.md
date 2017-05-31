@@ -411,7 +411,74 @@ SequenceToBatch的步骤：
 
 # GradientMachine
 
-TBD
+GradientMachine是Paddle中对于神经网络的一种抽象，即该数据类型可以计算出`Gradient`，进而将计算后的结果放入`Parameter`中即可。
+
+```cpp
+class GradientMachine {
+public:
+   GradientMachine(Topology topo);
+
+   map<std::string, ParameterPtr> parameters_;
+   
+   std::vector<Argument> forward(std::vector<Argument> args);
+   
+   void backward(std::function<void(Parameter*)> updateCallback);
+};
+```
+
+一个GradientMachine一般用来计算一个神经网络的拓扑结构。进而，根据拓扑结构的形态，GradientMachine会创建一些`parameters_`，而`forward`根据输入的`args`和本地的参数，计算神经网络的前馈，而`backward`函数根据之前前馈的结果，计算出各个参数的梯度，并将各个参数的梯度保存在`parameters_`中。
+
+GradientMachine只是一个接口。这个接口有若干实现, 他们是:
+
+* NeuralNetwork. NeuralNetwork是Paddle中由各个Layer组成的一个基本计算单元。由于Layer仅仅处理在单一显卡或者CPU核上计算，将Layer的简单组合形成的NerualNetwork也仅仅支持单一显卡的计算或者单一CPU核上的计算。
+* MultiGradientMachine. 在多个设备上，每一个设备构造一个NeuralNetwork，进而将输入数据切分成多个等分，进行数据并行。而多显卡多线程数据并行的逻辑，写在了MultiGradientMachine中。而对外部调用者来说，还是单线程的，调用`forward()`和`backward()`即可。
+* ParallelNeuralNetwork. MultiGradientMachine处理了多显卡多线程的数据并行，而ParallelNeuralNetwork实现了模型并行，即在一个拓扑结构中，不同的Layer可以在不同的设备上执行。
+
+下面依次简要介绍一下各个实现的细节。
+
+## NeuralNetwork
+
+
+```cpp
+class NeuralNetwork {
+public:
+  map<std::string, ParameterPtr> parameters;
+  std::vector<LayerPtr> layers;
+  ...
+}
+```
+
+NeuralNetwork的成员函数非常简单，主要包括了这个神经网络的参数和内部的Layer。
+
+1. NeuralNetwork的参数要么是在NeuralNetwork中创建，或者是在更高层的类型(MultiGradientMachine)中创建，而在这里引用而成。
+2. 另一点值得注意的是，`layers`是一个非常简单的数组。这个数组已经在拓扑结构中排好序构造而成。而对于有环的拓扑结构，例如RNN，Paddle使用一个特殊的layer(参考之前的Recurrent Layer)完成。
+
+而NeuralNetwork的实现也非常简单，简要实现如下:
+
+```cpp
+void forward(std::vector<Argument> args) {
+  for (auto& each: layers) {
+    if (each.isDataLayer()) {
+        each.putData(args);
+    }
+  }
+  
+  for (auto& layer: layers) {
+    layer.forward();
+  }
+}
+
+void backward(std::function<void(Parameter*)> callback) {
+  for (auto it = layers.rbegin(); it != layers.rend(); ++it) {
+    auto& layer = *it;
+    layer.backward(callback);
+  }
+}
+```
+
+## MultiGradientMachine
+
+
 # ParameterUpdater
 
 TBD
