@@ -243,6 +243,25 @@ Function的输入和输出都是`BufferArgs`类型，而BufferArgs类型实际�
 
 ## Paddle中的细粒度层--MixedLayer
 
+Paddle整体是一个基于Layer配置的神经网络框架。为了支持更细粒度的神经网络配置，支持配置op和projection，Paddle提供了MixedLayer。
+
+MixedLayer和其他Layer不同，使用的输入类型不直接是其他Layer本身，而是其他Layer的projection或者operation。其他Layer的projection和operation的结果依次相加到MixedLayer的输出中。其中:
+
+* Projection是指含有参数的一种变换，Projection中的参数是可学习的。
+* Operation是没有参数的变换，他的输入为两个Layer的输出。Operation表示某两个Layer直接进行操作。
+
+使用方式如下:
+
+```python
+with mixed_layer(size=200) as mix:
+  mix += table_projection(input=word_id)
+  mix += mul_operator(a=weight1, b=weight2)
+```
+
+而在MixedLayer实现的过程中，添加了两个轻量级类型`Projection`和`Operation`。他们也都有`forward`和`backward`函数。在MixedLayer中，forward与backward依次调用内部projections和operations的`forward`与`backward`函数即可。
+
+值得注意的是: 目前来看，直接提供一个细粒度的操作层远比提供一个特殊的Layer在这个特殊Layer中配置细粒度操作来的方便，直观。`Projection`和`Operation`理应在重构中去掉。
+
 
 
 
