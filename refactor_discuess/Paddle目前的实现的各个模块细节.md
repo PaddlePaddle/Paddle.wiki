@@ -279,7 +279,7 @@ Paddle实现了在RNN中，对所有的时间步，定义任意类型的子网�
 
 Memory这个Layer可以跨越时间步，一些Layer可以将自己暂存到Memory中，而在下一个时间步中，将暂存在Memory的输出当做这个Layer的输入。
   
-# RNN模型计算
+## RNN模型计算
 
 特点：无padding，算的快。
 
@@ -311,10 +311,10 @@ SequenceToBatch的步骤：
 
 ![](https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/Sequence2Batch.gif)
 
-## RecurrentGradientMachine
+### RecurrentGradientMachine
 `recurrent_group`是一种任意复杂的RNN单元，用户只需定义RNN在一个时间步内完成的计算，PaddlePaddle负责完成信息和误差在时间序列上的传播。
 
-### 变量介绍
+#### 变量介绍
 代码参见[RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h#L294)
 - `InFrameLines`/`OutFrameLines`：即`config_parser.py`的`in_links`和`out_links`
   - `LinkName`：RNN Group展开后出现的层名
@@ -327,7 +327,7 @@ SequenceToBatch的步骤：
   - 每个frame可看作一个子网络，包含Group中所有的Layer
   - 以batch方式进行，frame的个数是序列的长度或subseq的个数
 
-### 计算思路
+#### 计算思路
 
 - 总体思路：序列中的每个frame依次走过每个Layer，前一个frame走完Group中所有的Layer后，后一个frame再走，且后一个frame能引用前一个frame的若干输出(memory)
 - 前向计算思路：
@@ -343,7 +343,7 @@ SequenceToBatch的步骤：
   1. 按展开后的Group，各frame依次进行反向计算
   1. 记忆单元对初始的输入进行反向计算
 
-### AgentLayer
+#### AgentLayer
 
 共有六种：
 - `ScatterAgentLayer`/`SequenceScatterAgentLayer`：（拆分输入序列）
@@ -358,7 +358,7 @@ SequenceToBatch的步骤：
   - Backward：将新序列的梯度拆分给每个Frame的output
   - 区别：前者拼接word，后者拼接subseq
 
-### Frame流程图
+#### Frame流程图
 
 假设一条Sequence含有2个word
 - 前向流程图如下：需要额外做2次input的scatterAgent，2次memory的Agent，和1次output的GatherAgent
@@ -369,11 +369,11 @@ SequenceToBatch的步骤：
 
  <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/frame_backward.png" width=500>
 
-### beam search代码
+#### beam search代码
 
 待补充
 
-## RecurrentGradientMachine重构
+### RecurrentGradientMachine重构
 [RecurrentGradientMachine.h](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.h)和[RecurrentGradientMachine.cpp](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/gserver/gradientmachines/RecurrentGradientMachine.cpp)是`recurrent_group`实现的C++代码，目前存在的问题如下，希望重构后能解决：
 1. 这部分代码相比其他的layer来说，非常复杂且难以看懂，缺乏总体的设计文档。
 2. `recurrent_group`**很难扩展到更加灵活的RNN结构**。
