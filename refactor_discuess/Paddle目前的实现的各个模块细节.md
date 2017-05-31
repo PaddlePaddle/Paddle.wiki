@@ -230,8 +230,11 @@ Paddle中有一些特别的Layer和特别的实现需要讲解，他们是:
 * 区分了Argument和Parameter，即区分了层的输入和参数。但实际上，输入和参数在神经网络里都是一段内存，不应该有所区分。
   * 实现NeuralArt比较困难。
   * 有很多操作实现了很多遍。譬如MulOperator和MulProjection。
+
   
-### RNN模型计算
+
+  
+# RNN模型计算
 
 特点：无padding，算的快。
 
