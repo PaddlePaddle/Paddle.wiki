@@ -64,7 +64,7 @@ mshadow中，`RValueExp`派生出`TRValue`，`TRvalue`又进一步派生出`Tens
 除了必要的构造函数等，Tensor本身还提供了其他一些成员函数，主要有：
 
 - `MemSize`返回某个维度上相邻元素在内存上的距离  
-- `FlatTo1D`\\`FlatTo2D`将Tensor在逻辑上转化为一维 \ 二维  
+- `FlatTo1D`/`FlatTo2D`将Tensor在逻辑上转化为一维 / 二维  
 - `operator[]`返回某个idx上维度为d-1的`Tensor`（浅拷贝）  
 - `Slice`类似于Python的切片操作  
 
