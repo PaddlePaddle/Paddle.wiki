@@ -224,7 +224,7 @@ Caffe2没有独立的Tensor库，代码较为分散。在计算时，直接操�
 所需工作与潜在问题：
 
 - 需要精简Majel的抽象层次
-- 支持element-wise计算与lazy求值
+- 重载操作符，使得书写element-wise操作更加简便
 
 
 #### 重构Paddle现有矩阵库
