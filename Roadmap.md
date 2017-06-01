@@ -32,7 +32,8 @@ When we asked Qi what's the next step after opening data, he was considering bui
 
 ## PaddlePaddle itself
 
-1. By the end of August, finish refactorization
+### Refactorization (by August)
+
    - Purpose: make it easy to read, understand, and contribute
    - Purpose: improve usability
      - early error
@@ -55,3 +56,39 @@ When we asked Qi what's the next step after opening data, he was considering bui
    - RNN
      - users can do RNNs conveniently, basing on the concept of sequence, accept variable-length data, no need for padding.
      - efficient on training and inference of RNNs.
+
+### New Features
+
+1. PaddlePaddle Cloud
+   - Running on the cluster for Key State Lab
+   - Dataset management
+     - `paddle cp ./my_dataset /pfs/key-state-lab/public/yi_dataset`
+     - `paddle chmod -R a+r /pfs/key-state-lab/public/yi_dataset`
+   - Launching distributed training jobs
+     ```
+     paddle train deepspeech2.py \ 
+       -trainers=100 -pservers=50 \
+       -cpu_per_trainer=0.2 -cpu_per_pserver=0.1 \
+       -gpu_per_trainer=2 -gpu_per_pserver=0
+     ```
+   - General way to launch (Hadoop, Spark, PaddlePaddle, etc) jobs
+     ```
+     kubectl job-config-file.yaml
+     ```
+
+1. Access PaddlePaddle Cloud from Jupyter Notebooks
+
+   We will allow users to write a distributed program locally, and run it on the PaddlePaddle Cloud without the need to run above commands.  
+
+   A locally running program
+
+   ```python
+   model = ...
+   train(model, ...)
+   ```
+
+   A remotely running distributed training program
+   ```python
+   model = ...
+   train(model, ..., paddle_cloud_access_token=abcd1234, paddle_cloud_nprocs=150)
+   ```
