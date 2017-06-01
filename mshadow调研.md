@@ -200,4 +200,4 @@ A += B + C
 对Tesnor的进一步派生，自带内存的申请和释放，并以STL的风格管理内存，因此可以进行resize。
 
 ## TBlob
-用于暂存任意维度、设备和数据类型的Tensor。TBlob本身不提供任何算法，仅仅用于暂时持有一个Tensor。Tensor本身所具有的模板参数，在TBlob作为成为变量保存。
+用于暂存任意维度、设备和数据类型的Tensor。TBlob本身不提供任何算法，仅仅用于暂时持有一个Tensor。Tensor本身所具有的模板参数，在TBlob中成为变量保存。
