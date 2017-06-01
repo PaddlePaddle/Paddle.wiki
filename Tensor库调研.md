@@ -173,6 +173,7 @@ mshadow的优点如下：
 - 较丰富数学计算的支持，包括reduce，slice，broadcast等
 - 对element-wise计算的良好支持
 
+关于mshadow设计上的更多信息，可以参考[这里](https://github.com/PaddlePaddle/Paddle/wiki/mshadow%E8%B0%83%E7%A0%94)
 
 #### Caffe2
 
