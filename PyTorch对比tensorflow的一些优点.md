@@ -1,7 +1,6 @@
-# PyTorch对比tensorflow的一些优势
-这篇文章只讨论PyTorch相较于其他框架的优势。
+这里只讨论PyTorch相较于其他框架，值得学习的优点。
 
-## 几乎原生的python使用体验
+# 几乎原生的python使用体验
 直接构建自 Python C API，从细粒度上直接支持python的访问。
 
 带来的优势：
@@ -212,9 +211,9 @@ class MyReLU(torch.autograd.Function):
 - 代码基本跟原生的 python 实现一致，统一的 python 实现的思维
 - **可以直接用原生 python 代码扩展 PyTorch 的 operation** 
 
-## 基于 tensor 的扩展能力
+# 基于 tensor 的扩展能力
 这一点上 PyTorch 和 Tensorflow 类似，可以用 build-in 的 operation 去组合出新的大粒度的 operation；而对比 paddle/Caffe 粗粒度的layer 支持， PyTorch/Tensorflow 能真正实现NN编程，而前者更大程度上是在配置NN。
-## API封装设计合理（与Keras/tensorflow对比）
+# API封装设计合理（与Keras/tensorflow对比）
 这里我们只讨论 PyTorch 的原生API，不同于 Tensorflow 有 Keras, tf.contrib, tf.learn 等多套官方API，**PyTorch 官方只有一套 API，但良好的上手体验并不逊色于 Tensorflow 的几套 API。**
 
 PyTorch的API有点类似 Keras 和 Tensorflow 裸API的结合：
@@ -228,7 +227,7 @@ PyTorch的API有点类似 Keras 和 Tensorflow 裸API的结合：
 
 总之，PyTorch的API设计上，粒度适中，并且官方的接口比较统一，方便用户持续积累好的代码模式；相比较 TensorFlow 则有多套接口，且抽象的程度各不相同，可能不利于用户经验的积累。
 
-## dy net相关
+# Dynamic net相关
 得益于直接基于 python C API 构建的 python 接口，PyTorch 支持动态网络的构建；不同于 Tensorflow 在运行前需要生成静态计算图，PyTorch的程序可以在执行时动态构建/调整计算图。
 
 比如 TreeLSTM[\[2](#参考文献)\] 模型将 LSTM 构建在一个树结构的网络上，具体应用比如，以语法树为形状构建神经网络，用来学习句子信息；每个句子都有不同的语法树，因此需要构建不同的神经网络（树各个节点的模型参数共享，但连接关系会动态改变）。
@@ -308,7 +307,7 @@ Tensorflow 无法支持上面递归编译树的方式，只能把树的遍历加
 相比较，**对于动态网络的问题，PyTorch 从任务抽象到具体实现都要简单自然很多**。 
 
 
-## 参考文献
+# 参考文献
 1. http://icode.baidu.com/repo/baidu%2Fgtm%2Fgtmlib2/files/master/tree/
 2. Improved Semantic Representations From
 Tree-Structured Long Short-Term Memory Networks
