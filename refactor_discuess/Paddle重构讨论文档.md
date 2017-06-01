@@ -38,6 +38,7 @@ TBD
 #### Tensor
 
 @liaogang @qijun @fengjiayi TBD
+[[Tensor库调研]]
 
 #### Cloud, PServer
 
