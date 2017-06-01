@@ -1,7 +1,7 @@
 ## Exp
-Exp是mshaow中最重要的部分，用于表示一个表达式，例如`a+b`。任何可以放在`=`两边的内容都可以被认为是`Exp`。显然，单一的一个tensor也是一个Exp。`Exp`的原始定义如下：
+Exp是mshaow中最重要的部分，用于表示一个表达式，例如`a+b`。任何可以放在`=`两边的内容都可以被认为是`Exp`。显然，单一的一个tensor也是一个Exp。`Exp`的基类定义如下：
 
-```cpp
+```c++
 template<typename SubType, typename DType, int exp_type>
 struct Exp {
  public:
@@ -33,7 +33,7 @@ struct Exp {
 - `UnaryMapExp`：一元操作
 - `RValueExp`已经存在、可以直接使用的数据，其`exp_type`一定为`kRValue`。
 
-另外mshadow也还提供了专门处理一些特定操作的`Exp`，例如：
+另外mshadow也还提供了一些专门处理特定操作的`Exp`，例如：
 
 - `ScalarExp`表示一个标量
 - `TypecastExp`数据类型转换表达式
@@ -176,7 +176,7 @@ inline void MapPlan(TRValue<R, cpu, dim, DType> *dst,
 Saver::template Save<DType>(dplan.REval(y, x), plan.Eval(y, x));
 ```
 
-其中，`plan`是等式右边表达式的`Plan`，通过`Eval`获得了其计算结果在[y,x]位置上的元素；`dplan`是等式左边表达式（一般就是一个tensor）的`Plan`，`REval`获得了该tensor在[y,x]位置上元素的引用。`Save`函数进行两个元素之间的赋值操作。
+其中，`plan`是等式右边表达式的`Plan`，通过`Eval`获得了其计算结果在[y,x]位置上的元素；`dplan`是等式左边表达式（一般就是一个tensor）的`Plan`，`REval`获得了该tensor在[y,x]位置上元素的引用。`Save`函数进行两个元素之间的赋值操作，这个操作具体是`+=`还是`-=`，或者是别的什么操作，则由`Save`的特化来确定。
 
 ## 各个概念相互之间的关系
 可以通过一个简单的例子来说明上面出现过的各个概念相互之间的关系：
