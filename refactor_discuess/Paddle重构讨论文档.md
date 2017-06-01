@@ -3,15 +3,38 @@
 
 ## 重构有哪些工作
 
+### 一个神经网络框架应该包括哪些模块
+
 * Tensor
 * TBD
+
+### 哪些模块是Paddle的优势，是Paddle必须做好的。
 
 ## 与竞品的对比
 TBD
 
 ### 使用场景的对比
+
+#### Neural MT
+
+* 不同神经网络框架如何表示Neural MT。NeuralMT在不同神经网络框架下的优势有哪些，劣势有哪些。
+
+#### OCR
+
 TBD
 
+#### ...
+
 ### 实现方面的对比
+
+#### 层与操作的注册机制
+
+@yuyang TBD
+
+#### Tensor
+
+@liaogang @qijun @fengjiayi TBD
+
+#### Cloud, PServer
 
 TBD
