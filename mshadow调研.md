@@ -1,7 +1,7 @@
 ## Exp
-Exp是mshaow中最重要的部分，用于表示一个表达式，例如`a+b`。任何可以放在`=`两边的内容都可以被认为是一个`Exp`。显然，单一的一个tensor也可以被认为是一个Exp。`Exp`的原始定义如下：
+Exp是mshaow中最重要的部分，用于表示一个表达式，例如`a+b`。任何可以放在`=`两边的内容都可以被认为是`Exp`。显然，单一的一个tensor也是一个Exp。`Exp`的原始定义如下：
 
-```c++
+```cpp
 template<typename SubType, typename DType, int exp_type>
 struct Exp {
  public:
