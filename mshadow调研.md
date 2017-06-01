@@ -57,7 +57,7 @@ mshadow中，`RValueExp`派生出`TRValue`，`TRvalue`又进一步派生出`Tens
 
 - `Dtype *dptr_`指向数据的指针
 - `Shape<dimension> shape_`维度
-- `int stride_``Tensor`的最底层维度上相邻元素在内存上的距离。如果元素紧密排列，则`stride_ = 1`
+- `int stride_`：`Tensor`的最底层维度上相邻元素在内存上的距离。如果元素紧密排列，则`stride_ = 1`
 
 `*dptr_`指向的内存的管理不由`Tensor`负责。因此`Tensor`的新建和销毁一般通过全局函数`NewTensor`和`FreeSpace`进行，这两个函数在构造或者析构`Tensor`之前会先进行内存的申请和销毁。
 
