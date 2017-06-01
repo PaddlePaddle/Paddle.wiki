@@ -96,7 +96,7 @@ Majel的存在的主要问题有以下几个：
 
 - 仅支持GPU版本，不支持纯CPU版本
 - 抽象层次较多，包括DArray, Array, ArrayView三层抽象(可能不需要这么多)
-- 不太支持element-wise的计算，以及lazy求值(书写较为复杂，不方便)
+- 支持element-wise的计算，以及lazy求值，但是书写较为复杂，不方便
 
 下面举例进行说明：
 
