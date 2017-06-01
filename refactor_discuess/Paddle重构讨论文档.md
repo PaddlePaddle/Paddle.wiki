@@ -19,7 +19,11 @@ TBD
 
 * 不同神经网络框架如何表示Neural MT。NeuralMT在不同神经网络框架下的优势有哪些，劣势有哪些。
 
-#### OCR
+#### Tensorflow @乔龙飞
+
+#### mxnet @王豪爽 @党青青
+
+#### PyTorch @曹莹
 
 TBD
 
