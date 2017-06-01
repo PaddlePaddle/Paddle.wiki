@@ -57,7 +57,7 @@ When we asked Qi what's the next step after opening data, he was considering bui
      - users can do RNNs conveniently, basing on the concept of sequence, accept variable-length data, no need for padding.
      - efficient on training and inference of RNNs.
 
-### New Features
+### New Features (by November)
 
 1. PaddlePaddle Cloud
    - Running on the cluster for Key State Lab
