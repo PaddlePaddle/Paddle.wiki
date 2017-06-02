@@ -15,7 +15,7 @@ Tensor的主要功能有三个：
 
 Tensor中包含一个指针，可以通过这个指针操作CPU内存或GPU显存。Tensor只对数据进行描述，包括维度，每个维度上的stride，数据类型等；并不负责该块数据的分配与释放。
 
-> Then who is responsible for memory allocaiton?  Let'us don't leave broken logic in this article.
+> [yi] Then who is responsible for memory allocaiton?  Let'us don't leave broken logic in this article.
 
 我们可以使用模板类来去描述一个Tensor：
 
@@ -29,7 +29,7 @@ class Tensor {
 ```
 其中Device表示数据在CPU或GPU上；T表示内存中数据类型；D表示维度信息。
 
-> I noticed that mshadow and PaddlePaddle define devices as a template parameter; however, I doubt this is right. We know that a class template is not a type, its specialization is.  For example, above `Tensor` is not a type/class, but `Tensor<gpu, 1>` is a type/class.  I'd thought that a tensor is conceptually a *multi-dimensional matrix*,  other than a *multi-dimensional matrix resides on the second GPU*.  I'd prefer a `Place` function parameter for the constructor of class Tensor, i.e., the Majel way.
+> [yi] I noticed that [mshadow](https://github.com/dmlc/mshadow/blob/master/mshadow/tensor.h#L400) defines devices as a template parameter; however, I doubt this is right. We know that a class template is not a type, its specialization is.  For example, above `Tensor` is not a type/class, but `Tensor<gpu, 1>` is a type/class.  I'd thought that a tensor is conceptually a *multi-dimensional matrix*,  other than a *multi-dimensional matrix resides on the second GPU*.  I'd prefer a `Place` function parameter for the constructor of class Tensor, i.e., the Majel way.
 
 #### 实现数学运算的全局函数
 
