@@ -58,6 +58,7 @@ Tensor<Device, T, D> add(Tensor<Device, T, D>& in1, Tensor<Device, T, D>& in2);
 
 实现的全局函数可以通过注册机制，把该全局函数注册为对应的function或者Op。
 
+> [yi] Why would we need to register global math functions?  If we are going to call one, we can just call it.  Registration is a program pattern that calls a function by its name (a string).  I think that a *Layer* should be registered because when users configure an NN, they refer to layers by their names.  But I cannot imagine that users would refer to global math functions, such fine-grained concepts, by their names in their NN configurations.
 
 #### 实现element-wise计算与lazy求值
 
