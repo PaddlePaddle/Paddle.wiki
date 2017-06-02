@@ -45,6 +45,12 @@ template<typename Device, typename T, int D>
 Tensor<Device, T, D> add(Tensor<Device, T, D>& in1, Tensor<Device, T, D>& in2);
 
 ```
+> I'd suggest that we follow the [Google C++ Style](https://google.github.io/styleguide/cppguide.html#Function_Parameter_Ordering)
+> 
+> 1. Input parameters are usually values or const references, while output and input/output parameters will be pointers to non-const. 
+> 1. put all input-only parameters before any output parameters
+> 
+> So above definition should be `void add(const Tensor<Device, T, D>& in1, const Tensor<Device, T, D>& in2, Tensor<Device, T, D>* out);`
 
 在实现全局函数的时候，我们可以进一步的把操作分类为UaryOperator, BinaryOperator, TenaryOperator等，add，exp，log之类的操作都只是上述Operator的一个特例。这样我们仅仅需要分别对这三种操作实现CPU/GPU版本的计算，从而避免了重复书写CUDA kernel等。
 
