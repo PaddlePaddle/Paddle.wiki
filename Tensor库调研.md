@@ -107,6 +107,8 @@ Paddle的math库的主要优点：
 - 对sparse计算的良好支持
 - 对element-wise计算，以及lazy求值的良好支持
 
+> [yi] As a reader, I'd expected that above Wiki links can provide us more information about the two pros, but I cannot even find the word "lazy" in that Wiki page.  I also searched "sparse" in that page.  The results are just some class names including the word "sparse".  When we write a tech doc, please make sure that we present the facts/evidence that can support our opinions/statements/conclusions.
+
 #### Majel
 
 Majel是Baidu AI Lab的作品。Majel不仅仅是一个Tensor库，还包括庞大的scheduler，memory allocation模块等。我们可以从中借鉴Tensor的设计部分。
