@@ -35,6 +35,8 @@ class Tensor {
 
 所有对Tensor的操作都是全局函数，全局函数有两种形式，分别是无返回值和有返回值的。
 
+> [yi] How comes this statement "所有对Tensor的操作都是全局函数"? Obviously, PaddlePaddle's math operations are not global functions.
+
 ```
 template<typename Device, typename T, int D>
 void add(Tensor<Device, T, D>& in1, Tensor<Device, T, D>& in2, Tensor<Device, T, D>& out);
