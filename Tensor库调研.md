@@ -13,7 +13,11 @@ Tensor的主要功能有三个：
 
 #### 表示Tensor 
 
-Tensor中包含一个指针，可以通过这个指针操作CPU内存或GPU显存。Tensor只对数据进行描述，包括维度，每个维度上的stride，数据类型等；并不负责该块数据的分配与释放。我们可以使用模板类来去描述一个Tensor：
+Tensor中包含一个指针，可以通过这个指针操作CPU内存或GPU显存。Tensor只对数据进行描述，包括维度，每个维度上的stride，数据类型等；并不负责该块数据的分配与释放。
+
+> Then who is responsible for memory allocaiton?  Let'us don't leave broken logic in this article.
+
+我们可以使用模板类来去描述一个Tensor：
 
 ```
 template <typename Device, typename T, int D>
