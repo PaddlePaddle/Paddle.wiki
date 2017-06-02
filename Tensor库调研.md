@@ -76,8 +76,6 @@ Element-wise的操作可以使得计算的书写过程体验较好，避免了�
 
 同时，我们也希望提高计算的效率。在这里，使用expression templates的技巧，实现lazy求值。即所有的运算都会表示为expression，我们可以选择在```=```时进行求值，从而避免了单纯使用运算符重载带来的中间变量的开销。
 
-> [yi] This is an interesting idea. I noticed that mshadow is doing this.  But it seems a higher level concept than tensor and math operations, which should focus on implementing optimizing elementary operations using SIMD and CUDA instructions.  I could be wrong. Would like to learn more about this idea. 
-
 另一方面，我们还可以对多个表达式进行lazy求值:
 
 ```
@@ -89,6 +87,8 @@ AssignEvaluate(expr1, expr2);
 
 从而把多个表达式合并在一个CUDA kernel里面，减少了CUDA kernel启动次数，提高效率。
 
+
+> [yi] This is an interesting idea. I noticed that mshadow is doing this.  But it seems a higher level concept than tensor and math operations, which should focus on implementing optimizing elementary operations using SIMD and CUDA instructions.  I could be wrong. Would like to learn more about this idea. 
 
 ### Tensor库调研
 #### Paddle
