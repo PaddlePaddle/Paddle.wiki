@@ -72,6 +72,8 @@ A = D * 2 + A - C;
 这种Tensor的计算公式会在Optimization计算时，以及实现较复杂的Op的forward/backward时，会经常遇到。
 Element-wise的操作可以使得计算的书写过程体验较好，避免了手动写for循环依次计算。
 
+> Tensor addition and multiplication are common operations. Why we'd mention them specificially here and even gave them a name "element-wise"?
+
 同时，我们也希望提高计算的效率。在这里，使用expression templates的技巧，实现lazy求值。即所有的运算都会表示为expression，我们可以选择在```=```时进行求值，从而避免了单纯使用运算符重载带来的中间变量的开销。
 
 
