@@ -40,7 +40,7 @@ struct Exp {
 - `TransposeExp`转置表达式
 - `DotExp`点积操作
 
-其中`RValueExp`是`Tensor`、`Tensor1D`等具体数据类型的基类，同时它也是唯一一个可以放在等号左边的`Exp`。mshadow通过重载`RValueExp`的`+=`、`-=`等和赋值有关的operator实现了惰性计算（lazy operation）。
+其中`RValueExp`是`Tensor`、`Tensor1D`等具体数据类型的基类，同时它也是唯一一个可以放在等号左边的`Exp`。mshadow通过重载`RValueExp`的`+=`、`-=`等和赋值有关的operator实现了惰性计算（lazy operation）。关于lazy operation的更多信息可以参考[这里](https://github.com/dmlc/mshadow/tree/master/guide/exp-template#a-naive-bad-solution)。
 
 ## Shape
 
