@@ -54,6 +54,8 @@ Tensor<Device, T, D> add(Tensor<Device, T, D>& in1, Tensor<Device, T, D>& in2);
 
 在实现全局函数的时候，我们可以进一步的把操作分类为UaryOperator, BinaryOperator, TenaryOperator等，add，exp，log之类的操作都只是上述Operator的一个特例。这样我们仅仅需要分别对这三种操作实现CPU/GPU版本的计算，从而避免了重复书写CUDA kernel等。
 
+> [yi] I understand that fact that `add` is a BinaryOperator. But why this fact can save us from writing "duplicated CUDA kernels"?  Indeed, what do you mean "duplicated CUDA kernels"?
+
 实现的全局函数可以通过注册机制，把该全局函数注册为对应的function或者Op。
 
 
