@@ -92,3 +92,12 @@ When we asked Qi what's the next step after opening data, he was considering bui
    model = ...
    train(model, ..., paddle_cloud_access_token=abcd1234, paddle_cloud_nprocs=150)
    ```
+
+
+## comments
+
+- VGG ResNet GoogleNet 
+- implement classical papers about classification, detection, segmentation
+- metric learning for recognition (publish later, internal use first)
+- deep speech 2
+- NLP 
