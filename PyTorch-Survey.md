@@ -52,7 +52,7 @@
 3. Module：所有神经网络的基类
 
 ---
-## Pytorch 使用体验
+## Pytorch 对比 TensorFlow 使用体验的优点
 
 这里只讨论PyTorch相较于其他框架，值得学习的优点。
 
