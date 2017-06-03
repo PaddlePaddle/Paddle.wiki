@@ -35,6 +35,7 @@ Paddle的整体模块如下图所示:
          * [beam search代码](#beam-search代码)
          * [重构想法](#重构想法)
    * [ParameterUpdater](#parameterupdater)
+   * [ParameterOptimizer](#parameteroptimizer)
    * [Trainer](#trainer)
 
 
@@ -493,7 +494,14 @@ ParallelNerualNetwork在Paddle中实现了模型并行。模型并行，即拓�
 
 # ParameterUpdater
 
-TBD
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/jacquesqiao/dcf0a5d29d8a6ffbba968553c55ccf75/raw/8067087264d103ad18480f4388601d7282800634/parameter_updater.dot)
+
+ParameterUpdater主要用于在gradientMachine通过forward backward计算出gradient之后，调用update算法更新参数。屏蔽了是否有parameter server，cpu/gpu单卡/gpu多卡等多种情况下的差异。
+
+ParameterUpdater由trainer创建和管理，初始化的时候将parameters作为构造参数。大体上分为两个部分，localUpdater和remoteUpdater，localUpdater负责没有parameterserver的情况下，本地直接调用ParameterOptimizer更新参数，remoteUpdater则负责管理和parameter server的通信，send/receive/update parameter。
+
+
+# ParameterOptimizer
 
 # Trainer
 
