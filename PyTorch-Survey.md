@@ -15,7 +15,7 @@
         - [TensorFlow Fold](https://research.googleblog.com/2017/02/announcing-tensorflow-fold-deep.html) (paper: [Deep Learning with Dynamic Computation Graphs](https://arxiv.org/abs/1702.02181)) 通过 dynamic batching 算法实现了 一个 iteration 之内多条样本计算图都不相同的数据并行，是一种用“静态”模拟“动态”的算法（论文细节没有细看）
         - 动态图的特性[令 recursive network 实现变得简单](https://devblogs.nvidia.com/parallelforall/recursive-neural-networks-pytorch/)，但是（例如 TreeLstm 只能以 batch size = 1 来计算），Pytorch 默认没有实现广义动态图（不局限于序列） batch 并行计算的机制，用户需要/可以自己来实现
     - 由于每个iteration 之内多条样本计算图结构不可改变，在 0.1.10 release 之前 RNN 并行计算逻辑需要自己实现。目前这一问题已经得到改善。
-        - 0.1.10 release 之后的 packedsequence 实现了 RNN 的 batch 并行，http://pytorch.org/docs/nn.html#packedsequence，原理和 PaddlePaddle 的无 Padding RNN 一样
+        - 0.1.10 release 之后的 packedsequence 实现了 RNN 的 batch 并行，http://pytorch.org/docs/nn.html#packedsequence ，原理和 PaddlePaddle 的无 Padding RNN 一样
         - https://github.com/pytorch/pytorch/releases/tag/v0.1.10
         - https://discuss.pytorch.org/t/about-the-variable-length-input-in-rnn-scenario/345
         - https://discuss.pytorch.org/t/how-to-do-mini-batch-with-dynamic-computation-graph/430
@@ -28,7 +28,7 @@
             1. [autograd：HIPS/autograd](https://github.com/HIPS/autograd/blob/master/docs/tutorial.md)
             2. [Chainer：A flexible framework for neural networks](https://www.slideshare.net/beam2d/introduction-to-chainer-a-flexible-framework-for-deep-learning)
     - backward of backward （Hessian Matrix of weights）
-        - tensorflow 已经支持此功能，但是返回的是 Hessian-vector product，但是不是 Hessian Matrix (**?? 存疑**) 
+        - tensorflow 已经支持此功能，但是返回的是 Hessian-vector product，不是 Hessian Matrix (**?? 存疑**) 
         - 在下一个 release （0.2）中支持 https://discuss.pytorch.org/t/is-there-any-way-to-get-second-order-derivative-or-hessian-matrix/1149  ，直接返回 Hessian Matrix （**不完全确定？**） 
         - Hessian Matrix 的产生还是基于自动求导机制按照照微积分的定理来产生，对与没有自动求导机制的框架不易以通用的方式实现 
 
