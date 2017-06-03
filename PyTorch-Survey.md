@@ -29,7 +29,7 @@
             2. [Chainer：A flexible framework for neural networks](https://www.slideshare.net/beam2d/introduction-to-chainer-a-flexible-framework-for-deep-learning)
     - backward of backward （Hessian Matrix of weights）
         - tensorflow 已经支持此功能，但是返回的是 Hessian-vector product，但是不是 Hessian Matrix (**?? 存疑**) 
-        - 在下一个 release （0.2）中支持 https://discuss.pytorch.org/t/is-there-any-way-to-get-second-order-derivative-or-hessian-matrix/1149，直接返回 Hessian Matrix （**不完全确定？**） 
+        - 在下一个 release （0.2）中支持 https://discuss.pytorch.org/t/is-there-any-way-to-get-second-order-derivative-or-hessian-matrix/1149  ，直接返回 Hessian Matrix （**不完全确定？**） 
         - Hessian Matrix 的产生还是基于自动求导机制按照照微积分的定理来产生，对与没有自动求导机制的框架不易以通用的方式实现 
 
 4. 支持单机多卡，尚不支持多机多卡
