@@ -101,3 +101,5 @@ When we asked Qi what's the next step after opening data, he was considering bui
 - metric learning for recognition (publish later, internal use first)
 - deep speech 2
 - NLP 
+
+- easy preproducibility on Paddle Cloud
