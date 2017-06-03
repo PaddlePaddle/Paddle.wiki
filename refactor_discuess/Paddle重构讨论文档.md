@@ -27,6 +27,9 @@ TBD
 
 #### PyTorch @曹莹
 
+#### dynet @齐俊
+[[dynet调研]]
+
 TBD
 
 #### ...
