@@ -1,5 +1,5 @@
 ## dynet
-dynet是一个非常轻量而又灵活的框架。它可以在书写神经网路计算公式时，构建出计算图。同时，forward/backward计算可以lazy执行，通常在计算图构建结束后执行。由于构建计算图的过程非常轻量，我们可以为每一个样本都构建出不同的计算图，实现动态神经网络。
+dynet是一个非常轻量而又灵活的框架。它可以在书写神经网络计算公式时，构建出计算图。同时，forward/backward计算可以lazy执行，通常在计算图构建结束后执行。由于构建计算图的过程非常轻量，我们可以为每一个样本都构建出不同的计算图，实现动态神经网络。
 
 下面将介绍dynet中的主要概念：
 
@@ -7,7 +7,7 @@ dynet是一个非常轻量而又灵活的框架。它可以在书写神经网路
 
 神经网络其实就是一个计算图，更确切的说，是一个有向无环图。而一个有向无环图本质上是由一定排列顺序的Node组成。Node上存储的是数据，Edge上描述了两个Node之间的联系，即数据之间的计算关系。
 
-我们来看一下Node的定义，一个重要的成员变量是devie，device实际上描述了在某个设备上的一块内存。
+我们来看一下Node的定义，一个重要的成员变量是device，device实际上描述了在某个设备上的一块内存。
 
 Node中还有一个指向ComputationGraph的指针，同时也包含了forward与backward的方法。
 
@@ -224,8 +224,7 @@ const Tensor& SimpleExecutionEngine::incremental_forward(VariableIndex i) {
 }
 ```
 
-而反向过程如下所示，同时在反向计算完毕之后，gradients也会被更新到parameters(Parameter都被放置在Model中，实际上有两个vector，一个表示value，一个是gradient，这里是把计算得到的gradient值写入Model中对应的gradient的vector中)。
-
+而反向过程如下所示：
 ```
 void SimpleExecutionEngine::backward(VariableIndex from_where, bool full) {
   ...
@@ -251,6 +250,9 @@ void SimpleExecutionEngine::backward(VariableIndex from_where, bool full) {
   ...
 }
 ```
+
+同时在反向计算完毕之后，gradients也会被更新到parameters(parameter都被放置在Model中，实际上Model包含两个vector，一个存储value，另一个存储gradient，这里是把计算得到的gradient值写入Model中对应的gradient的vector中)。
+
 
 ### Trainer
 
