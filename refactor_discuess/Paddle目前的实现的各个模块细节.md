@@ -494,6 +494,8 @@ ParallelNerualNetwork在Paddle中实现了模型并行。模型并行，即拓�
 
 # ParameterUpdater
 
+![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/reyoung/81f841da12c385753e5536acef7c27e0/raw/2bcf96c1a7f7749b754a9fd95a83d388fcdaf2c9/layer_base.dot)
+
 ![alt](http://api.paddlepaddle.org/graphviz?dot=https://gist.githubusercontent.com/jacquesqiao/dcf0a5d29d8a6ffbba968553c55ccf75/raw/8067087264d103ad18480f4388601d7282800634/parameter_updater.dot)
 
 ParameterUpdater主要用于在gradientMachine通过forward backward计算出gradient之后，调用update算法更新参数。屏蔽了是否有parameter server，cpu/gpu单卡/gpu多卡等多种情况下的差异。
