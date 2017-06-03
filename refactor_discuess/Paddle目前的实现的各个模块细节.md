@@ -500,6 +500,44 @@ ParameterUpdater主要用于在gradientMachine通过forward backward计算出gra
 
 ParameterUpdater由trainer创建和管理，初始化的时候将parameters作为构造参数。大体上分为两个部分，localUpdater和remoteUpdater，localUpdater负责没有parameterserver的情况下，本地直接调用ParameterOptimizer更新参数，remoteUpdater则负责管理和parameter server的通信，send/receive/update parameter。
 
+ParameterUpdater整体接口设计。
+```cpp
+class ParameterUpdater {
+public:
+   ParameterUpdater();
+   void init(const std::vector<ParameterPtr> parameters);
+   void startPass();
+   void finishPass();
+   void startBatch();
+   void update(Parameter* para);
+   void finishBatch();
+
+protected:
+   std::vector<ParameterPtr> parameters_;
+};
+```
+
+trainer训练逻辑
+```python
+        out_args = api.Arguments.createArguments(0)
+        for pass_id in xrange(num_passes):
+            self.__parameter_updater__.startPass()
+            for batch_id, data_batch in enumerate(reader()):
+                pass_type = self.__parameter_updater__.startBatch(
+                    len(data_batch))
+                in_args = feeder(data_batch)
+                self.__prepare_parameter__(in_args)
+                self.__gradient_machine__.forwardBackward(in_args, out_args,
+                                                          pass_type)
+                for each_param in self.__gradient_machine__.getNonStaticParameters(
+                ):
+                    self.__parameter_updater__.update(each_param)
+                cost_sum = out_args.sum()
+                cost = cost_sum / len(data_batch)
+                self.__parameter_updater__.finishBatch(cost)
+            self.__parameter_updater__.finishPass()
+        self.__gradient_machine__.finish()
+```
 
 # ParameterOptimizer
 
