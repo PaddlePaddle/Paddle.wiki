@@ -34,7 +34,7 @@
         - 在下一个 release （0.2）中支持 https://discuss.pytorch.org/t/is-there-any-way-to-get-second-order-derivative-or-hessian-matrix/1149  ，直接返回 Hessian Matrix （**不完全确定？**） 
         - Hessian Matrix 的产生还是基于自动求导机制按照照微积分的定理来产生，对与没有自动求导机制的框架不易以通用的方式实现 
 
-4. 支持单机多卡，尚不支持多机多卡
+4. 支持单机多卡，尚不支持多机多卡，开发中：https://github.com/pytorch/pytorch/issues/241
 
 ### Pytorch 暴露的一些抽象概念
 1. Tensor：操作的基本数据
