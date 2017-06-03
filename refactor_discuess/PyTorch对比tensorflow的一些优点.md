@@ -1,6 +1,60 @@
+[TOC]
+
+# Pytorch Survey
+
+## 特点概述
+
+1. 纯 Python 包，不是 C/C++ 到 Python 的绑定，和 numpy 无缝结合，立即执行
+>When you execute a line of code, it gets executed. 
+    - 后端核心代码用 C / C++ to extending the Python interpreter 的方式写成: https://github.com/pytorch/pytorch/tree/master/torch/csrc
+    - Pyorch 是一个Python 包，用 Pyroch 是在写程序，而不是写配置。
+    - 神经网络相关的抽象，都用Python重写过 （https://github.com/pytorch/pytorch/tree/master/torch 下 nn， optim 等），想要扩展 Pytorch 是非常容易的，只要继承`nn.Module` （神经网络的基类），在此基础上扩展
+    - Pytorch 是一个 Python 包，可以做到“写一行代码，立即执行”，实现动态图非常方便，直接用 python 的条件控制语句实现控制流的改变，不需要 tensorflow 中[control flow operation](https://www.tensorflow.org/api_guides/python/control_flow_ops)的概念
+
+    
+2. 动态构建计算图
+    - iteration（一个batch）之间计算图的结构可以改变，但是一个 iteration 之内多条训练数据共享同一个计算图
+        - [TensorFlow Fold](https://research.googleblog.com/2017/02/announcing-tensorflow-fold-deep.html) (paper: [Deep Learning with Dynamic Computation Graphs](https://arxiv.org/abs/1702.02181)) 通过 dynamic batching 算法实现了一个 interation 之内每个样本计算图都不相同
+        - 动态图的特性[令 recursive network 实现变得简单](https://devblogs.nvidia.com/parallelforall/recursive-neural-networks-pytorch/)，但是（例如 TreeLstm 只能以 batch size = 1 来计算），默认没有实现 batch 并行计算的机制，用户可以自己来实现
+    - 由于每个iteration 之内多条样本计算图结构不可改变，在 0.1.10 release 之前 RNN 并行计算逻辑需要自己实现。目前这一问题已经得到改善。
+        - 0.1.10 release 之后的 packedsequence 实现了 RNN 的 batch 并行，http://pytorch.org/docs/nn.html#packedsequence，原理和 PaddlePaddle 的无 Padding RNN 一样
+        - https://github.com/pytorch/pytorch/releases/tag/v0.1.10
+        - https://discuss.pytorch.org/t/about-the-variable-length-input-in-rnn-scenario/345
+        - https://discuss.pytorch.org/t/how-to-do-mini-batch-with-dynamic-computation-graph/430
+       
+3. 基于反向模式自动微分（Reverse-mode auto-differentiation）技术的动态网络
+    - 由于（1） Tensor 和基于Tensor的细粒度各种矩阵运算都直接暴露给用户；（2）自动求导机制，在**绝大多数**对神经网络功能的扩展中（比如定义新的网络，实现论文中一个新的Layer），都只需要写前向而不需要写反向，对研究者来说，可以节约大量的开发时间
+    - 可以零延迟或零成本地任意改变网络的行为
+    - 基于反向模式自动微分技术并非Pytroch独有，但 Pytroch 声称自己是到目前为止最快的实现
+        - 参考：
+            1. [autograd：HIPS/autograd](https://github.com/HIPS/autograd/blob/master/docs/tutorial.md)
+            2. [Chainer：A flexible framework for neural networks](https://www.slideshare.net/beam2d/introduction-to-chainer-a-flexible-framework-for-deep-learning)
+    - backward of backward （Hessian Matrix of weights）
+        - tensorflow 已经支持此功能，但是返回的是 Hessian-vector product，但是不是 Hessian Matrix (**?? 存疑**) 
+        - 在下一个 release （0.2）中支持 https://discuss.pytorch.org/t/is-there-any-way-to-get-second-order-derivative-or-hessian-matrix/1149，直接返回 Hessian Matrix （**不完全确定？**） 
+        - Hessian Matrix 的产生还是基于自动求导机制按照照微积分的定理来产生，对与没有自动求导机制的框架不易以通用的方式实现 
+
+
+### Pytorch 暴露的一些抽象概念
+1. Tensor：操作的基本数据
+    - Tensor 之上定义的 operation 高度类似于 numpy 中的各种运算，细粒度的 operations 使得自定义神经网络非常方便
+2. 自动求导相关
+    - Variable ：是 Tensor 的一个wrapper
+        - 不仅保存值，而且保存这个值 creator，需要自动求导的子图必须使用 Variable 而不是 Tensor 参与运算
+        - Variable 支持的 operation 和 Tensor 一致
+    - Function
+        - 记录 operation 历史（Function 对象的 DAG），定义求导 operation 的公式
+            1. Variable 上的每一个 operation （对 Variable 内 wrap 的 Tensor 的各种运算）都会创建一个新的 Function对象，这个对象（1）完成计算；（2）记录计算的历史
+            2. 计算的历史是以 Function 对象的 DAG 形式来记录，边是数据依赖（input <- output）
+            3. 当 backward 方法被调用时，这个 DAG 按照从根向叶遍历的顺序调用每一个 Function 对象的 backward 方法，然后将返回结果传递给下一个（孩子结点）Function 对象，
+
+3. Module：所有神经网络的基类
+
+## Pytorch 使用体验
+
 这里只讨论PyTorch相较于其他框架，值得学习的优点。
 
-# 几乎原生的python使用体验
+### 几乎原生的python使用体验
 直接构建自 Python C API，从细粒度上直接支持python的访问。
 
 带来的优势：
@@ -211,9 +265,9 @@ class MyReLU(torch.autograd.Function):
 - 代码基本跟原生的 python 实现一致，统一的 python 实现的思维
 - **可以直接用原生 python 代码扩展 PyTorch 的 operation** 
 
-# 基于 tensor 的扩展能力
+### 基于 tensor 的扩展能力
 这一点上 PyTorch 和 Tensorflow 类似，可以用 build-in 的 operation 去组合出新的大粒度的 operation；而对比 paddle/Caffe 粗粒度的layer 支持， PyTorch/Tensorflow 能真正实现NN编程，而前者更大程度上是在配置NN。
-# API封装设计合理（与Keras/tensorflow对比）
+### API封装设计合理（与Keras/tensorflow对比）
 这里我们只讨论 PyTorch 的原生API，不同于 Tensorflow 有 Keras, tf.contrib, tf.learn 等多套官方API，**PyTorch 官方只有一套 API，但良好的上手体验并不逊色于 Tensorflow 的几套 API。**
 
 PyTorch的API有点类似 Keras 和 Tensorflow 裸API的结合：
@@ -227,7 +281,7 @@ PyTorch的API有点类似 Keras 和 Tensorflow 裸API的结合：
 
 总之，PyTorch的API设计上，粒度适中，并且官方的接口比较统一，方便用户持续积累好的代码模式；相比较 TensorFlow 则有多套接口，且抽象的程度各不相同，可能不利于用户经验的积累。
 
-# Dynamic net相关
+### Dynamic net相关
 得益于直接基于 python C API 构建的 python 接口，PyTorch 支持动态网络的构建；不同于 Tensorflow 在运行前需要生成静态计算图，PyTorch的程序可以在执行时动态构建/调整计算图。
 
 比如 TreeLSTM[\[2](#参考文献)\] 模型将 LSTM 构建在一个树结构的网络上，具体应用比如，以语法树为形状构建神经网络，用来学习句子信息；每个句子都有不同的语法树，因此需要构建不同的神经网络（树各个节点的模型参数共享，但连接关系会动态改变）。
@@ -307,12 +361,10 @@ Tensorflow 无法支持上面递归编译树的方式，只能把树的遍历加
 相比较，**对于动态网络的问题，PyTorch 从任务抽象到具体实现都要简单自然很多**。 
 
 
-# 参考文献
+### 参考文献
 1. http://icode.baidu.com/repo/baidu%2Fgtm%2Fgtmlib2/files/master/tree/
 2. Improved Semantic Representations From
 Tree-Structured Long Short-Term Memory Networks
 3. https://www.tensorflow.org/api_docs/python/tf/while_loop
 4. [PyTorch implementation for TreeLSTM](https://gist.github.com/wolet/1b49c03968b2c83897a4a15c78980b18)
 5. [Tensorflow implementation for TreeLSTM](https://gist.github.com/wolet/1b49c03968b2c83897a4a15c78980b18)
-
-
