@@ -15,6 +15,8 @@ TBD
 
 - [PyTorch优势调研](https://github.com/PaddlePaddle/Paddle/wiki/PyTorch%E5%AF%B9%E6%AF%94tensorflow%E7%9A%84%E4%B8%80%E4%BA%9B%E4%BC%98%E7%82%B9)
 
+- [[dynet调研]]
+
 ### 使用场景的对比
 
 #### Neural MT
@@ -27,8 +29,7 @@ TBD
 
 #### PyTorch @曹莹
 
-#### dynet @齐俊
-[[dynet调研]]
+
 
 TBD
 
