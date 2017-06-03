@@ -37,7 +37,7 @@
     - Tensor 之上定义的 operation 高度类似于 numpy 中的各种运算，细粒度的 operations 使得自定义神经网络非常方便
 2. 自动求导相关
     - Variable ：是 Tensor 的一个wrapper
-        - 不仅保存值，而且保存这个值 creator，需要自动求导的子图必须使用 Variable 而不是 Tensor 参与运算
+        - 不仅保存值，而且保存这个值的 creator，需要自动求导的子图必须使用 Variable 而不是 Tensor 参与运算
         - Variable 支持的 operation 和 Tensor 一致
     - Function
         - 记录 operation 历史（Function 对象的 DAG），定义求导 operation 的公式
