@@ -3,7 +3,9 @@
 ## 特点概述
 
 1. 纯 Python 包，不是 C/C++ 到 Python 的绑定，和 numpy 无缝结合，立即执行
->When you execute a line of code, it gets executed. 
+>When you execute a line of code, it gets executed.
+
+
     - 后端核心代码用 C / C++ to extending the Python interpreter 的方式写成: https://github.com/pytorch/pytorch/tree/master/torch/csrc
     - Pyorch 是一个Python 包，用 Pyroch 是在写程序，而不是写配置。
     - 神经网络相关的抽象，都用Python重写过 （https://github.com/pytorch/pytorch/tree/master/torch 下 nn， optim 等），想要扩展 Pytorch 是非常容易的，只要继承`nn.Module` （神经网络的基类），在此基础上扩展
