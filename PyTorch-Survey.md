@@ -1,5 +1,7 @@
 # Pytorch Survey
-
+- 关联参考
+    - https://github.com/PaddlePaddle/Paddle/wiki/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82%E4%B8%8E%E6%93%8D%E4%BD%9C%E6%B3%A8%E5%86%8C%E6%9C%BA%E5%88%B6%E8%B0%83%E7%A0%94#pytorch
+    - https://github.com/wangkuiyi/deeplearning/wiki/PyTorch
 ## 特点
 
 1. 纯 Python 包，不是 C/C++ 到 Python 的绑定，和 numpy 无缝结合，立即执行
