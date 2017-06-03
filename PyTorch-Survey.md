@@ -4,15 +4,16 @@
 
 1. 纯 Python 包，不是 C/C++ 到 Python 的绑定，和 numpy 无缝结合，立即执行
     - 后端核心代码用 C / C++ extending the Python interpreter 的方式写成: https://github.com/pytorch/pytorch/tree/master/torch/csrc
-    - Pyorch 是一个Python 包，使用 Pytroch 是用Python语言在写程序，而不是“写配置”。
-    - 神经网络相关的抽象，都用Python重写过 （https://github.com/pytorch/pytorch/tree/master/torch 下 nn， optim 等），想要扩展 Pytorch 是非常容易的，只要继承`nn.Module` （神经网络的基类），在此基础上扩展
-    - Pytorch 是一个 Python 包，可以做到“写一行代码，立即执行”，实现动态图非常方便，直接用 python 的条件控制语句实现控制流的改变，不需要 tensorflow 中[control flow operation](https://www.tensorflow.org/api_guides/python/control_flow_ops)的概念
+    - Pytorch 是一个Python 包，使用 Pytroch 是用 Python 语言在写程序，而不是“写配置”
+    - 神经网络相关的抽象，都用 Python 重写过 （https://github.com/pytorch/pytorch/tree/master/torch 下 nn， optim 等），因此，想要扩展 Pytorch 是非常容易的，只要继承`nn.Module` （神经网络的基类），在此基础上扩展
+    - Pytorch 是一个 Python 包，可以做到“写一行代码，立即执行”
+    - 直接用 Python 的条件控制语句即可实现控制流的改变，实现动态图非常方便，不需要 tensorflow 中[control flow operation](https://www.tensorflow.org/api_guides/python/control_flow_ops) 的概念
 
-    
 2. 动态构建计算图
-    - iteration（一个batch）之间计算图的结构可以改变，但是一个 iteration 之内多条训练数据共享同一个计算图
-        - [TensorFlow Fold](https://research.googleblog.com/2017/02/announcing-tensorflow-fold-deep.html) (paper: [Deep Learning with Dynamic Computation Graphs](https://arxiv.org/abs/1702.02181)) 通过 dynamic batching 算法实现了一个 interation 之内每个样本计算图都不相同
-        - 动态图的特性[令 recursive network 实现变得简单](https://devblogs.nvidia.com/parallelforall/recursive-neural-networks-pytorch/)，但是（例如 TreeLstm 只能以 batch size = 1 来计算），默认没有实现 batch 并行计算的机制，用户可以自己来实现
+    - 这一特性实际上源自于 Pytroch 就是一个 Python 包，Python 是一种解释型语言
+    - iteration（一个batch）之间计算图结构可以改变，但一个 iteration 之的内多条训练数据共享同一个计算图
+        - [TensorFlow Fold](https://research.googleblog.com/2017/02/announcing-tensorflow-fold-deep.html) (paper: [Deep Learning with Dynamic Computation Graphs](https://arxiv.org/abs/1702.02181)) 通过 dynamic batching 算法实现了 一个 iteration 之内多条样本计算图都不相同的数据并行，是一种用“静态”模拟“动态”的算法（论文细节没有细看）
+        - 动态图的特性[令 recursive network 实现变得简单](https://devblogs.nvidia.com/parallelforall/recursive-neural-networks-pytorch/)，但是（例如 TreeLstm 只能以 batch size = 1 来计算），Pytorch 默认没有实现广义动态图（不局限于序列） batch 并行计算的机制，用户需要/可以自己来实现
     - 由于每个iteration 之内多条样本计算图结构不可改变，在 0.1.10 release 之前 RNN 并行计算逻辑需要自己实现。目前这一问题已经得到改善。
         - 0.1.10 release 之后的 packedsequence 实现了 RNN 的 batch 并行，http://pytorch.org/docs/nn.html#packedsequence，原理和 PaddlePaddle 的无 Padding RNN 一样
         - https://github.com/pytorch/pytorch/releases/tag/v0.1.10
@@ -31,6 +32,7 @@
         - 在下一个 release （0.2）中支持 https://discuss.pytorch.org/t/is-there-any-way-to-get-second-order-derivative-or-hessian-matrix/1149，直接返回 Hessian Matrix （**不完全确定？**） 
         - Hessian Matrix 的产生还是基于自动求导机制按照照微积分的定理来产生，对与没有自动求导机制的框架不易以通用的方式实现 
 
+4. 支持单机多卡，尚不支持多机多卡
 
 ### Pytorch 暴露的一些抽象概念
 1. Tensor：操作的基本数据
