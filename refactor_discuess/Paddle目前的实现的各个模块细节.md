@@ -27,7 +27,7 @@ Paddle的整体模块如下图所示:
       * [RNN单元](#rnn单元)
       * [Recurrent Layer Group](#recurrent-layer-group)
    * [GradientMachine](#gradientmachine)
-      * [RecurrentGradientMachine](#recurrentgradientmachine)
+      * [RecurrentGradientMachine](#recurrentgradientmachine) @caoying
          * [变量介绍](#变量介绍)
          * [计算思路](#计算思路)
          * [AgentLayer](#agentlayer)
