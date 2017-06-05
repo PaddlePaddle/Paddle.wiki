@@ -106,3 +106,97 @@ raw_data[i+j*stride]
 
 * Call Eigen's algorithms through a BLAS/Lapack API
  - Alternative to *ATLAS, OpenBlas, Intel MKL*
+ - External backends
+   - Fallback to existing BLAS/Lapack/etc. (done by Intel)
+  - Unified interface to many sparse solvers.
+ 
+``` 
+`Eigen's API`   `Existing Other libs/apps`
+      |                  |
+      |            `BLAS/Lapack API`
+      |               /
+   Eigen's algorithms
+```
+
+## Technical aspects
+
+### Expression templates
+
+Example: 
+
+```c++
+m3 = m1 + m2 + m3;
+```
+
+* Standard C++ way, result:
+
+  ```c++
+  class Matrix {
+  float m_data[M*N];
+  float& operator()(int i, int j) { return m_data[i+j*M]; }
+  };
+  Matrix operator+(const Matrix& A, const Matrix& B) {
+  Matrix res;
+    for(int j=0; j<N; ++j)
+      for(int i=0; i<M; ++i)
+        res(i,j) = A(i,j) + B(i,j);
+  return res;
+  }
+  ```
+
+  ```c++
+  tmp1 = m1 + m2;
+  tmp2 = tmp1 + m3;
+  m3   = tmp2;
+  ```
+
+  - 3 loops
+  - 2 temporaries
+  - 8*M*N memory accesses
+
+* Expression templates
+
+  - “+” returns an expression:
+
+  ```c++
+  Sum<Matrix,Matrix>
+  operator+(const Matrix& A, const Matrix& B) {
+          return Sum<Matrix,Matrix>(A,B);
+  }
+  template<typename type_of_A, typename type_of_B>
+  class Sum {
+          const type_of_A &A;
+          const type_of_B &B;
+  };
+  ```
+
+  - build a expression tree
+
+   <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/expression.png" width=500>
+
+   **m3 = ** m1 + m2 + m3
+
+  ```c++
+  Assign<Matrix, Sum< Sum<Matrix,Matrix>, Matrix > >
+  ```
+
+* Immediate question: How to evaluate this?
+
+  - Evaluation of expressions: top-down creation of an evaluator
+  – assignment evaluator (dest <- source):
+
+  ```c++
+  template<Dest, Source>
+  class Evaluator< Assign<Dest,Source> > {
+  Evaluator<Dest> evalDst(dest);
+  Evaluator<Source> evalSrc(source);
+  void run() {
+    for(int i=0; i<evalDst.size(); ++i)
+      evalDst.coeff(i) = evalSrc.coeff(i);
+    }
+  };
+  ```
+ 
+ Conclusion: m3 = m1 + m2 + m3; 
+
+   <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/eva_expression.png" width=500>
