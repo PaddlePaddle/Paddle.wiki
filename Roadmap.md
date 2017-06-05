@@ -1,36 +1,61 @@
-## Open Chinese data and Pre-trained Models
+## Open Source
 
-Qi emphasized "differentiation from other tools" in the recent discussion. One of his suggestion is that we should consider also open datasets and pre-trained models in addition to source code.  In particular, we can open some Chinese datasets.  Following this suggestion, I tried to list datasets for some vertical domains.
+Codebase refactorization by August 31. Others by November 30.
 
-- speech recognition
-  - for privacy protection, we might want to provide the output from the first convolution layer, instead of the raw data.
+1. PaddlePaddle
+   1. Rewrite to make it easy to read and to contribute.
+   1. Improve usability
+       1. detailed error messages and hints.
+       1. program distributed jobs in Web page using Jupyter Notebook.
+   1. Improve performance.
+      1. Support float16 to make full use of Volta in training
+      1. Fine tune the use of cuDNN for efficient training
+      1. Integrate with TensorRT for serving
 
-- machine translation
-
-- big unlabeled Chinese corpus for
-  - word segmenter
-  - language model
-
-- text relevance data and models, users include
-  - online reading (WeChat PengyouQuan, 
-  - product search and recommendation
-  - Q&A sites like Zhihu
+1. PaddlePaddle Cloud
+    1. Use the cluster of the State Key Lab of Deep Learning
+    1. Use highly efficient multiple-user resource allocation system (Kubernetes)
+    1. The web page for user account registration and log-in.
+    1. Access distributed filesystem using a command-line tool.
+    1. Launch and monitor distributed jobs using a command-line tool.
+    1. **Data Security**: configure the network to prevent outbound link and leaking of data on the cluster.
 
 
-## Data Consortium
+## Open Data
 
-When we asked Qi what's the next step after opening data, he was considering building a data consortium -- the users of our open data should contribute their data.  I don't quite understand how to build this positive feedback, and we didn't have time to ask for more details.  So here follows what I can think of:
+1. Security data
+   - According to 马杰, this would shock the network security society.
+1. Video segmentation data
+   - Current the largest dataset contains 80,000 images,
+   - We can open 1,000,000,000 images by July 5. Up to 10M in the future.
+1. Fine-grained image classification data
+   - with Chinese labels
+1. Medical image data
+1. Speech data
+1. NLP data
 
-1. Limit the access of data:
-   - user programs running on Baidu Cloud read the data via an API.
-   - we need to prevent users from sending the data out of Baidu Cloud (how?)
+## Open Models
 
-1. Contributing
+From now on to December 30
 
-   - measure the quality of user-contributed data 
-     - by testing models trained using the data with a test data for each vertical domain like speech recognition.
+   1. Speech
+      DeepSpeech DeepVoice, and DeepSpeaker
+   1. Computer Vision
+      - well-know open models in PaddlePaddle format: VGG, ResNet, GoogleNet 
+      - classification, detection, and segmentation algorithms in classical papers
+      - metric learning for recognition (publish later, internal use first)
+   1. NLP
+      - machine translation
+      - text relevance comparison
 
-## PaddlePaddle itself
+## Open Course
+
+From now on to December 30
+
+- Describe above works in new chapters of book.paddlepaddle.org, and bring it into universities.
+- Enrich online video courses (already recorded and to be published on 百度学院)
+- Encourage students to use PaddlePaddle on PaddlePaddle Cloud.
+- Intern program
 
 ### Refactorization (by August)
 
