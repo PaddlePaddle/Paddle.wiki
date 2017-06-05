@@ -24,9 +24,25 @@ NodeDef {
 Node中包含计算op，数据inputs和设备信息device(cpu or gpu)。
 
 ### tensor
+header file(https://github.com/tensorflow/tensorflow/blob/master/tensorflow/core/framework/tensor.h)
+
 和其他的神经网络框架类似，tensor用来描述一个多维数组(A tensor simply identifies a multidimensional array or list)，主要有三个属性Ranks, Shapes, and Types(https://www.tensorflow.org/programmers_guide/dims_types)。
 
 tensorflow的tensor主要基于Eigen::Tensor并且做了大量的扩展。
+引用的eigen文件(https://github.com/RLovelett/eigen/blob/master/unsupported/Eigen/CXX11/Tensor)
+
+从构造函数可以看出起主要成员：
+```cpp
+  /// \brief Creates a tensor with the input `type` and `shape`, using
+  /// the allocator `a` and the specified "allocation_attr" to
+  /// allocate the underlying buffer. 
+  Tensor(Allocator* a, DataType type, const TensorShape& shape,
+         const AllocationAttributes& allocation_attr);
+```
+tensorflow的tensor可以通过Allocator来分配和管理buffer。(https://github.com/tensorflow/tensorflow/blob/master/tensorflow/core/framework/allocator.h#L65)
+```shell
+Allocator is an abstract interface for allocating and deallocating device memory.
+```
 
 ### operator and opkernel.
 refs: (https://www.tensorflow.org/extend/adding_an_op)
