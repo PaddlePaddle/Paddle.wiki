@@ -177,7 +177,7 @@ private:
 ```
 
 ### 总结
-Caffe2的不足如下：
+Caffe2的一些有待考虑的设计如下：
 
 - 不支持multi-CPU训练
 - 通过NCCL库支持multi-GPU训练；在C++端封装NCCL相关的allreduce，gather等op；然后在Python端实现parallize_model，调用NCCL的相关op
