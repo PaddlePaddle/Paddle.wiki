@@ -179,7 +179,7 @@ private:
 ### 总结
 Caffe2的一些有待考虑的设计如下：
 
-- 不支持multi-CPU core训练
+- 不支持multi-thread训练
 - 通过NCCL库支持multi-GPU训练；在C++端封装NCCL相关的allreduce，gather等op；然后在Python端实现parallize_model，调用NCCL的相关op
 - 与Python强绑定；使用pybind11库来直接暴露C++的API；没有实现C-API，无法增加多语言的绑定
 
