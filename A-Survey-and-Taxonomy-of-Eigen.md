@@ -172,7 +172,7 @@ m3 = m1 + m2 + m3;
 
   - build a expression tree
 
-   <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/expression.png" width=500>
+   <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/expression.png" width=300>
 
    **m3 = ** m1 + m2 + m3
 
@@ -199,4 +199,4 @@ m3 = m1 + m2 + m3;
  
  Conclusion: m3 = m1 + m2 + m3; 
 
-   <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/eva_expression.png" width=500>
+   <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/eva_expression.png" width=600>
