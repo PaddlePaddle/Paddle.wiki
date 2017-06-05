@@ -6,7 +6,7 @@ Codebase refactorization by August 31. Others by November 30.
    1. Rewrite to make it easy to read and to contribute.
    1. Improve usability
        1. detailed error messages and hints.
-       1. program distributed jobs in Web page using Jupyter Notebook.
+       1. program distributed jobs in Web pages using Jupyter Notebook.
    1. Improve performance.
       1. Support float16 to make full use of Volta in training
       1. Fine tune the use of cuDNN for efficient training
@@ -55,5 +55,5 @@ From now on to December 30
 - Describe above works in new chapters of book.paddlepaddle.org, and bring it into universities.
 - Enrich online video courses (already recorded and to be published on 百度学院)
 - Encourage students to use PaddlePaddle on PaddlePaddle Cloud.
-- Intern program
+- Intern program: push the limit of Deep Learning.
 
