@@ -1,5 +1,5 @@
 ### 概述
-tensorflow是目前流行最广泛，影响力最大的分布式神经网络框架。它基于计算图来描述计算过程，提供了完善而灵活的分布式支持，既方便研究和做实验，工程性能上也不算差而且在迅速改善。
+tensorflow是一个分布式神经网络框架。它基于计算图来描述计算过程，提供了完善而灵活的分布式支持，既方便研究和做实验，工程性能上也不太差。
 
 ### 计算图描述
 A TensorFlow computation is described by a directed graph, which is composed of a set of nodes. The graph represents a dataflow computation.
