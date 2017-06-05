@@ -22,6 +22,7 @@ Codebase refactorizing by August 31; others by November 30.
 
 1. PaddlePaddle Cloud
    1. Use same tech stack as the State Key Lab cluster.
+   1. Deployable to enterprise clients.
 
 ## Open Data
 
