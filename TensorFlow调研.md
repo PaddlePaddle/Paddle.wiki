@@ -118,14 +118,14 @@ client的主要作用：
 
 #### Master
 master的主要作用：
-1.create subgraph for each device(one per device). 负责将client构建好的graph切分成子graph，并且添加相应的通信节点(多机)。
-2.device placement. Master需要把切分好的子计算graph分配到不同的计算设备上。
-3.register/run subgraph. 驱动各个设备运行各自分到的subgraph。
+1. create subgraph for each device(one per device). 负责将client构建好的graph切分成子graph，并且添加相应的通信节点(多机)。
+2. device placement. Master需要把切分好的子计算graph分配到不同的计算设备上。
+3. register/run subgraph. 驱动各个设备运行各自分到的subgraph。
 
 ### Worker
 worker的主要作用: 
-1.access to one or more computational devices (such as CPU cores or GPU cards) 
-2.execute graph nodes on those devices as instructed by the master. 
+1. access to one or more computational devices (such as CPU cores or GPU cards) 
+2. execute graph nodes on those devices as instructed by the master. 
 
 
 
