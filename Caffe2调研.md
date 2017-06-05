@@ -4,7 +4,7 @@
 
 Context是Operator在特定设备上执行所需要一切的封装。而其他所有的与特定设备相关的抽象，都是类模板。比如，表示在特定设备上的一个Tensor，在特定设备上执行的Operator等。
 
-```
+```c++
 template <class Context> class Tensor {};
 
 template <class Context>
@@ -23,7 +23,7 @@ class Operartor : public OperarorBase {};
 
 对特定设备上一段连续内存的View，包含一个指向内存块的裸指针
 
-```
+```c++
 typedef int64_t TIndex;
 template <class Context>
 class Tensor {
@@ -39,7 +39,7 @@ protected:
 ### Blob
 Blob是一个通用的放置一个有类型指针的容器，通常情况下放置的是Tensor。 Blob负责管理存放的指针。
 
-```
+```c++
 class Blob {
 public:
   Blob() : meta_(), pointer_(nullptr) {}
@@ -55,7 +55,7 @@ private:
 Operator在特定设备上执行，所有的派生类必须实现RunOnDevice的方法，用于描述在特定设备上执行的计算。
 
 
-```
+```c++
 class OperatorBase {
 private:
   OperatorDef operator_def_;
@@ -77,7 +77,7 @@ protected:
 
 在Caffe2中所有计算都使用Operator进行表示，包括optimizer，多GPU通信，多机通信，数据载入等。下面举例进行说明：
 
-```
+```c++
 template <typename T, class Context>
 class AdagradOp final : public Operator<Context> {};
 
@@ -110,7 +110,7 @@ public:
 Net中包含了一系列Operator。Caffe2中基于NetBase，派生出了SimpleNet。
 
 
-```
+```c++
 class NetBase {
 public:
   virtual bool Run() = 0;
@@ -126,7 +126,7 @@ protected:
 
 SimpleNet会依次执行所包含的Operator。同时，为了进一步的优化神经网络的执行过程，Caffe2也提供了DAGNetBase。DAGNetBase要较为复杂，同时需要实现自己的执行引擎。
 
-```
+```c++
 namespace internal {
 struct OperatorNode {
   unique_ptr<OperatorBase> operator_;
@@ -168,7 +168,7 @@ protected:
 
 Workspace中包含了一切运行时创建的对象，包括所有的Blob，以及Net等。
 
-```
+```c++
 class Workspace {
 private:
   BlobMap blob_map_;
