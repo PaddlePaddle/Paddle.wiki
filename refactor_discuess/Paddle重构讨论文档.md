@@ -17,6 +17,8 @@ TBD
 
 - [[dynet调研]]
 
+- [[Caffe2调研]]
+
 ### 使用场景的对比
 
 #### Neural MT
