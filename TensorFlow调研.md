@@ -105,7 +105,9 @@ REGISTER_KERNEL_BUILDER(Name("ZeroOut").Device(DEVICE_CPU), ZeroOutOp);
 
 ### 分布式实现
 refs: (https://www.tensorflow.org/extend/architecture)
+
 tensorflow对分布式的支持还是很灵活和完善的，不过因为暴露的接口过于底层，难以理解和上手。
+
 在tensorflow分布式系统中，主要有三个角色：client，master和worker。
 
 #### Client
