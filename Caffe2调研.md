@@ -1,6 +1,3 @@
-##caffe2
-
-
 
 ### Context
 
