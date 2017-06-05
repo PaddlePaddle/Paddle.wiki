@@ -88,4 +88,27 @@ REGISTER_KERNEL_BUILDER(Name("ZeroOut").Device(DEVICE_CPU), ZeroOutOp);
 ```
 
 ### 分布式实现
+refs: (https://www.tensorflow.org/extend/architecture)
 tensorflow对分布式的支持还是很灵活和完善的，不过因为暴露的接口过于底层，难以理解和上手。
+在tensorflow分布式系统中，主要有三个角色：client，master和worker。
+
+#### Client
+client的主要作用：
+1. construct graph，构建计算图。
+2. uses the Session to communicate with the master. 用Session来和master通信，管理计算图的分发和计算资源。
+3. runStep. 驱动计算step。
+
+#### Master
+master的主要作用：
+1.create subgraph for each device(one per device). 负责将client构建好的graph切分成子graph，并且添加相应的通信节点(多机)。
+2.device placement. Master需要把切分好的子计算graph分配到不同的计算设备上。
+3.register/run subgraph. 驱动各个设备运行各自分到的subgraph。
+
+### Worker
+worker的主要作用: 
+1.access to one or more computational devices (such as CPU cores or GPU cards) 
+2.execute graph nodes on those devices as instructed by the master. 
+
+
+
+
