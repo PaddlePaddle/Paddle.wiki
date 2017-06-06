@@ -1,3 +1,5 @@
+mshadow除了Tensor的表示以外，还包含了计算的实现。为了保证计算高效，mshadow的整体设计参考了惰性计算（lazy operation）的原则。关于lazy operation的详细信息可以参考[这里](https://github.com/dmlc/mshadow/blob/master/guide/exp-template/README.md)。
+
 ## Exp
 Exp是mshaow中最重要的部分，用于表示一个表达式，例如`a+b`。任何可以放在`=`两边的内容都可以被认为是`Exp`。显然，单一的一个tensor也是一个Exp。`Exp`的基类定义如下：
 
@@ -40,7 +42,7 @@ struct Exp {
 - `TransposeExp`转置表达式
 - `DotExp`点积操作
 
-其中`RValueExp`是`Tensor`、`Tensor1D`等具体数据类型的基类，同时它也是唯一一个可以放在等号左边的`Exp`。mshadow通过重载`RValueExp`的`+=`、`-=`等和赋值有关的operator实现了惰性计算（lazy operation）。关于lazy operation的更多信息可以参考[这里](https://github.com/dmlc/mshadow/blob/master/guide/exp-template/README.md)。
+其中`RValueExp`是`Tensor`、`Tensor1D`等具体数据类型的基类，同时它也是唯一一个可以放在等号左边的`Exp`。mshadow通过重载`RValueExp`的`+=`、`-=`等和赋值有关的operator实现了惰性计算（lazy operation）。
 
 ## Shape
 
