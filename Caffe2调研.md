@@ -10,18 +10,20 @@ template <class Context> class Tensor {};
 template <class Context>
 class Operartor : public OperarorBase {};
 ```
-根据具体设备的不同，Context可以有各种各样的类型，例如CPUContext，CUDAContext等。每种Context都可以包含一些自己独有的函数，所有的Context都必须实现以下几个函数：
+根据具体设备的不同，Context可以有各种各样的类型，例如CPUContext，CUDAContext等。所有的Context都必须实现以下几个函数：
 
 - `static void* New(size_t nbytes)`设备上的内存申请
 - `static void* Delete(void* data)`设备上的内存释放
 - `void SwitchToDevice()`实现切换设备的方法
 - `bool FinishDeviceComputation()`Operator在设备上运行结束后的收尾工作
 - `template <class SrcContext, class DstContext> void CopyBytes(...)`实现不同设备之间相互拷贝的方法
+- `template <typename T, class SrcContext, class DstContext> void Copy(...)`对void CopyBytes(...)的封装
 
 当然，在这些必须的函数基础上，Context可以根据自己的实际情况包含一些自己独有的函数，例如：
 - 负责特定设备上的资源管理，比如CUDAContext包含的stream，cublasHandle等
 - 负责随机数的生成
 
+在Tensor和Operator中，包含一个Context类型的成员变量`context_`。当Tensor和Operator需要执行与设备相关的操作时，就调用`context_`中的对应函数来实现。
 
 ### Tensor
 
