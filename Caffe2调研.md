@@ -2,7 +2,7 @@
 ### Context
 
 
-Context是Operator在特定设备上执行所需要一切的封装。而其他所有的与特定设备相关的抽象，都是类模板。比如，表示在特定设备上的一个Tensor，在特定设备上执行的Operator等。
+`Context`是与特定设备相关的操作的封装，其中包含了在具体设备上运行Operator所必须的各种内容。它作为Tensor和Operator的模板参数，用于特化出不同设备上的Tensor和Operator。
 
 ```c++
 template <class Context> class Tensor {};
@@ -10,13 +10,17 @@ template <class Context> class Tensor {};
 template <class Context>
 class Operartor : public OperarorBase {};
 ```
+根据具体设备的不同，Context可以有各种各样的类型，例如CPUContext，CUDAContext等。每种Context都可以包含一些自己独有的函数，所有的Context都必须实现以下几个函数：
 
+- `static void* New(size_t nbytes)`设备上的内存申请
+- `static void* Delete(void* data)`设备上的内存释放
+- `void SwitchToDevice()`实现切换设备的方法
+- `bool FinishDeviceComputation()`Operator在设备上运行结束后的收尾工作
+- `template <class SrcContext, class DstContext> void CopyBytes(...)`实现不同设备之间相互拷贝的方法
 
-- 负责该设备上的内存管理，需要实现New，Delete方法
-- 实现切换设备的方法
-- 实现不同设备之间相互拷贝的方法
-- 随机数生成器
+当然，在这些必须的函数基础上，Context可以根据自己的实际情况包含一些自己独有的函数，例如：
 - 负责特定设备上的资源管理，比如CUDAContext包含的stream，cublasHandle等
+- 负责随机数的生成
 
 
 ### Tensor
