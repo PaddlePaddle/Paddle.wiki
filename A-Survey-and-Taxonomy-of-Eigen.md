@@ -122,7 +122,7 @@ raw_data[i+j*stride]
 
 ### Expression templates
 
-Example: 
+Example:
 
 ```c++
 m3 = m1 + m2 + m3;
