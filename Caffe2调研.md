@@ -65,7 +65,7 @@ private:
 
 
 template <class Context>
-clas Operator : public OperatorBase {
+class Operator : public OperatorBase {
 public:
   virtual bool RunOnDevice() = 0;
 protected:
