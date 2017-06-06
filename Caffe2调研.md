@@ -17,7 +17,7 @@ class Operartor : public OperarorBase {};
 - `void SwitchToDevice()`实现切换设备的方法
 - `bool FinishDeviceComputation()`Operator在设备上运行结束后的收尾工作
 - `template <class SrcContext, class DstContext> void CopyBytes(...)`实现不同设备之间相互拷贝的方法
-- `template <typename T, class SrcContext, class DstContext> void Copy(...)`对void CopyBytes(...)的封装
+- `template <typename T, class SrcContext, class DstContext> void Copy(...)`对`void CopyBytes(...)`的封装
 
 当然，在这些必须的函数基础上，Context可以根据自己的实际情况包含一些自己独有的函数，例如：
 - 负责特定设备上的资源管理，比如CUDAContext包含的stream，cublasHandle等
