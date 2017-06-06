@@ -40,7 +40,41 @@ protected:
 };
 ```
 
-`data_`指向一块连续的内存，```meta_```中存储了该块内存的数据类型信息。
+`data_`指向一块连续的内存，`meta_`中存储了该块内存的数据类型信息。
+
+### TypeMeta
+在Tensor的实现中，模板参数只有Context，并没有任何与数据类型相关的参数。为了描述Tensor中保存的数据的类型，Tensor中包含一个TypeMeta类型的成员变量`meta_`。
+
+TypeMeta主要包含以下内容：
+- `CaffeTypeId id_`类型T的唯一id，不同类型的id一定不同
+- `size_t itemsize_`类型T的`sizeof`结果
+- `PlacementNew ctor_`函数指针，用于初始化T类型数组中的每一个对象，数组长度作为参数传入
+- `TypedCopy copy_`函数指针，用于拷贝T类型的数组
+- `TypedDestructor dtor_`函数指针，用于销毁T类型数组中的每一个对象。数组长度作为参数传入
+
+事实上，如果类型T的定义已经存在，那么以上各项其实也都已经唯一确定。因此TypeMeta提供了Make函数模板来自动生成类型T对应的TypeMeta：
+```c++
+template <
+    typename T,
+    typename std::enable_if<
+        !std::is_fundamental<T>::value &&
+        std::is_copy_assignable<T>::value>::type* = nullptr>
+static TypeMeta Make() {
+  return TypeMeta(Id<T>(), ItemSize<T>(), _Ctor<T>, _Copy<T>, _Dtor<T>);
+}
+```
+其中`_Ctor<T>`、`_Copy<T>`、`_Dtor<T>`都是预先定义好的函数模板，例如数组对象初始化函数`_Ctor<T>`的定义：
+```c++
+template <typename T>
+static void _Ctor(void* ptr, size_t n) {
+  T* typed_ptr = static_cast<T*>(ptr);
+  for (int i = 0; i < n; ++i) {
+    new (typed_ptr + i) T;
+  }
+}
+```
+
+需要注意：虽然TypeMeta中包含了对T类型的数组中每个对象的析构操作，但是并不包含对数组本身的内存释放，数组本身的释放由Context中的Detele函数完成。因此完全释放一个Tensor的内存应该先调用`TypeMeta::Dtor<T>()`再调用`Context::Delete()`。
 
 ### Blob
 Blob是一个通用的放置一个有类型指针的容器，通常情况下放置的是Tensor。 Blob负责管理存放的指针。
