@@ -52,7 +52,7 @@ TypeMeta主要包含以下内容：
 - `TypedCopy copy_`函数指针，用于拷贝T类型的数组
 - `TypedDestructor dtor_`函数指针，用于销毁T类型数组中的每一个对象。数组长度作为参数传入
 
-事实上，如果类型T的定义已经存在，那么以上各项其实也都已经唯一确定。因此TypeMeta提供了Make函数模板来自动生成类型T对应的TypeMeta：
+如果类型T的定义已经确定，那么以上各项其实也都已经唯一确定。因此TypeMeta提供了Make函数模板来自动生成类型T对应的TypeMeta：
 ```c++
 template <
     typename T,
