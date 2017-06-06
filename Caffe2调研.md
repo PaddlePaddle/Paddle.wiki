@@ -27,7 +27,7 @@ class Operartor : public OperarorBase {};
 
 ### Tensor
 
-对特定设备上一段连续内存的View，包含一个指向内存块的裸指针
+对特定设备上一段连续内存的View，包含一个指向内存块的std::shared_ptr<void>指针
 
 ```c++
 typedef int64_t TIndex;
@@ -40,7 +40,7 @@ protected:
 };
 ```
 
-```data_```指向一块连续的内存，```meta_```中存储了该块内存的数据类型信息。
+`data_`指向一块连续的内存，```meta_```中存储了该块内存的数据类型信息。
 
 ### Blob
 Blob是一个通用的放置一个有类型指针的容器，通常情况下放置的是Tensor。 Blob负责管理存放的指针。
