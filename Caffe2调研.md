@@ -42,6 +42,8 @@ protected:
 
 `data_`指向一块连续的内存，`meta_`中存储了该块内存的数据类型信息。
 
+Tensor并未包含计算的部分，在Caffe2中，Tensor的计算工作由Eigen库完成。
+
 ### TypeMeta
 在Tensor的实现中，模板参数只有Context，并没有任何与数据类型相关的参数。为了描述Tensor中保存的数据的类型，Tensor中包含一个TypeMeta类型的成员变量`meta_`。
 
