@@ -89,6 +89,7 @@ private:
   void* pointer_ = nullptr;  
 };
 ```
+Operator的输入输出均为Blob。
 
 ### Operator
 
