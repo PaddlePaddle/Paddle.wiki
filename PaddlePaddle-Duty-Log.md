@@ -2,6 +2,29 @@
 
 Caretaker : @gangliao @guosheng
 
+* [issue 2405](https://github.com/PaddlePaddle/Paddle/issues/2405) 
+
+  - 问题描述：没有定义prelu的接口，activation func只定义了brelu，softrelu和relu函数，而且好像也没有完整的说明文档。请教一下如果想用prelu的话需要怎么修改接口呢。
+
+  - 跟进情况：**@lcy-seso 正在解决**
+
+* [issue 2409](https://github.com/PaddlePaddle/Paddle/issues/2409)
+
+  - 问题描述：The documentation of building doc is not consistent with the code. 
+
+  - 跟进情况：**@luotao1 答疑中**
+
+* [issue 2404](https://github.com/PaddlePaddle/Paddle/issues/2404)
+
+  - 问题描述： semantic_role_labeling demo中预测predict.sh无法跑通
+
+  - 跟进情况：**@lcy-seso** ：建议使用 paddle book 下 SRL 相关的代码。demo 目录下旧版本的 paddle 例子目前已经被移除。
+
+* [issue 2397](https://github.com/PaddlePaddle/Paddle/issues/2397)
+ 
+  - 问题描述：Is cuDNN/BLAS, MKL, Neon all BLAS compatible?
+
+  - 跟进情况：**@gangliao 答疑中**
 
 ## 2017-06-05
 
