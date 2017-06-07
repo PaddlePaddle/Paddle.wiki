@@ -146,9 +146,6 @@ public:
   }
 };
 ```
-### Registry
-
-Registry
 
 ### Net
 
@@ -208,6 +205,24 @@ protected:
   std::vector<std::unique_ptr<internal::Event>> events_;  
 };
 ```
+### Registry
+
+Registry是一个模板类，其模板参数和主要成员变量有：
+```c++
+template <class SrcType, class ObjectType, class... Args>
+class Registry {
+  typedef std::function<std::unique_ptr<ObjectType> (Args ...)> Creator;
+
+  CaffeMap<SrcType, Creator> registry_;
+  CaffeMap<SrcType, string> help_message_;
+  std::mutex register_mutex_;
+};
+```
+SrcType一般是std::string字符串，ObjectType则为某一种class。Args表示构造这种class可能需要的各项参数的类型。
+Registry的关键是registry_，这本质上是一个map，保存了一系列名字和构造函数之间的映射关系。在不同的Registry使用场景中这种映射关系所表达的意思也是不一样的。几种Registry的主要应用场景如下：
+- 注册各种Operator，这时ObjectType的类型为OperatorBase，registry_表示Operator的名称和其构造函数之间的映射关系。
+- 注册GradientOp，这时ObjectType的类型为GradientMakerBase，registry_表示Operator的名称和其对应的backward Operator之间的映射关系
+- 注册Net，这时ObjectType的类型为NetBase，registry_表示Net的名称和其构造函数之间的映射关系
 
 ### Workspace
 
