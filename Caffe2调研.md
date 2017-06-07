@@ -1,5 +1,5 @@
 
-### Context
+## Context
 
 
 `Context`是与特定设备相关的操作的封装，其中包含了在具体设备上运行Operator所必须的各种内容。它作为Tensor和Operator的模板参数，用于特化出不同设备上的Tensor和Operator。
@@ -25,7 +25,7 @@ class Operartor : public OperarorBase {};
 
 在Tensor和Operator中，包含一个Context类型的成员变量`context_`。当Tensor和Operator需要执行与设备相关的操作时，就调用`context_`中的对应函数来实现。
 
-### Tensor
+## Tensor
 
 对特定设备上一段连续内存的View，包含一个指向内存块的std::shared_ptr<void>指针
 
@@ -44,7 +44,7 @@ protected:
 
 Tensor并未包含计算的部分，在Caffe2中，Tensor的计算工作由Eigen库完成。
 
-### TypeMeta
+## TypeMeta
 在Tensor的实现中，模板参数只有Context，并没有任何与数据类型相关的参数。为了描述Tensor中保存的数据的类型，Tensor中包含一个TypeMeta类型的成员变量`meta_`。
 
 TypeMeta主要包含以下内容：
@@ -78,7 +78,7 @@ static void _Ctor(void* ptr, size_t n) {
 
 需要注意：虽然TypeMeta中包含了对T类型的数组中每个对象的析构操作，但是并不包含对数组本身的内存释放，数组本身的释放由Context中的Detele函数完成。因此完全释放一个Tensor的内存应该先调用`TypeMeta::Dtor<T>()`再调用`Context::Delete()`。
 
-### Blob
+## Blob
 Blob是一个通用的存放一个有类型指针的容器，通常情况下存放的是Tensor。 Blob利用成员变量`void* pointer_`指向被存放的对象。
 
 ```c++
@@ -93,7 +93,7 @@ private:
 ```
 Operator的输入输出均为Blob。在需要执行Tensor计算时，首先从Blob中取出pointer_指针并转换成Tensor<Context>类型，然后调用Tensor提供的data函数获取数据区域的裸指针，最后调用Eigen库进行计算。
 
-### Operator
+## Operator
 
 Operator在特定设备上执行，所有的派生类必须实现RunOnDevice的方法，用于描述在特定设备上执行的计算。
 
@@ -147,7 +147,7 @@ public:
 };
 ```
 
-### Registry和OpSchemaRegistry
+## Registry和OpSchemaRegistry
 
 Caffe2中对Operator的注册分为三个部分：
 
@@ -180,7 +180,7 @@ static CaffeMap<string, OpSchema>& map();
 OpSchema类专门用于存放Operator的各项基本特性。
 
 
-### Net
+## Net
 
 Net中包含了一系列Operator。Caffe2中基于NetBase，派生出了SimpleNet。
 
@@ -239,7 +239,7 @@ protected:
 };
 ```
 
-### Workspace
+## Workspace
 
 Workspace中包含了一切运行时创建的对象，包括所有的Blob，以及Net等。
 
@@ -251,7 +251,7 @@ private:
 };
 ```
 
-### 总结
+## 总结
 Caffe2的一些有待考虑的设计如下：
 
 - 不支持multi-thread训练
