@@ -39,6 +39,8 @@ where `SERVER_URL="http://172.19.32.20:8111"` is full URL for TeamCity server, a
 
 **NOTE:** Because we need to build the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image. The container should be run with `—privileged` flag to enable new Docker daemon running within your container.
 
+For CI that need to use GPU through `nvidia-docker`, this method does not work, since `nvidia-docker` is not visible inside the container. We need to launch the build agent without docker: See [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent)
+
 ### PaddlePaddle CI DashBoard
 
 To login and monitor the status of tasks, simply click the following dashboard.
