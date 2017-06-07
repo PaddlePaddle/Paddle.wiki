@@ -128,5 +128,9 @@ worker的主要作用:
 2. execute graph nodes on those devices as instructed by the master. 
 
 
+### 疑问：
+optimizer如何表达？
+反向传播如何实现？
+protobuf表达的好坏？
 
 
