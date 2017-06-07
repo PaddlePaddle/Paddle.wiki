@@ -42,7 +42,7 @@ protected:
 
 `data_`指向一块连续的内存，存放了Tensor的具体数据，`meta_`中存储了该块内存的数据类型信息。
 
-Tensor并未包含计算的部分，在Caffe2中，Tensor的计算工作由Eigen库完成。
+Tensor并未包含计算的部分，在Caffe2中，部分CPU上的计算调用Eigen库完成，其他则采用在Operator中直接手写循环的方式实现。
 
 ## TypeMeta
 在Tensor的实现中，模板参数只有Context，并没有任何与数据类型相关的参数。为了描述Tensor中保存的数据的类型，Tensor中包含一个TypeMeta类型的成员变量`meta_`。
@@ -91,7 +91,7 @@ private:
   void* pointer_ = nullptr;  
 };
 ```
-Operator的输入输出均为Blob。在需要执行Tensor计算时，首先从Blob中取出pointer_指针并转换成Tensor<Context>类型，然后调用Tensor提供的data函数获取数据区域的裸指针，最后调用Eigen库进行计算。
+Operator的输入输出均为Blob。在需要执行Tensor计算时，首先从Blob中取出pointer_指针并转换成Tensor<Context>类型，然后调用Tensor提供的data函数获取数据区域的裸指针，最后手写循环或者调用Eigen库进行计算。
 
 ## Operator
 
