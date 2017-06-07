@@ -18,13 +18,21 @@ Caretaker : @gangliao @guosheng
 
   - 问题描述： semantic_role_labeling demo中预测predict.sh无法跑通
 
-  - 跟进情况：**@lcy-seso** ：建议使用 paddle book 下 SRL 相关的代码。demo 目录下旧版本的 paddle 例子目前已经被移除。
+  - 跟进情况：**@lcy-seso 已解决** ：建议使用 paddle book 下 SRL 相关的代码。demo 目录下旧版本的 paddle 例子目前已经被移除。
 
 * [issue 2397](https://github.com/PaddlePaddle/Paddle/issues/2397)
  
   - 问题描述：Is cuDNN/BLAS, MKL, Neon all BLAS compatible?
 
   - 跟进情况：**@gangliao 答疑中**
+
+* [issue 2402](https://github.com/PaddlePaddle/Paddle/issues/2402)
+
+  - 问题描述： Markdown documents can not use Chinese link
+
+  - 跟进情况： **@luotao @Qijun 待跟进**
+
+总结： 5个issue中，其中有三个与代码文档的一致性有关，建议开展文档梳理工作。
 
 ## 2017-06-05
 
