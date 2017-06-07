@@ -47,10 +47,8 @@ To login and monitor the status of tasks, simply click the following dashboard.
 
 Current [CI DashBoard](http://172.19.32.20:8111/)
 
-```bash
-# login Account: admin
-# login Password: dev-paddle
-```
+You can login as a guest.
+For administrator login info, please ask in Paddle Hi Group.
 
 ### Projects in CI
 
