@@ -128,6 +128,12 @@ worker的主要作用:
 2. execute graph nodes on those devices as instructed by the master. 
 
 
+### Gradient计算
+https://www.tensorflow.org/versions/r0.11/api_docs/python/train/gradient_computation
+
+https://www.tensorflow.org/api_guides/python/train#gradient_computation
+TensorFlow provides functions to compute the derivatives for a given TensorFlow computation graph, adding operations to the graph. The optimizer classes automatically compute derivatives on your graph
+
 ### 疑问：
 1. optimizer如何表达？
 2. 反向传播如何实现？
