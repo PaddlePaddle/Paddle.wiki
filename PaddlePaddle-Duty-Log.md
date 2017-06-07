@@ -9,13 +9,13 @@ Caretaker: @luotao @fengjiayi
 
 ### Github Issue
 
-1. Threaded MKL for paddle #2379 
+* Threaded MKL for paddle #2379 
 
-* 问题描述：在Intel Xeon Phi上跑Paddle，启动10个trainer。用多线程的MKL库libmkl_intel_thread.so，比使用单线程的MKL库libmkl_sequential.so，来的慢。
+   问题描述：在Intel Xeon Phi上跑Paddle，启动10个trainer。用多线程的MKL库libmkl_intel_thread.so，比使用单线程的MKL库libmkl_sequential.so，来的慢。
 
   - 跟进情况：**@liuyiqun01** 排查中。
 
-2. paddle用户交流群
+### paddle用户交流群
 
 * FC等layer的序列信息在哪里被保存下来？ 
 
