@@ -40,7 +40,7 @@ protected:
 };
 ```
 
-`data_`指向一块连续的内存，`meta_`中存储了该块内存的数据类型信息。
+`data_`指向一块连续的内存，存放了Tensor的具体数据，`meta_`中存储了该块内存的数据类型信息。
 
 Tensor并未包含计算的部分，在Caffe2中，Tensor的计算工作由Eigen库完成。
 
@@ -79,7 +79,7 @@ static void _Ctor(void* ptr, size_t n) {
 需要注意：虽然TypeMeta中包含了对T类型的数组中每个对象的析构操作，但是并不包含对数组本身的内存释放，数组本身的释放由Context中的Detele函数完成。因此完全释放一个Tensor的内存应该先调用`TypeMeta::Dtor<T>()`再调用`Context::Delete()`。
 
 ### Blob
-Blob是一个通用的放置一个有类型指针的容器，通常情况下放置的是Tensor。 Blob负责管理存放的指针。
+Blob是一个通用的存放一个有类型指针的容器，通常情况下存放的是Tensor。 Blob利用成员变量`void* pointer_`指向被存放的对象。
 
 ```c++
 class Blob {
@@ -91,7 +91,7 @@ private:
   void* pointer_ = nullptr;  
 };
 ```
-Operator的输入输出均为Blob。
+Operator的输入输出均为Blob。在需要执行Tensor计算时，首先从Blob中取出pointer_指针并转换成Tensor<Context>类型，然后调用Tensor提供的data函数获取数据区域的裸指针，最后调用Eigen库进行计算。
 
 ### Operator
 
@@ -146,7 +146,9 @@ public:
   }
 };
 ```
+### Registry
 
+Registry
 
 ### Net
 
