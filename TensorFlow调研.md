@@ -129,8 +129,8 @@ worker的主要作用:
 
 
 ### 疑问：
-optimizer如何表达？
-反向传播如何实现？
-protobuf表达的好坏？
-
+1. optimizer如何表达？
+2. 反向传播如何实现？
+3. protobuf表达的好坏？
+4. tensor和eigen如何结合的？
 
