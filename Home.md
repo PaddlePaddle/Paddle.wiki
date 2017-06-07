@@ -3,6 +3,7 @@ Welcome to the Paddle wiki!
 [Check Paddle Statistics](https://github.com/baidu/Paddle/wiki/Check-Paddle-Statistics)
 
 [Paddle Members on Duty](https://github.com/baidu/Paddle/wiki/Paddle-Members-on-Duty)
+
 [Paddle Duty Record](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Duty-Log)
 
 [Paddle TeamCity CI](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-CI-on-TeamCity)
