@@ -147,6 +147,39 @@ public:
 };
 ```
 
+### Registry和OpSchemaRegistry
+
+Caffe2中对Operator的注册分为三个部分：
+
+- 对Op构造函数的注册  
+- 对Op的基本特性的注册，基本特性包括输入输出的参数个数等各项配置  
+- 对Op所对应的backword Op的注册。在Caffe2中，forword和backword操作在不同的Op中实现，因此需要对他们之间的对应关系进行注册。
+
+构造函数和backword Op注册在Registry模板类中。其模板参数和主要成员变量有：
+
+```c++
+template <class SrcType, class ObjectType, class... Args>
+class Registry {
+  typedef std::function<std::unique_ptr<ObjectType> (Args ...)> Creator;
+
+  CaffeMap<SrcType, Creator> registry_;
+  CaffeMap<SrcType, string> help_message_;
+  std::mutex register_mutex_;
+};
+```
+SrcType一般是std::string字符串，ObjectType则为某一种class。Args表示构造这种class可能需要的各项参数的类型。  
+
+注册信息保存在registry_中，这本质上是一个map。SrcType一般表示被注册的Op的名称，Creator则随注册场景而变化。
+
+对Op基本特性的注册则在OpSchemaRegistry类中实现。与Registry类似，其核心也是一个map：
+
+```c++
+static CaffeMap<string, OpSchema>& map();
+```
+
+OpSchema类专门用于存放Operator的各项基本特性。
+
+
 ### Net
 
 Net中包含了一系列Operator。Caffe2中基于NetBase，派生出了SimpleNet。
@@ -205,26 +238,6 @@ protected:
   std::vector<std::unique_ptr<internal::Event>> events_;  
 };
 ```
-### Registry
-
-Registry是一个模板类，其模板参数和主要成员变量有：
-```c++
-template <class SrcType, class ObjectType, class... Args>
-class Registry {
-  typedef std::function<std::unique_ptr<ObjectType> (Args ...)> Creator;
-
-  CaffeMap<SrcType, Creator> registry_;
-  CaffeMap<SrcType, string> help_message_;
-  std::mutex register_mutex_;
-};
-```
-SrcType一般是std::string字符串，ObjectType则为某一种class。Args表示构造这种class可能需要的各项参数的类型。  
-
-Registry的关键是registry_，这本质上是一个map，保存了一系列名字和构造函数之间的映射关系。在不同的Registry使用场景中这种映射关系所表达的意思也是不一样的。几种Registry的主要应用场景如下：
-
-- 注册各种Operator，这时ObjectType的类型为OperatorBase，registry_表示Operator的名称和其构造函数之间的映射关系。
-- 注册GradientOp，这时ObjectType的类型为GradientMakerBase，registry_表示Operator的名称和其对应的backward Operator之间的映射关系
-- 注册Net，这时ObjectType的类型为NetBase，registry_表示Net的名称和其构造函数之间的映射关系
 
 ### Workspace
 
@@ -250,6 +263,3 @@ Caffe2的优点：
 - CPU代码和GPU代码组织清晰，编译简洁
 - 所有的操作都抽象为Operator，接口统一
 - 提供了顺序执行的SimpleNet，以及可以并行执行的DAGNet
-
-
-
