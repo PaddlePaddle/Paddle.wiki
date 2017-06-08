@@ -15,16 +15,20 @@ set_place(p);
 
     auto darray3 = ones(make_ddim({dim1, dim2}), 2.0f);
 
-    **binary_op(plus(), darray1, darray2, darray3);**
+    binary_op(plus(), darray1, darray2, darray3);
 
     for (int i = 0; i < dim1; i++) {
         for (int j = 0; j < dim2; j++) {
             ASSERT_EQUAL(darray3[make_ddim({i, j})], 7.5f);
         }
     }
+}
 ```
 
 ### Eigen
+
+Please check out https://github.com/PaddlePaddle/Paddle/wiki/A-Survey-and-Taxonomy-of-Eigen
+to find out more details about Eigen.
 
 ```c++
   Tensor<float, 3> in1(Eigen::array<Eigen::DenseIndex, 3>(72,53,97));
@@ -61,7 +65,7 @@ set_place(p);
   Eigen::TensorMap<Eigen::Tensor<float, 3> > gpu_in3(d_in3, Eigen::array<Eigen::DenseIndex, 3>(72,53,97));
   Eigen::TensorMap<Eigen::Tensor<float, 3> > gpu_out(d_out, Eigen::array<Eigen::DenseIndex, 3>(72,53,97));
 
-  **gpu_out.device(gpu_device) = gpu_in1 + gpu_in2 * gpu_in3;**
+  gpu_out.device(gpu_device) = gpu_in1 + gpu_in2 * gpu_in3;
 
   assert(cudaMemcpyAsync(out.data(), d_out, out_bytes, cudaMemcpyDeviceToHost, gpu_device.stream()) == cudaSuccess);
   assert(cudaStreamSynchronize(gpu_device.stream()) == cudaSuccess);
