@@ -6,7 +6,7 @@ Give an example how to do addition on GPU.
 ### Majel
 
 ```c++
-set_place(CpuPlace());
+set_place(GpuPlace());
 {
     const int dim1 = 2;
     const int dim2 = 3;
