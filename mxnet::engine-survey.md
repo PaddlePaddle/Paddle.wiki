@@ -76,7 +76,7 @@ virtual void PushSync(Fn exec_fun, Context exec_ctx,
 代码的逻辑是
 
 -   engine.h 做对外接口，其中提供一个单例 `static Engine* Engine::Get()` 来获取底层具体的 engine 实例；
--   `naive_engine.cc` , `threaded_engine.cc` , `threaded_engine_perdevice.cc`  三个文件实现了三种 engine；
+-   `naive_engine.cc` , `threaded_engine_pooled.cc` , `threaded_engine_perdevice.cc`  三个文件实现了三种 engine；
 -   `profiler.cc` 实现了 `class Profiler` 来追踪 `mxnet::engine` 运行中的信息，方便性能调优和 debug。
 
 
