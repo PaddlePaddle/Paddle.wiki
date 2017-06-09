@@ -40,7 +40,7 @@ TBD
 #### ...
 
 ### 实现方面的对比
-
+- [mxnet::engine survey](https://github.com/PaddlePaddle/Paddle/wiki/mxnet::engine-survey)
 #### 层与操作的注册机制
 
 [[神经网络层与操作注册机制调研]]
