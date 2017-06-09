@@ -2,31 +2,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents">
 <ul>
-<li><a href="#org2bd592d">1. 总结</a></li>
-<li><a href="#orgf057b2c">2. API 及功能</a>
+<li><a href="#org53c39d2">1. 总结</a></li>
+<li><a href="#org9ae822b">2. API 及功能</a>
 <ul>
-<li><a href="#org753be15">2.1. engine 接口</a></li>
-<li><a href="#orgdaf8098">2.2. <code>threaded_engine</code>  实现</a>
+<li><a href="#orgd5a999a">2.1. engine 接口</a></li>
+<li><a href="#org88e8cd0">2.2. <code>threaded_engine</code>  实现</a>
 <ul>
-<li><a href="#orgc38a756">2.2.1. <code>Var</code></a></li>
-<li><a href="#orgd139175">2.2.2. AppendReadDependency</a></li>
-<li><a href="#org8a12667">2.2.3. AppendWriteDependency</a></li>
-<li><a href="#org2f81271">2.2.4. CompleteReadDependency</a></li>
-<li><a href="#org9750c8b">2.2.5. CompleteWriteDependency</a></li>
+<li><a href="#orgc5caa08">2.2.1. <code>Var</code></a></li>
+<li><a href="#org500dc2c">2.2.2. AppendReadDependency</a></li>
+<li><a href="#org9417a7b">2.2.3. AppendWriteDependency</a></li>
+<li><a href="#orgb9f34f0">2.2.4. CompleteReadDependency</a></li>
+<li><a href="#org62fecd6">2.2.5. CompleteWriteDependency</a></li>
 </ul>
 </li>
-<li><a href="#org6601cbd">2.3. Engine 总接口</a></li>
-<li><a href="#orgf3d1c73">2.4. ThreadedEnginePooled</a></li>
-<li><a href="#orgf83db0c">2.5. ThreadedEnginePerDevice</a></li>
+<li><a href="#org9d73056">2.3. Engine 总接口</a></li>
+<li><a href="#orgf0a2614">2.4. ThreadedEnginePooled</a></li>
+<li><a href="#org395f88f">2.5. ThreadedEnginePerDevice</a></li>
 </ul>
 </li>
-<li><a href="#org3c80755">3. 参考文献</a></li>
+<li><a href="#orgc267715">3. 参考文献</a></li>
 </ul>
 </div>
 </div>
 
 
-<a id="org2bd592d"></a>
+<a id="org53c39d2"></a>
 
 # 总结
 
@@ -47,7 +47,7 @@
 -   模块设立 `profiler` 来追踪执行及性能情况，方便人工分析
 
 
-<a id="orgf057b2c"></a>
+<a id="org9ae822b"></a>
 
 # API 及功能
 
@@ -57,7 +57,6 @@
 
 -   有依赖关系的 function 必须依次执行
 -   无依赖关系的 function 间并行执行
--
 
 执行的主要 API 如下：
 
@@ -67,20 +66,19 @@ virtual void PushSync(Fn exec_fun, Context exec_ctx,
                       std::vector<VarHandle> const& mutate_vars) = 0;
 ```
 
--   `exec_fun` ： 待执行的 fungine.cc~ , 实现原型
-    -   `threaded_engine.h/.cc` , 基于线程池的 engine
-        -   `threaded_engine_perdevice.h/.cc`  区分 device 的 engine 实现
-        -   `thread_engine_pooled` 所有 device 公用一个 pool 的实现
-    -   `thread_pool.h` , 一个简单线程池的实现
+-   `threaded_engine.h/.cc` , 基于线程池的 engine
+    -   `thread_engine_pooled` 所有 device 共用一个任务队列的实现
+    -   `threaded_engine_perdevice.h/.cc`  每个 device 单独分配任务队列的实现，针对 CPU/GPU 性能方面的考虑
+-   `thread_pool.h` , 一个简单线程池的实现
 
 代码的逻辑是
 
--   engine.h 做对外接口，其中提供一个单例 `static Engine* Engine::Get()` 来获取底层具体的 engine 实例；
+-   `engine.h`  做对外接口，其中提供一个单例 `static Engine* Engine::Get()` 来获取底层具体的 engine 实例；
 -   `naive_engine.cc` , `threaded_engine_pooled.cc` , `threaded_engine_perdevice.cc`  三个文件实现了三种 engine；
 -   `profiler.cc` 实现了 `class Profiler` 来追踪 `mxnet::engine` 运行中的信息，方便性能调优和 debug。
 
 
-<a id="org753be15"></a>
+<a id="orgd5a999a"></a>
 
 ## engine 接口
 
@@ -245,14 +243,14 @@ class MXNET_API Engine {
 };  // class Engine
 ```
 
-<a id="orgdaf8098"></a>
+<a id="org88e8cd0"></a>
 
 ## `threaded_engine`  实现
 
 在 `thread_engine.h` 中包括了实现中的一些概念，比如
 
 
-<a id="orgc38a756"></a>
+<a id="orgc5caa08"></a>
 
 ### `Var`
 
@@ -322,7 +320,7 @@ head_ = new_var_block;
 <a id="AppendReadDependency"></a>
 
 
-<a id="orgd139175"></a>
+<a id="org500dc2c"></a>
 
 ### AppendReadDependency
 
@@ -360,7 +358,7 @@ inline void ThreadedVar::AppendReadDependency(OprBlock* opr_block) {
 其中， `num_pedding_reads_` 只是一个 state，用于表示是否还有 Read 依赖，在判定能否删除该 `Var` 会用到。
 
 
-<a id="org8a12667"></a>
+<a id="org9417a7b"></a>
 
 ### AppendWriteDependency
 
@@ -397,7 +395,7 @@ inline void ThreadedVar::AppendWriteDependency(OprBlock* opr_block) {
 }
 ```
 
-<a id="org2f81271"></a>
+<a id="orgb9f34f0"></a>
 
 ### CompleteReadDependency
 
@@ -429,7 +427,7 @@ inline void ThreadedVar::CompleteReadDependency(Dispatcher dispatcher) {
 }
 ```
 
-<a id="org9750c8b"></a>
+<a id="org62fecd6"></a>
 
 ### CompleteWriteDependency
 
@@ -509,7 +507,7 @@ inline bool ThreadedVar::CompleteWriteDependency(Dispatcher dispatcher) {
 }
 ```
 
-<a id="org6601cbd"></a>
+<a id="org9d73056"></a>
 
 ## Engine 总接口
 
@@ -591,7 +589,7 @@ void ThreadedEngine::Push(OprHandle op, Context exec_ctx, int priority, bool pro
 -   `threaded_engine_perdevice.cc` 区分 device 的 engine
 
 
-<a id="orgf3d1c73"></a>
+<a id="orgf0a2614"></a>
 
 ## ThreadedEnginePooled
 
@@ -685,7 +683,7 @@ void ThreadWorker(dmlc::ConcurrentBlockingQueue<OprBlock*>* task_queue) {
 这里的线程池就是  `engine/thread_pool.h` 中的实现。
 
 
-<a id="orgf83db0c"></a>
+<a id="org395f88f"></a>
 
 ## ThreadedEnginePerDevice
 
@@ -829,7 +827,7 @@ inline void GPUWorker(int dev_id,
 }
 ```
 
-<a id="org3c80755"></a>
+<a id="orgc267715"></a>
 
 # 参考文献
 
