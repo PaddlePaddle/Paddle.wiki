@@ -1,3 +1,16 @@
+## 2017-06-09
+
+Caretaker : @typhoonzer(wuyi) @wanghaoshuang
+
+* receiver down
+    - @typhoonzer(wuyi) and @yancey1989(yanxu) fixed.
+
+* slurm cluster submit fails
+    - @typhoonzer(wuyi) work in progress.
+
+* [issue 2431](https://github.com/PaddlePaddle/Paddle/issues/2431)
+    - assign @lcy-seso
+
 ## 2017-06-08
 
 Caretaker : @qijun @sunxinghai
@@ -84,4 +97,3 @@ Caretaker: @luotao @fengjiayi
 * 相关性问题如何处理 
  
   - 跟进情况：已引导提问到 Issue #2382，排查中。
-
