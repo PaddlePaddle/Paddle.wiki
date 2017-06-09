@@ -1,3 +1,20 @@
+## 2017-06-08
+
+Caretaker : @qijun @sunxinghai
+
+* [issue 2421](https://github.com/PaddlePaddle/Paddle/issues/2421) 
+
+  - 问题描述：想利用PADDLE的训练程序对训练数据进行预测，为加快预测速度，对训练数据按照图片的宽度进行排序，batch_size=32, 然后在network.conf里面增加对输出层的信息输出，在程序运行完成后，发现log里面的输出信息有丢失。
+
+
+  - 跟进情况：**@qijun 待进一步跟进解决**
+
+* [issue 2422](https://github.com/PaddlePaddle/Paddle/issues/2422)
+
+  - 问题描述：Error : Wrong number or type of arguments for overloaded function 'IVector_create'
+
+  - 跟进情况：**@lcy-seso 已解决**，是用户配置网络不当造成的
+
 ## 2017-06-07
 
 Caretaker : @gangliao @guosheng
