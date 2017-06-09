@@ -2,31 +2,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents">
 <ul>
-<li><a href="#org53c39d2">1. 总结</a></li>
-<li><a href="#org9ae822b">2. API 及功能</a>
+<li><a href="#org6cf7533">1. 总结</a></li>
+<li><a href="#org9068b8d">2. API 及功能</a>
 <ul>
-<li><a href="#orgd5a999a">2.1. engine 接口</a></li>
-<li><a href="#org88e8cd0">2.2. <code>threaded_engine</code>  实现</a>
+<li><a href="#orga634648">2.1. engine 接口</a></li>
+<li><a href="#orgd1c7021">2.2. <code>threaded_engine</code>  实现</a>
 <ul>
-<li><a href="#orgc5caa08">2.2.1. <code>Var</code></a></li>
-<li><a href="#org500dc2c">2.2.2. AppendReadDependency</a></li>
-<li><a href="#org9417a7b">2.2.3. AppendWriteDependency</a></li>
-<li><a href="#orgb9f34f0">2.2.4. CompleteReadDependency</a></li>
-<li><a href="#org62fecd6">2.2.5. CompleteWriteDependency</a></li>
+<li><a href="#org94c1113">2.2.1. <code>Var</code></a></li>
+<li><a href="#org35c329f">2.2.2. AppendReadDependency</a></li>
+<li><a href="#org6cd9303">2.2.3. AppendWriteDependency</a></li>
+<li><a href="#orgc165026">2.2.4. CompleteReadDependency</a></li>
+<li><a href="#org2c14aeb">2.2.5. CompleteWriteDependency</a></li>
 </ul>
 </li>
-<li><a href="#org9d73056">2.3. Engine 总接口</a></li>
-<li><a href="#orgf0a2614">2.4. ThreadedEnginePooled</a></li>
-<li><a href="#org395f88f">2.5. ThreadedEnginePerDevice</a></li>
+<li><a href="#orgb62c3f4">2.3. Engine 总接口</a></li>
+<li><a href="#org40885ae">2.4. ThreadedEnginePooled</a></li>
+<li><a href="#orgc0e354d">2.5. ThreadedEnginePerDevice</a></li>
 </ul>
 </li>
-<li><a href="#orgc267715">3. 参考文献</a></li>
+<li><a href="#orgcdbea0b">3. 参考文献</a></li>
 </ul>
 </div>
 </div>
 
 
-<a id="org53c39d2"></a>
+<a id="org6cf7533"></a>
 
 # 总结
 
@@ -47,7 +47,7 @@
 -   模块设立 `profiler` 来追踪执行及性能情况，方便人工分析
 
 
-<a id="org9ae822b"></a>
+<a id="org9068b8d"></a>
 
 # API 及功能
 
@@ -78,7 +78,7 @@ virtual void PushSync(Fn exec_fun, Context exec_ctx,
 -   `profiler.cc` 实现了 `class Profiler` 来追踪 `mxnet::engine` 运行中的信息，方便性能调优和 debug。
 
 
-<a id="orgd5a999a"></a>
+<a id="orga634648"></a>
 
 ## engine 接口
 
@@ -243,14 +243,14 @@ class MXNET_API Engine {
 };  // class Engine
 ```
 
-<a id="org88e8cd0"></a>
+<a id="orgd1c7021"></a>
 
 ## `threaded_engine`  实现
 
 在 `thread_engine.h` 中包括了实现中的一些概念，比如
 
 
-<a id="orgc5caa08"></a>
+<a id="org94c1113"></a>
 
 ### `Var`
 
@@ -320,7 +320,7 @@ head_ = new_var_block;
 <a id="AppendReadDependency"></a>
 
 
-<a id="org500dc2c"></a>
+<a id="org35c329f"></a>
 
 ### AppendReadDependency
 
@@ -358,7 +358,7 @@ inline void ThreadedVar::AppendReadDependency(OprBlock* opr_block) {
 其中， `num_pedding_reads_` 只是一个 state，用于表示是否还有 Read 依赖，在判定能否删除该 `Var` 会用到。
 
 
-<a id="org9417a7b"></a>
+<a id="org6cd9303"></a>
 
 ### AppendWriteDependency
 
@@ -395,7 +395,7 @@ inline void ThreadedVar::AppendWriteDependency(OprBlock* opr_block) {
 }
 ```
 
-<a id="orgb9f34f0"></a>
+<a id="orgc165026"></a>
 
 ### CompleteReadDependency
 
@@ -427,7 +427,7 @@ inline void ThreadedVar::CompleteReadDependency(Dispatcher dispatcher) {
 }
 ```
 
-<a id="org62fecd6"></a>
+<a id="org2c14aeb"></a>
 
 ### CompleteWriteDependency
 
@@ -507,7 +507,7 @@ inline bool ThreadedVar::CompleteWriteDependency(Dispatcher dispatcher) {
 }
 ```
 
-<a id="org9d73056"></a>
+<a id="orgb62c3f4"></a>
 
 ## Engine 总接口
 
@@ -589,14 +589,14 @@ void ThreadedEngine::Push(OprHandle op, Context exec_ctx, int priority, bool pro
 -   `threaded_engine_perdevice.cc` 区分 device 的 engine
 
 
-<a id="orgf0a2614"></a>
+<a id="org40885ae"></a>
 
 ## ThreadedEnginePooled
 
 这里的实现比 `ThreadedEnginePerDevice` 简单一些，大概逻辑是：
 
 -   维护 2 个并发的任务队列，一个为 IO 任务， 一个为非 IO 任务
--   如果是 pusher<sub>thread</sub> 的 function，则立即执行，否则添加到对应的任务队列中
+-   如果是 `pusher_thread` 的 function，则立即执行，否则添加到对应的任务队列中
 
 ```c++
 void PushToExecute(OprBlock *opr_block, bool pusher_thread) override {
@@ -639,8 +639,8 @@ enum class FnProperty {
 
 在 `ThreadedEnginePooled` 中安是否是 IO 任务将并发任务队列拆成：
 
-1.  io<sub>task</sub><sub>queue</sub>, 负责 kCopyFromGPU, kCopyToGPU
-2.  task<sub>queue</sub>, 所有其他的类型
+1.  `io_task_queue` , 负责 kCopyFromGPU, kCopyToGPU
+2.  `task_queue` , 所有其他的类型
 
 于是有 `DoPushToQueue` 中的实现：
 
@@ -683,7 +683,7 @@ void ThreadWorker(dmlc::ConcurrentBlockingQueue<OprBlock*>* task_queue) {
 这里的线程池就是  `engine/thread_pool.h` 中的实现。
 
 
-<a id="org395f88f"></a>
+<a id="orgc0e354d"></a>
 
 ## ThreadedEnginePerDevice
 
@@ -708,6 +708,9 @@ common::LazyAllocArray<ThreadWorkerBlock<kCopyQueue> > gpu_copy_workers_;
 这里 `gpu_copy_workers_` 对应着 IO 操作的任务队列，
 `cpu_normal_workers_` , `gpu_normal_workers_`  和 `gpu_copy_workers_` 均为每个 device 单独分配线程池。
 `cpu_priority_worker_` 不区分 device.
+
+`cpu_priority_worker_` 不区分 device 的目的是，利用所有的 CPU device 资源优先执行这些高优先的任务（类似常规的 CPU 多核并行程序），
+而其他线程池区分 device 的目的是，各个 device 资源的追踪和充分利用，特别对于 GPU 这类。
 
 其中类型 `ThreadWorkerBlock` 打包了 Queue 和 ThreadPool:
 
@@ -827,7 +830,7 @@ inline void GPUWorker(int dev_id,
 }
 ```
 
-<a id="orgc267715"></a>
+<a id="orgcdbea0b"></a>
 
 # 参考文献
 
