@@ -1,4 +1,4 @@
-## Register Ops and Kernels
+## Register Ops
 
 Let's take the [definition of Abs Op](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/ops/math_ops.cc.html#152) as an example:
 
