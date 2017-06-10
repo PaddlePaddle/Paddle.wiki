@@ -122,4 +122,6 @@ OpRegistry* OpRegistry::Global() {
 
 The core part of above framework is the parsing of Op definitions, which is in `OpDefBuilder`'s methods [`Input`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_def_builder.cc.html#_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE), [`Output`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_def_builder.cc.html#_ZN10tensorflow12OpDefBuilder6OutputENS_11StringPieceE), [`Attr`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_def_builder.cc.html#_ZN10tensorflow12OpDefBuilder4AttrENS_11StringPieceE), etc.  From the example at the beginning of this article, we can see that these methods take descriptions in a special syntax.  So the implementation of `OpDefBuilder` is largely a parser.  A key data type used by this parser is [StringPiece](https://github.com/PaddlePaddle/Paddle/pull/2432).
 
-## [Kernels](TensorFlowKernels)
+## Kernels
+
+This article has been too long.  I wrote this section in a [separate article](TensorFlowKernels).
