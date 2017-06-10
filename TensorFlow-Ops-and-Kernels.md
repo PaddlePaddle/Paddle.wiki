@@ -1,4 +1,12 @@
-## Register Ops
+
+
+Each node in a TensorFlow computational graph is called an *op*.  When we execute an op, TensorFlow runs its implementation, known as a *kernel*.  Consider ops as C++ function declarations, kernels are function definitions.  However, each op could have multiple kernels, for example, one calling cuDNN and running on GPUs and another calling MKL and running on Intel CPUs.
+
+To define an op, we call macro [`REGISTER_OP`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op.h.html#294), which registers the name of the op and a protobuf message that describes the op, as well a C++ function that infers the shape of outputs given that of inputs.  
+
+To define a kernel, we define a C++ class derived from [`OpKernel`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#tensorflow::OpKernel), and call macro [`REGISTER_KERNEL_BUILDER`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#_M/REGISTER_KERNEL_BUILDER) to associate the class to an op.
+
+## Ops
 
 Let's take the [definition of Abs Op](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/ops/math_ops.cc.html#152) as an example:
 
@@ -19,7 +27,7 @@ an output element, this operation computes \\(y = |x|\\).
 
 ### `REGISTER_OP`
 
-`REGISTER_OP`  is a macro defined at [here](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op.h.html#294):
+[`REGISTER_OP`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op.h.html#294) is defined as:
 
 ```cpp
 #define REGISTER_OP(name) REGISTER_OP_UNIQ_HELPER(__COUNTER__, name)
@@ -114,3 +122,4 @@ OpRegistry* OpRegistry::Global() {
 
 The core part of above framework is the parsing of Op definitions, which is in `OpDefBuilder`'s methods [`Input`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_def_builder.cc.html#_ZN10tensorflow12OpDefBuilder5InputENS_11StringPieceE), [`Output`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_def_builder.cc.html#_ZN10tensorflow12OpDefBuilder6OutputENS_11StringPieceE), [`Attr`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_def_builder.cc.html#_ZN10tensorflow12OpDefBuilder4AttrENS_11StringPieceE), etc.  From the example at the beginning of this article, we can see that these methods take descriptions in a special syntax.  So the implementation of `OpDefBuilder` is largely a parser.  A key data type used by this parser is [StringPiece](https://github.com/PaddlePaddle/Paddle/pull/2432).
 
+## [Kernels](TensorFlowKernels)
