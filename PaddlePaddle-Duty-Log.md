@@ -1,3 +1,11 @@
+## 2017-06-10
+
+Caretaker : @gongweibao @dzhwinter(dongzhihong) 
+* v1 slot configuration error
+  - problem description : user config model in v1 API, when the data format cannot match slot config, paddle will crash and throw slot shape exception.
+  - fix : suggest him upgrade configuration with V2, and assign@dzhwinter @lcy-seso for follow up. thanks @lcy-seso explains the error reason.
+  
+
 ## 2017-06-09
 
 Caretaker : @typhoonzer(wuyi) @wanghaoshuang
