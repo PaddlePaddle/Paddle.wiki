@@ -1,4 +1,4 @@
-In the previous article, we discussed TensorFlow ops.  In this article we review kernels.
+In the [previous article](TensorFlow-Ops), we discussed TensorFlow ops.  In this article we review kernels.
 
 ## Kernels
 
