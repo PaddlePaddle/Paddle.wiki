@@ -124,4 +124,4 @@ The core part of above framework is the parsing of Op definitions, which is in `
 
 ## Kernels
 
-This article has been too long.  I wrote this section in a [separate article](TensorFlow-Ops).
+This article has been too long.  I wrote this section in a [separate article](TensorFlow-Kernels).
