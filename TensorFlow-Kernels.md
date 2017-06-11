@@ -117,6 +117,111 @@ where [`DataTypeToEnum`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/
 
 Note that [`SHOULD_REGISTER_OP_KERNEL`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/selective_registration.h.html#40) defines a selective registration mechanism like [`SHOULD_REGISTER_OP`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/selective_registration.h.html#44) does, as we explained in the previous article.  `SHOULD_REGISTER_OP_KERNEL` defaults to `true`, unless `-DSELECTIVE_REGISTRATION` is given to GCC, where only classes whose names are listed in variable `kNecessaryOpKernelClasses` in header file `ops_to_register.h` would be registered.
 
-### UnaryOp
+### Kernel Classes
 
-The definition of a kernel includes a `KernelDef` protobuf message, the kernel class's name, and a lambda which allocates a kernel object.  Please be aware that kernels must be derived from [`OpKernel`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#tensorflow::OpKernel).  We will go on reviewing the definition and creation of kernels in following articles.
+In above Abs example, the registered kernel class is `UnaryOp< CPUDevice, functor::abs<int64>>`, where [`UnaryOp`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/kernels/cwise_ops_common.h.html#tensorflow::UnaryOp) is a sub-class of [`OpKernel`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#tensorflow::OpKernel).  All kernels are classes derived from `OpKernel`.
+
+The first template parameter of `UnaryOp` can take the value of either [`CPUDevice`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/kernels/cwise_ops_gradients.h.html#tensorflow::functor::CPUDevice):
+
+```cpp
+typedef Eigen::ThreadPoolDevice CPUDevice;
+```
+
+or `GPUDevice`:
+
+```cpp
+typedef Eigen::GpuDevice GPUDevice;
+```
+
+The other template parameter of `UnaryOp` is a functor.  In above example, it's [`abs`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/kernels/cwise_ops.h.html#tensorflow::functor::abs):
+
+```cpp
+template <typename T>
+struct abs : base<T, Eigen::internal::scalar_abs_op<T>,
+                  typename Eigen::internal::scalar_abs_op<T>::result_type> {};
+```
+
+where `base` defines some types:
+
+```cpp
+template <typename T, typename F, typename R = T>
+struct base {
+  typedef F func;
+  typedef R out_type;
+  typedef T in_type;
+  typedef typename TTypes<out_type>::Flat tout_type;
+  typedef typename TTypes<in_type>::ConstFlat tin_type;
+  typedef typename TTypes<in_type>::ConstScalar tscalar_type;
+  ...
+};
+```
+
+These two template parameters are used to implement [`UnaryOp::Compute`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/kernels/cwise_ops_common.h.html#_ZN10tensorflow7UnaryOp7ComputeEPNS_15OpKernelContextE):
+
+```cpp
+  void Compute(OpKernelContext* ctx) override {
+    const Tensor& inp = ctx->input(0);
+    Tensor* out = nullptr;
+    OP_REQUIRES_OK(ctx, ctx->allocate_output(0, inp.shape(), &out));
+    functor::UnaryFunctor<Device, Functor>()(
+        ctx->eigen_device<Device>(), out->flat<Tout>(), inp.flat<Tin>());
+  }
+```
+
+where [`UnaryFunctor`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/kernels/cwise_ops_common.h.html#tensorflow::functor::UnaryFunctor) executes the `abs` functor:
+
+```cpp
+template <typename Functor>
+struct UnaryFunctor<CPUDevice, Functor> {
+  void operator()(const CPUDevice& d, 
+                  typename Functor::tout_type out,
+                  typename Functor::tin_type in) {
+    Assign(d, out, in.unaryExpr(typename Functor::func()));
+  }
+};
+```
+
+Pleae be aware that the `Functor::func` here refers to `base::func`, which, in this example, is `Eigen::internal::scalar_abs_op<T>`.  So `UnaryOp::Compute` actually calls `Eigen::internal::scalar_abs_op<T>` to compute the abs value.
+
+Template funcion [`Assign`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/kernels/cwise_ops_common.h.html#_ZN10tensorflow7functor6AssignERKT_T0_T1_) assigns the result to `out`:
+
+```cpp
+template <typename D, typename Out, typename Rhs>
+void Assign(const D& d, Out out, Rhs rhs) {
+  out.device(d) = rhs;
+}
+```
+
+### Kernel Execution
+
+Note that `Compute` takes a parameter `[OpKernelContext](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#tensorflow::OpKernelContext)* ctx`, which provide references to resource managers that allocate resources at graph execution time.
+
+We will review the complete process of kernel execution in a subsequent article.
+
+### Kernel Creation
+
+Before executing a kernel, TensorFlow needs to create it by calling the registered factory lambda:
+
+```cpp
+    [](::tensorflow::OpKernelConstruction* context) -> ::tensorflow::OpKernel* {
+      return new UnaryOp< CPUDevice, functor::abs<int64>>(context);
+    }
+```    
+
+which in turn calls [the constructor of `UnaryOp`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/numeric_op.h.html#_ZN10tensorflow7UnaryOpC1EPNS_20OpKernelConstructionE):
+
+```cpp
+template <class T>
+class BinaryOp : public OpKernel {
+ public:
+  explicit UnaryOp(OpKernelConstruction* context) : OpKernel(context) {
+    const DataType dt = DataTypeToEnum<T>::v();
+    OP_REQUIRES_OK(context, context->MatchSignature({dt}, {dt}));
+  }
+```
+
+where [`OP_REQUIRES_OK`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#_M/OP_REQUIRES_OK) checks that the data type specified in class template parameter matches the one in `OpKernelConstruction` parameter passed in by TensorFlow framework at graph creation time.
+
+### Conclusion
+
+I will write another article to detail the definition, creation, and execution of a graph.
