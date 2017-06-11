@@ -1,3 +1,11 @@
+## 2017-06-11
+
+Caretaker : @hedaoyuan @pkuyym (yangyaming) 
+* v1 **outputs** layer exception  
+  - problem description : In v1 configuration, user tries to print result of **auc_evaluator** using **outputs** and PaddlePaddle throws an fatal exception in type checking.
+  - fix : Suggest that he should print loss only using **outputs** and upgrade the configuration to v2 api. The usr asks how to print precision metric and we assign @luotao1 for following up.
+
+
 ## 2017-06-10
 
 Caretaker : @gongweibao @dzhwinter(dongzhihong) 
