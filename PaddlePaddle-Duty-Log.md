@@ -1,3 +1,14 @@
+## 2017-06-12
+
+Caretaker : @qiaolongfei @dangqingqing
+* [issue 2443](https://github.com/PaddlePaddle/Paddle/issues/2443) 
+  - 问题描述: paddle_trainer.INFO里auc的计算机制.
+  - 跟进情况: @qiaoglongfei 和 @caoying 解释了log中的auc信息 
+
+* [issue 2441](https://github.com/PaddlePaddle/Paddle/issues/2441)
+  - 问题描述：训练序列标注模型用于预测新数据，发现预测结果都是空
+  - 跟进情况：Hi讨论组私聊 @qinglongfei @qingqing @caoying,  @caoying在issue中提出建议。
+
 ## 2017-06-11
 
 Caretaker : @hedaoyuan @pkuyym (yangyaming) 
