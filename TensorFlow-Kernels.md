@@ -194,7 +194,7 @@ void Assign(const D& d, Out out, Rhs rhs) {
 
 ### Kernel Execution
 
-Note that `Compute` takes a parameter `[OpKernelContext](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#tensorflow::OpKernelContext)* ctx`, which provide references to resource managers that allocate resources at graph execution time.
+Note that `Compute` takes a parameter [`OpKernelContext`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op_kernel.h.html#tensorflow::OpKernelContext)`* ctx`, which provide references to resource managers that allocate resources at graph execution time.
 
 We will review the complete process of kernel execution in a subsequent article.
 
