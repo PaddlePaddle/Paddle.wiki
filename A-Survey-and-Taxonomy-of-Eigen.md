@@ -12,6 +12,7 @@ Eigen is a C++ template library for linear algebra: matrices, vectors, numerical
   - no dependency (optional only)
 
 ```c++
+#include <iostream>
 #include <Eigen/Eigen>
 using namespace Eigen;
 int main() {
