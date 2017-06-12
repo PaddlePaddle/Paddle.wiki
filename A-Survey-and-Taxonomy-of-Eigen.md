@@ -20,9 +20,11 @@ int main() {
   std::cout << A << std::endl;
 }
 ```
-   ```bash
-    g++ -O2 example.cpp -o example
-   ```
+```bash
+cd /tmp
+hg clone https://bitbucket.org/eigen/eigen
+g++ -I/tmp/eigen -O2 example.cpp -o example
+```
 
 * Packaged by all Linux distributions, MacOS, Windows
 * Opensource: MPL2
@@ -171,7 +173,7 @@ m3 = m1 + m2 + m3;
   };
   ```
 
-  - build a expression tree
+  - build an expression tree
 
    <img src = "https://github.com/PaddlePaddle/Paddle/wiki/refactor_discuess/expression.png" width=300>
 
@@ -220,28 +222,24 @@ You can manipulate a tensor with one of the following classes.  They all are in
 the namespace ```::Eigen.```
 
 
-### Class Tensor<data_type, rank>
+### `Tensor<data_type, rank>`
 
-This is the class to use to create a tensor and allocate memory for it.  The
-class is templatized with the tensor datatype, such as float or int, and the
-tensor rank.  The rank is the number of dimensions, for example rank 2 is a
-matrix.
+`Tensor<data_type, rank>` is the tensor and owns the memory.  `data_type` could be float or int, and `rank` is the number of dimensions, For example, rank 2 means a matrix.
 
-Tensors of this class are resizable.  For example, if you assign a tensor of a
-different size to a Tensor, that tensor is resized to match its new value.
+If you assign a tensor A to B, B would be resized if necessary to match A.
 
-#### Constructor Tensor<data_type, rank>(size0, size1, ...)
+#### The Constructor
 
-Constructor for a Tensor.  The constructor must be passed ```rank``` integers
-indicating the sizes of the instance along each of the the ```rank```
-dimensions.
+`Tensor<data_type, rank>(size0, size1, ...) `rank` sizes.
 
+```cpp
     // Create a tensor of rank 3 of sizes 2, 3, 4.  This tensor owns
     // memory to hold 24 floating point values (24 = 2 x 3 x 4).
     Tensor<float, 3> t_3d(2, 3, 4);
 
     // Resize t_3d by assigning a tensor of different sizes, but same rank.
     t_3d = Tensor<float, 3>(3, 4, 3);
+```
 
 #### Constructor Tensor<data_type, rank>(size_array)
 
