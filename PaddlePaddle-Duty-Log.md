@@ -1,3 +1,49 @@
+## 2017-06-13
+ Caretaker: @liuyiqun @liuyibing
+* [issue 2451](https://github.com/PaddlePaddle/Paddle/issues/2451)
+  - 问题描述：RNN配置英文文档为空
+  - 跟进情况：@luotao 建议先查看中文文档
+
+* [issue 2452](https://github.com/PaddlePaddle/Paddle/issues/2452)
+  - 问题描述：如何评估模型的auc以及线上预测相关问题
+  - 跟进情况：@dangqingqing 解决
+
+* docker镜像下载地址
+  - 跟进情况：`docker pull docker.paddlepaddle.org/paddle:0.10.0` 或`docker pull paddlepaddle/paddle:0.10.0` @liuyongfeng 和@liuyiqun 解决
+ 
+* 语言模型相关的例子
+  - 跟进情况：[Neural n-gram language model](https://github.com/PaddlePaddle/book/blob/develop/04.word2vec/README.cn.md) @caoying 提供
+
+* 文本分类例子报错
+  - 问题描述：`[... layers.py:866] Duplicated layer name: word`
+  - 跟进情况：@caoying 提供解决方案（https://github.com/PaddlePaddle/models/pull/83/files）。
+
+* Paddle二进制是否可以兼容不同cuda驱动版本
+  - 问题描述：`... hl_cuda_device.cc:453] Check failed: cudaSuccess == cudaStat (0 vs. 35) Cuda Error: CUDA driver version is insufficient for CUDA runtime version`
+  - 跟进情况：**待解决**
+
+* 提交任务没权限
+ - 跟进情况：@wuyi 跟进
+
+* [issue 2456](https://github.com/PaddlePaddle/Paddle/issues/2456)
+  - 问题描述：mnist v1出现错误，`... MemoryHandle.cpp:140] Check failed: size != 0 allocate 0 bytes`
+  - 跟进情况：@caoying 和@qiaolongfei 提供建议。@caoying 建议检查数据，可能存在batch为空，读数据过程出现问题。
+
+* [issue 2455](https://github.com/PaddlePaddle/Paddle/issues/2455)
+  - 问题描述：用户自己写的data reader，运行train.py时出现错误，`TypeError: 'generator' object is not callable`
+  - 跟进情况：@yanxu 提供建议
+
+* 编译Paddle
+  - 问题描述：`CMake Error: No CMAKE_Go_COMPILER could be found`
+  - 跟进情况：@liuyibing 提供解决方法，需要手动配置Go编译器（https://golang.org/dl/）。@liuyongfeng 建议持续更新文档（https://github.com/PaddlePaddle/Paddle/issues/2458）
+
+* 使用浮点数值连续特征，Paddle对输入特征数量是否存在限制
+  - 跟进情况：@dangqingqing 理论上没有限制
+
+* [issue 2457](https://github.com/PaddlePaddle/Paddle/issues/2457)
+  - 问题描述：mac os上protobuf出错
+  - 跟进情况：@liuyiqun 跟进
+
 ## 2017-06-12
 
 Caretaker : @qiaolongfei @dangqingqing
