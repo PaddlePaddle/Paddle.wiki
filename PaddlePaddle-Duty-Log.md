@@ -1,3 +1,37 @@
+## 2017-06-14
+Creator @Yancey1989(yanxu) @lcy-seso(caoying)
+
+- [issue 2458](https://github.com/PaddlePaddle/Paddle/issues/2458)
+    - 问题描述：用户反馈文档更新不及时的问题
+    - 跟进情况：目前有Project跟踪文档issue，以及提供github最新文档的网站链接。（@luotao, @yanxu)
+
+- [issue 2461](https://github.com/PaddlePaddle/Paddle/issues/2461)
+    - 问题描述：预测值与预期不符
+    - 跟进情况：问题跟进中(@caoying)
+
+- [issue 2462](https://github.com/PaddlePaddle/Paddle/issues/2462)
+    - 问题描述：希望提供0.10.0的deb包
+    - 跟进情况：提供Docker编译的deb包的文档(@yanxu)
+    
+- [issue 2465](https://github.com/PaddlePaddle/Paddle/issues/2465)
+    - 问题描述：MPI训练中有Test Cost在不同节点不一致的情况
+    - 跟进情况：问题定位中(@wuyi, @longfei @yanxu)
+
+- 用户群
+    - 问题描述：PaddlePaddle编译错误，缺少的依赖库需要外网下载
+    - 跟进情况：建议将github.com改成内网某台机器wget。 (@wangbin)
+
+- 用户群
+    - 问题描述：MPI任务失败，报错`Check failed: blockSize % this->width_ == 0`
+    - 跟进情况：建议改为独占模式，等待进一步反馈中(@yanxu)
+- 用户群
+    - 问题描述：MPI任务失败，报错`Check failed: (size_t)lbl[i] < dim (3 vs. 2)`
+    - 跟进情况：给出报错原因可能为类别数对应不上,等待进一步反馈（@yangyaming @caoying)
+    
+- 用户群
+    - 问题描述：知识图谱团队希望PaddlePaddle将源码或依赖库托管到内部Git，以便走上线流程
+    - 跟进情况：需要进一步和@yongfeng @yuyang 沟通确认(@yanxu)
+
 ## 2017-06-13
  Caretaker: @liuyiqun @liuyibing
 * [issue 2451](https://github.com/PaddlePaddle/Paddle/issues/2451)
