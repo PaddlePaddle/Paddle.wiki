@@ -1,20 +1,20 @@
 
 ### 主要数据结构：
-Symbol
-Graph
-Node
-NodeEntry
+1. Symbol
+1. Graph
+1. Node
+1. NodeEntry
 
 
 ### [Symbol](http://www.superjom.xyz/mxnetcode/codebrowser/nnvm/include/nnvm/symbolic.h.html#nnvm::Symbol)
 
-Symbol对外提供的操作自己的接口，基本都是在操作`vector<NodeEntry> outputs`,`Graph`也是一样
+Symbol对外提供的操作自己的接口，基本都是在操作[`vector<NodeEntry> outputs`](http://www.superjom.xyz/mxnetcode/codebrowser/nnvm/include/nnvm/symbolic.h.html#nnvm::Symbol::outputs)，`Graph`也是操作同样的数据结构，所以他们通过这个outputs进行转换，后面会分析。
 ```cpp
   /*! \brief output entries contained in the symbol */
   std::vector<NodeEntry> outputs;
 ```
 
-例如：
+例如下面是创建一个VariableNode：
 ```cpp
 Symbol Symbol::CreateVariable(const std::string& name) {
   Symbol s;
@@ -68,7 +68,7 @@ int NNGraphCreate(SymbolHandle symbol, GraphHandle *graph) {
 }
 ```
 
-### Graph组成Node
+### [Node](http://www.superjom.xyz/mxnetcode/codebrowser/nnvm/include/nnvm/node.h.html#nnvm::Node)
 
 graph由Node组成：
 ```cpp
@@ -77,9 +77,16 @@ graph由Node组成：
 
 Node中包含一个成员变量NodeAttrs,可以从NodeAttrs中获取到Op，而Op在注册的时候注册了一个AttriBute比如上边的`AddKernel`。于是和计算绑定在一起了。可以通过`string` ==> `OpKernel<gpu>` 找到这个对应的kernel。
 
-3. NodeEntry
- 
-一个Node中包含多个NodeEntry：NodeEntry的定义为如下，NodeEntry代表一个output data。NodeEntry是Symbol和Graph之间沟通的桥梁。
+Variable也是Node，特点是他的op为nullptr。
+```cpp
+inline bool Node::is_variable() const {
+  return this->op() == nullptr;
+}
+```
+
+### [NodeEntry](http://www.superjom.xyz/mxnetcode/codebrowser/nnvm/include/nnvm/node.h.html#nnvm::NodeEntry)
+an entry that represents output data from a node
+
 ```cpp
 /*! \brief an entry that represents output data from a node */
 struct NodeEntry {
@@ -135,3 +142,4 @@ void Op::UpdateAttrMap(const std::string& key,
   if (updater != nullptr) updater(value.get());
 }
 ```
+
