@@ -16,7 +16,7 @@
 
 * 文本分类例子报错
   - 问题描述：`[... layers.py:866] Duplicated layer name: word`
-  - 跟进情况：@caoying 提供解决方案（https://github.com/PaddlePaddle/models/pull/83/files）。
+  - 跟进情况：@caoying 提供解决方案，见[PR](https://github.com/PaddlePaddle/models/pull/83/files)。
 
 * Paddle二进制是否可以兼容不同cuda驱动版本
   - 问题描述：`... hl_cuda_device.cc:453] Check failed: cudaSuccess == cudaStat (0 vs. 35) Cuda Error: CUDA driver version is insufficient for CUDA runtime version`
