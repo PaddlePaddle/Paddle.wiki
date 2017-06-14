@@ -1,17 +1,18 @@
+# `Caffe2::Tensor`
+
+
 Caffe2 has [`caffe2::Tensor`](http://yiwang.ngrok.io/codebrowser/caffe2/core/tensor.h.html#caffe2::Tensor).  The purpose of `caffe2::Tensor` is to manage the memory of a tensor.  Users calls `data()` or `mutable_data()` to access the managed memory.  `data` and `mutable_data` can return a big enough block of any typed elements -- please go on reading for details.
 
 ### Template Parameters and Data Members
 
 `caffe2::Tensor` has the following [data members](http://yiwang.ngrok.io/codebrowser/caffe2/core/tensor.h.html#caffe2::Tensor::dims_):
 
-```cpp
-  vector<TIndex> dims_;  // The size of each dimension.
-  TIndex size_ = -1;     // The total number of elements in this tensor.
-  TypeMeta meta_;        // Containing constructor, destructor, and copy lamda of a certain element type.
-  std::shared_ptr<void> data_; // The data.
-  bool shares_data_ = false;   // Set to true by method ShareData(src).
-  size_t capacity_ = 0;        // In case of chunk load we store how much data was already loaded.
-```
+1. `vector<TIndex> dims_` records the size of each dimension.
+1. `TIndex size_ = -1` is the total number of elements in this tensor.
+1. `TypeMeta meta_`  contains constructor, destructor, and copy lamda of a certain element type.
+1. `std::shared_ptr<void> data_` holds the data.
+1. `bool shares_data_ = false` marks if this tensor shares data with another tensor.
+1. `size_t capacity_ = 0` in case of chunk load we store how much data was already loaded.
 
 We can see that `caffe2::Tensor` uses a [`vector<TIndex>`](http://yiwang.ngrok.io/codebrowser/caffe2/core/tensor.h.html#_ZN6caffe26TensorC1ERKNSt3__16vectorIxNS1_9allocatorIxEEEE) to represent the size of tensors, where `typedef int64_t TIndex;`.
 
