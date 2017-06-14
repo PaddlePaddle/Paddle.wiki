@@ -23,7 +23,7 @@
   - 跟进情况：**待解决**
 
 * 提交任务没权限
-  - 跟进情况：@wuyi 跟进
+  - 跟进情况：@wuyi 私聊解决
 
 * [issue 2456](https://github.com/PaddlePaddle/Paddle/issues/2456)
   - 问题描述：mnist v1出现错误，`... MemoryHandle.cpp:140] Check failed: size != 0 allocate 0 bytes`
