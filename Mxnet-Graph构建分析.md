@@ -1,5 +1,14 @@
+### [设计思想](http://mxnet.io/architecture/program_model.html)
 
-### 主要数据结构：
+这篇文章详细比较了Symbolic和Imperative两种神经网络编程风格的优缺点：
+#### 主要结论：
+1. Symbolic风格效率更高。
+原因在于构建完计算图之后可以做优化，比如inplace内存管理，operator合并等。而动态网络，因为中间结果可能随时会被用到，所以所有中间状态都需要保存下来。
+
+2. [反向传播和autodiff如何做](http://mxnet.io/architecture/program_model.html#case-study-backprop-and-autodiff)
+
+
+### Mxnet主要数据结构：
 1. Symbol
 1. Graph
 1. Node
