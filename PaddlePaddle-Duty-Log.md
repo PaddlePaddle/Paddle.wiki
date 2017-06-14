@@ -35,7 +35,7 @@
 
 * 编译Paddle
   - 问题描述：`CMake Error: No CMAKE_Go_COMPILER could be found`
-  - 跟进情况：@liuyibing 提供解决方法，需要手动配置Go编译器（https://golang.org/dl/）。@liuyongfeng 建议持续更新文档（ https://github.com/PaddlePaddle/Paddle/issues/2458 ）
+  - 跟进情况：@liuyibing 提供解决方法，需要手动配置Go编译器（https://golang.org/dl/）。@liuyongfeng 建议持续更新文档（https://github.com/PaddlePaddle/Paddle/issues/2458 ）
 
 * 使用浮点数值连续特征，Paddle对输入特征数量是否存在限制
   - 跟进情况：@dangqingqing 理论上没有限制
