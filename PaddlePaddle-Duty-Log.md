@@ -31,7 +31,7 @@
 
 * [issue 2455](https://github.com/PaddlePaddle/Paddle/issues/2455)
   - 问题描述：用户自己写的data reader，运行train.py时出现错误，`TypeError: 'generator' object is not callable`
-  - 跟进情况：@yanxu 提供建议
+  - 跟进情况：@yanxu 和@caoying 提供建议并解决
 
 * 编译Paddle
   - 问题描述：`CMake Error: No CMAKE_Go_COMPILER could be found`
