@@ -47,6 +47,6 @@ class ReluGradientOp final : public Operator<Context> {
 - [`const Tensor<Context>& Input(idx)`](http://yiwang.ngrok.io/codebrowser/caffe2/core/operator.h.html#_ZN6caffe28Operator5InputEi), and
 - [`Tensor<Context>* Output(idx)`](http://yiwang.ngrok.io/codebrowser/caffe2/core/operator.h.html#_ZN6caffe28Operator6OutputEi)
 
-## 'OperatorBase`
+## `OperatorBase`
 
 `Operator<Context>` derives from class [`OperatorBase`](http://yiwang.ngrok.io/codebrowser/caffe2/core/operator.h.html#caffe2::OperatorBase).
