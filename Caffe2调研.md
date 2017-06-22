@@ -25,7 +25,7 @@ class Operartor : public OperarorBase {};
 
 在Tensor和Operator中，包含一个Context类型的成员变量`context_`。当Tensor和Operator需要执行与设备相关的操作时，就调用`context_`中的对应函数来实现。
 
-## Tensor
+## Tensor 
 
 对特定设备上一段连续内存的View，包含一个指向内存块的std::shared_ptr<void>指针
 
@@ -43,6 +43,8 @@ protected:
 `data_`指向一块连续的内存，存放了Tensor的具体数据，`meta_`中存储了该块内存的数据类型信息。
 
 Tensor并未包含计算的部分，在Caffe2中，部分CPU上的计算调用Eigen库完成，其他则采用在Operator中直接手写循环的方式实现。
+
+更详细的内容可以参考 [[Caffe2::Tensor]]
 
 ## TypeMeta
 在Tensor的实现中，模板参数只有Context，并没有任何与数据类型相关的参数。为了描述Tensor中保存的数据的类型，Tensor中包含一个TypeMeta类型的成员变量`meta_`。
