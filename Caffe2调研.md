@@ -118,7 +118,15 @@ protected:
 
 描述神经网络forward与backward计算的Operator是分开的，Caffe2实现了一套注册机制，用于方便的增加新的Operator。
 
-在Caffe2中所有计算都使用Operator进行表示，包括optimizer，多GPU通信，多机通信，数据载入等。下面举例进行说明：
+在Caffe2中所有计算都使用Operator进行表示，包括optimizer，多GPU通信，多机通信，数据载入等。通常情况下Operator可以分为如下几类：
+
+- 数据加载与存储：DBExistsOp/LoadOp/SaveOp/CheckpointOp，操作数据库DB，完成数据的读取与保存
+- 初始化数据: 对数据进行初始化填充操作，实现了FillerOp基类，派生出UniformFillOp/UniqueUniformFillOp/ConstantFillOp/GaussianFillOp等
+- forward/backward计算：包括ReluOp/ReluGradientOp/FullyConnectedOp/FullyConnectedGradientOp等，所有的backward都有对应的Op，其中一部分可以通过注册机制得到，一部分需要手写得到
+- 单机多卡/多机多卡梯度聚合：包括AllreduceOp/BroadcastOp等，统一在contrib/gloo目录下
+- 参数更新：AdamOp/AdagradOp/MomentumSGDOp等
+
+下面举例进行说明：
 
 ```c++
 template <typename T, class Context>
@@ -249,6 +257,48 @@ private:
   BlobMap blob_map_;
   NetMap net_map_;
 };
+```
+
+## Python绑定
+
+- C++端注册的Operator都会被引入到Python端
+- 计算图的构建是在Python端完成的，包括forward，backward，以及update，checkpoint过程，都是组合注册得到的Op
+- 用户在Python端定义神经网络的配置，通常只需要书写forward的过程；而backward的过程与参数update的过程，caffe2在Python端封装了简易接口，可以快速的搭建完整的计算图
+- 计算图会序列化为protobuf文件，然后传入C++端，开始执行网络的计算过程
+
+### 添加梯度计算的相关Op
+用户只需要书写前向的计算过程，反向的计算过程是由python前端构建的，需要显式的调用AddGradientOperators方法，返回一个存储所有gradient的Blob的一个map。相关调用过程如下：
+
+
+```
+// caffe2/python/core.py
+def _GenerateGradientsForForwardOp
+
+// 这个函数得到计算给定Blob的梯度的过程，会调用_GenerateGradientsForForwardOp方法
+def GetBackwardPass
+
+// 这个函数会调用GetBackwardPass
+def AddGradientOperators
+
+```
+
+### 添加参数更新的相关Op
+
+这个操作是由用户来做的
+
+当然，caffe2也提供了ModelHelper来去简化过程，ModelHelper中会记录所有的params的Blob，以及params_to_grad的Blob，用户只需要书写对应的更新过程就可以了。ModelHelper实际上也是一个辅助存放参数Blob的集合
+
+
+### 单机多卡/多机多卡
+
+Parallelize_GPU来封装单机多卡/多机多卡的model，主要的调用过程如下：
+
+```
+input_builder_fun
+forward_pass_builder_fun
+_ValidateParams
+_AddGradientOperators
+_AllReduceGradients
 ```
 
 ## 总结
