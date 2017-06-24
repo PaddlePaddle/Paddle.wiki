@@ -5,11 +5,9 @@ Creator @dangqingqing @qiaolongfei
 总共7个问题： 2个咨询，5个训练问题
 解答状态：3个需要继续跟进
 
-## GitHub issue
-
-- issue: https://github.com/PaddlePaddle/Paddle/issues/2574
-描述：集群训练，classification_cost中使用precision_recall_evalutor，不识别参数top_k
-状态：已经Fix，集群receiver版本还没更新，建议用户使用其他方式，已解决 @dangqingqing @caoying
+- issue: https://github.com/PaddlePaddle/Paddle/issues/2574 <br>
+  描述：集群训练，classification_cost中使用precision_recall_evalutor，不识别参数top_k <br>
+  状态：已经Fix，集群receiver版本还没更新，建议用户使用其他方式，已解决 @dangqingqing @caoying
 
 - issue: https://github.com/PaddlePaddle/Paddle/issues/2585
 描述：集群训练，问题1：错误文件见导致失败， 问题2：浮点异常
