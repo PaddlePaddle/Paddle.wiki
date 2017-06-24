@@ -1,3 +1,45 @@
+## 2017-06-23
+Creator @dangqingqing @qiaolongfei
+
+总结：
+总共7个问题： 2个咨询，5个训练问题
+解答状态：3个需要继续跟进
+
+## GitHub issue
+
+- issue: https://github.com/PaddlePaddle/Paddle/issues/2574
+描述：集群训练，classification_cost中使用precision_recall_evalutor，不识别参数top_k
+状态：已经Fix，集群receiver版本还没更新，建议用户使用其他方式，已解决 @dangqingqing @caoying
+
+- issue: https://github.com/PaddlePaddle/Paddle/issues/2585
+描述：集群训练，问题1：错误文件见导致失败， 问题2：浮点异常
+状态：问题1解决，问题2提了意见，实验中，后续继续跟进  @qiaolongfei @dangqingqing
+
+- issue: https://github.com/PaddlePaddle/Paddle/issues/2581
+描述：集群训练， 第一个pass过后cost为0
+状态：Hi讨论组跟进中， @qiaolongfei @dangqingqing
+
+- issue: https://github.com/PaddlePaddle/Paddle/issues/2578
+描述:  如何给参数设置一些全局的优化参数，例如momentum, decay_rate, device_id, std,mean等
+状态： assign给了 @cxwangyi @qiaolongfei  @yuyang , 需要继续跟进，fix一些bug
+
+## 用户群
+
+- 问题1：paddle book的公式渲染问题
+解答：@daiwenkai @liuyongfeng 提供建议
+状态：解答完毕
+
+- 问题2：旧版paddle切换到新版，加载模型继续训练出现nan
+解答：@dangqingqing @caoying 提醒用户对比，发现warp_ctc中blank设置新旧版不同，改过之后，暂时正常。
+状态：暂没问题
+
+- 问题3： paddle.v2中是否需要v1的outputs()？
+解答：@qiaolongfei 提供v2写法
+状态：解答完毕
+
+其他问题建议转移到GitHub Issue，如上述问题。
+
+
 ## 2017-06-14
 Creator @Yancey1989(yanxu) @lcy-seso(caoying)
 
