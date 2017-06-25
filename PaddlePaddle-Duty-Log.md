@@ -1,3 +1,7 @@
+## 2017-06-24
+Caretaker: @liuyiqun @liuyibing
+今日无用户问题
+
 ## 2017-06-23
 Creator @dangqingqing @qiaolongfei
 
