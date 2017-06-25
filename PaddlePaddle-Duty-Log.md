@@ -1,3 +1,13 @@
+## 2017-06-25
+Creator @Yancey1989(yanxu) @lcy-seso(caoying)
+
+### GitHub issue : 0 问题
+
+#### 用户群 : 1问题
+    - 问题1：paddle 集群任务提交无法提交
+    - 解答：用户配置写法有错误。@yangxu 已解答。
+    - 状态：已解决。
+
 ## 2017-06-24
 Caretaker: @liuyiqun @liuyibing
 
