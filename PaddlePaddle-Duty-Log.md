@@ -1,3 +1,27 @@
+## 2017-06-30
+
+Caretaker : @qijun @sunxinghai
+
+* [issue 2677](https://github.com/PaddlePaddle/Paddle/issues/2677) 
+  - 问题描述：swig_paddle多线程(trainer_count>1) 序列预测时，出现输出序列和输入序列不等长; trainer_count=1时正常。
+  - 跟进情况：等待用户使用最新版Paddle(可能含相关bug修复)复现问题，跟进中。(@qijun)
+
+* [issue 2684](https://github.com/PaddlePaddle/Paddle/issues/2684)
+  - 问题描述: layer.scaling 效果不符合预期。
+  - 跟进情况: 已解决。用户配置错误。（@qijun)
+
+* 用户群问题1: 
+  - 问题描述: Batch norm 的作用和使用方法。
+  - 跟进情况：已解答。（@caoying @xinghai)
+
+* 用户群问题2: 
+  - 问题描述: 集群和单机训练结果不一致。
+  - 跟进情况：已解决。集群配置和单机配置的 minibatch size不一致，导致收敛速度不一致。（@xinghai @zhihong)
+
+* 用户群问题3: 
+  - 问题描述: Paddle receiver 是否仅能固定配置一台？
+  - 跟进情况：已解答。是的，目前仅部署了一台。（@yanxu)
+
 ## 2017-06-25
 Creator @Yancey1989(yanxu) @lcy-seso(caoying)
 
