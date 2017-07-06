@@ -1,3 +1,39 @@
+## 2017-07-06
+Caretaker: @yanxu @caoying
+
+总结：1 个github issue，6个用户群问题
+
+### Github issue：
+* 问题1：
+  - 问题描述：Paddle 是否使用 Inverted Dropout？测试时如何设置Droprate。
+  - 跟进情况：已解答，Paddle使用Dropout常规方式，不是Inverted Dropout，测试时无需修改droprate。@caoying。
+
+### 用户群
+
+* 问题1：
+  - 问题描述：使用`paddle bin`进行预测，希望控制输出格式，将每个序列预测结果输出到一行，而不是每个时间步输出一行。
+  - 跟进情况：已解答。使用`paddle bin`进行预测试无法自由控制输出格式，建议使用v2 预测接口进行预测。@caoying
+
+* 问题2：
+  - 问题描述：均方误差`mse_cost`是否支持序列数据
+  - 跟进情况：已解答。均方误差不在乎输入是否是序列，如果输入是序列，只要label是序列级别的即可。@caoying
+
+* 问题3：
+  - 问题描述：v2是否支持分布式训练
+  - 跟进情况：已解答。支持，给出wiki连接。@wuyi
+
+* 问题4：
+  - 问题描述：仿照例子中语义角色标注中双向LSTM做训练，针对多个输入使用`paddle.layer.mixed`报错。
+  - 跟进情况：已解答。`paddle.layer.mixed`的多个输入是序列时要求序列长度一致，否则需要填充。@caoying
+
+* 问题5：
+  - 问题描述：单机可以调用的`paddle.dataset`中自带的`reader`函数接口，集群上却报错。
+  - 跟进情况：已解答。GPU版本的`paddle bin`相对较老，相关接口暂时缺失，建议把需要的代码段写在reader里，不去调用`paddle`包中的接口。@yanxu
+
+* 问题6：
+  - 问题描述：新版的CAPI接口，混合输入数据类型是怎样组织。
+  - 跟进情况：已解答，给出文档和代码段。@yuyang
+
 ## 2017-07-05
 Caretaker: @liuyiqun @liuyibing
 
