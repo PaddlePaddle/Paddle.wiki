@@ -1,3 +1,25 @@
+## 2017-07-05
+Caretaker: @liuyiqun @liuyibing
+
+总结：0 个github issue，3个用户群问题
+
+### Github issue 0 问题
+
+### 用户群
+
+* 问题1：
+- 问题描述：集群训练提交任务出错;
+- 跟进情况：目录权限问题，@wuyi已解决。
+
+* 问题2：
+- 问题描述：用自定义cost来训练序列模型，如何写训练代码;
+- 跟进情况：因问题描述较复杂，已建议用户提issue，待跟进。
+
+* 问题3: 
+- 问题描述：咨询某段代码参数的更新是发生在update()还是在finishBatch()；
+- 跟进情况：@qingqing 已解答，不同模式下不相同，有的是在update()中，有些是在finishBatch()中。
+
+
 ## 2017-06-30
 
 Caretaker : @qijun @sunxinghai
