@@ -14,3 +14,4 @@ PaddlePaddle Tech Writer
 * [Translated into Chinese](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Tech-Writer(translated-into-Chinese))
 * [Tutorial](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Tech-Writer(Tutorial))
 
+[Webpage Deploy](https://github.com/PaddlePaddle/Paddle/wiki/Homepage-and-other-documents-deploy)
