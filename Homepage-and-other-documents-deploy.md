@@ -9,4 +9,8 @@
   - site/models
   - https://github.com/Superjom/paddle.models.git
 
+# 上线流程
+- 目前开放 exp.paddlepaddle.org 域名作为测试用
+- 先用 exp 测试服务，没有问题后修改 proxy
+
 所有的git需要迁回到 paddlepaddle ，后续统一整理
