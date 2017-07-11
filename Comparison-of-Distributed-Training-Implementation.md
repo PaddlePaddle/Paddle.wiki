@@ -2,11 +2,11 @@
 
 ## Caffe2
 
-Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store".
+Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store", under `caffe2/distributed/`
 
-Caffe2 defines it's distributed training procedures at `python/data_parallel_model.py`
+Caffe2 defines it's distributed training procedures at `caffe2/python/data_parallel_model.py`
 
-To run a traning job parrallel, we need to call: 
+To run a training job parallel, we need to call: 
 The remote storage coordinator is called "rendezvous". Sample code is at [here](https://github.com/caffe2/caffe2/blob/master/caffe2/python/examples/resnet50_trainer.py)
 
 ```python
