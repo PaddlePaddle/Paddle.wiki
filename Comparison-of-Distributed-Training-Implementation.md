@@ -2,7 +2,7 @@
 
 ## Caffe2
 
-Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store", under `caffe2/distributed/`.
+Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store", under `caffe2/distributed/`.These ops use "Gloo" as it's remote communication library.
 
 Caffe2 defines it's distributed training procedures at `caffe2/python/data_parallel_model.py`
 
@@ -90,4 +90,18 @@ And we define these devices by calling `tf.train.ClusterSpec`
   server = tf.train.Server(cluster,
                            job_name=FLAGS.job_name,
                            task_index=FLAGS.task_index)
+```
+
+## Paddle
+
+To do distributed training, paddle needs to start sevaral pserver processes on different nodes, and then start trainers on another group of nodes, we tell pservers and trainers the distributed job configurations by specifing arguments to these processes, for pserver:
+
+```bash
+./pserver --use_gpu=False --port=7164 --ports_num=1 --num_of_gradient_servers=2 ...
+```
+
+For trainers:
+
+```bash
+paddle.init(use_gpu=False, port=7164, ports_num=1, is_local=False, num_of_gradient_servers=2)
 ```
