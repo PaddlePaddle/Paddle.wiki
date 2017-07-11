@@ -1,8 +1,14 @@
 # Comparison of Distributed Training Implementation
 
+| Framework | Glossary | Communication | Distributed Network |
+| --------- | -------- | ------------- | ------------------- |
+| Caffe2    | data_parallel_model | Gloo | No |
+| TensorFlow | device  | grpc | Yes |
+| Paddle     | pserver/trainer | TCP | No |
+
 ## Caffe2
 
-Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store", under `caffe2/distributed/`.These ops use "Gloo" as it's remote communication library.
+Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "File store", "Redis store", under `caffe2/distributed/`.These ops use "Gloo" as it's remote communication library.
 
 Caffe2 defines it's distributed training procedures at `caffe2/python/data_parallel_model.py`
 
