@@ -6,6 +6,35 @@ Continuous Integration (CI) is one of the formative concepts, driven by a need t
 
 To reduce the burden of deploying and maintaining PaddlePaddle, we adopted a novel approach whereby we specifically built the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image.
 
+
+### PaddlePaddle CI DashBoard
+
+To login and monitor the status of tasks, simply click the following dashboard.
+
+Current [CI DashBoard](https://paddleci.ngrok.io/)
+
+You can login as a guest by clicking "Log in as guest".
+For administrator login info, please ask in Paddle Hi Group.
+
+#### View Build Log
+
+1. Click on "Details" in the TeamCity build section.
+[[images/ci_view_log_0.png]]
+
+1. Login or click "Log in as guest".
+1. You will be landed on the "Overview" tag, there are some truncated build log, that is not what we want:
+[[images/ci_view_log_1.png]]
+1. Click "Build Log". You can download the full log by clicking "Download full build log".
+[[images/ci_view_log_2.png]]
+
+
+#### Rebuild Pull Request
+
+1. Visit https://paddleci.ngrok.io/ and login as admin (please ask from your colleague or in the Hi Group for the password)
+1. Find the "PR_CI" section and click the "..." on right end (top right in the screenshot).
+[[images/ci_rebuild_0.png]]
+1. Select your PR branch (same as your PR number, "2133" in this example) and click "Run Build".
+[[images/ci_rebuild_1.png]]
 ## Build Docker-based CI System
 
 ### Launch TeamCity Server Instance
@@ -40,23 +69,6 @@ where `SERVER_URL="http://172.19.32.20:8111"` is full URL for TeamCity server, a
 **NOTE:** Because we need to build the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image. The container should be run with `—privileged` flag to enable new Docker daemon running within your container.
 
 For Agents that need to use GPU through `nvidia-docker`, this method does not work, since `nvidia-docker` is not visible inside the container. We need to launch the build agent without docker through `./bin/agent.sh start`: See [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent).
-
-### PaddlePaddle CI DashBoard
-
-To login and monitor the status of tasks, simply click the following dashboard.
-
-Current [CI DashBoard](https://paddleci.ngrok.io/)
-
-You can login as a guest.
-For administrator login info, please ask in Paddle Hi Group.
-
-#### Rebuild Pull Request
-
-1. Visit https://paddleci.ngrok.io/ and login as admin (please ask from your colleague or in the Hi Group for the password)
-1. Find the "PR_CI" section and click the "..." on right end (top right in the screenshot).
-[[images/ci_rebuild_0.png]]
-1. Select your PR branch (same as your PR number, "2133" in this example) and click "Run Build".
-[[images/ci_rebuild_1.png]]
 
 ### Projects in CI
 
