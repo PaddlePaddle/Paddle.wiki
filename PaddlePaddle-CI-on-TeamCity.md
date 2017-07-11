@@ -22,7 +22,7 @@ For administrator login info, please ask in Paddle Hi Group.
 [[images/ci_view_log_0.png]]
 
 1. Login or click "Log in as guest".
-1. You will be landed on the "Overview" tag, there are some truncated build log, that is not what we want:
+1. You will be landed on the "Overview" tag, there are some truncated build log, that is **not** what we want:
 [[images/ci_view_log_1.png]]
 1. Click "Build Log". You can download the full log by clicking "Download full build log".
 [[images/ci_view_log_2.png]]
