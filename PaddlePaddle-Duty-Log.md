@@ -1,3 +1,44 @@
+## 2017-07-11
+
+Caretaker : @qijun @sunxinghai
+
+* [issue 2807](https://github.com/PaddlePaddle/Paddle/issues/2807) 
+  - 问题描述：使用pre-train的embedding词表初始化网络参数，加载参数异常。
+  - 跟进情况：让用户提供更准确描述；问题assign给 @luotao和@caoying跟进。(@yaming)
+
+
+* [issue 2797](https://github.com/PaddlePaddle/Paddle/issues/2797) 
+  - 问题描述：网络拓扑解析时的递归调用导致某些深层网络parsing速度慢。
+  - 跟进情况：已修复。(@yuyang )
+
+* 用户群问题1: 
+  - 问题描述: Paddle编译需依赖Github网络连接，但doc描述不清。
+  - 跟进情况：已解答。待更新doc。（@qijun @caoying)
+
+* 用户群问题2: 
+  - 问题描述: doc.paddlepaddle.org 服务异常。
+  - 跟进情况：已修复（@yongfeng）
+
+* 用户群问题3: 
+  - 问题描述: Paddle编译对go依赖问题。
+  - 跟进情况：已解答。（@liaogang, @qijun)
+
+* 用户群问题4: 
+  - 问题描述: paddle如何逐时间步加权平均交叉熵loss和crf loss。
+  - 跟进情况：等待用户提issue。
+
+* 用户群问题5: 
+  - 问题描述: import paddle时报错sqlite3_enable_share_cached未定义。
+  - 跟进情况：已提供解决方案。（@yanxu @qijun)
+
+* 用户群问题6: 
+  - 问题描述: 询问c++ api说明文档。
+  - 跟进情况：已提供。（@qijun)
+
+* 用户群问题7: 
+  - 问题描述: cloud 提交任务出错（出错信息None）
+  - 跟进情况：等待用户进一步提供详细提交参数信息。（@yanxu)
+
 ## 2017-07-06
 Caretaker: @yanxu @caoying
 
