@@ -35,7 +35,8 @@ For administrator login info, please ask in Paddle Hi Group.
 [[images/ci_rebuild_0.png]]
 1. Select your PR branch (same as your PR number, "2133" in this example) and click "Run Build".
 [[images/ci_rebuild_1.png]]
-## Build Docker-based CI System
+
+## Launch TeamCity CI System
 
 ### Launch TeamCity Server Instance
 
