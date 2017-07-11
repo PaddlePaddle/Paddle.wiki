@@ -45,10 +45,16 @@ For Agents that need to use GPU through `nvidia-docker`, this method does not wo
 
 To login and monitor the status of tasks, simply click the following dashboard.
 
-Current [CI DashBoard](http://172.19.32.20:8111/)
+Current [CI DashBoard](https://paddleci.ngrok.io/)
 
 You can login as a guest.
 For administrator login info, please ask in Paddle Hi Group.
+
+#### Rebuild Pull Request
+
+1. Visit https://paddleci.ngrok.io/ and login as admin (please ask from your colleague or in the Hi Group for the password)
+1. Find the "PR_CI" section and click the "..." on the top right (as shown in the screen shot).
+1. Select your PR branch (same as your PR number), "2133" in this example, and click "Run Build".
 
 ### Projects in CI
 
