@@ -2,7 +2,7 @@
 
 ## Caffe2
 
-Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store", under `caffe2/distributed/`
+Caffe2 uses a "storage op" to store variables at remote side. There are two storage op implementations including: "file store", "redis store", under `caffe2/distributed/`.
 
 Caffe2 defines it's distributed training procedures at `caffe2/python/data_parallel_model.py`
 
@@ -53,4 +53,41 @@ And then create the `data_parallel_model`:
         optimize_gradient_memory=True,
         cpu_device=args.use_cpu,
     )
+```
+
+## TensorFlow
+
+In TensorFlow, parameter server is described as a "device", which is returned by function `replica_device_setter` at `python/training/device_setter.py`. There are two types of devices: ps and worker. Users should put "Variables" on "ps" and put calculations on "workers":
+
+```python
+with tf.device("/job:ps/task:0"):
+  weights_1 = tf.Variable(...)
+  biases_1 = tf.Variable(...)
+
+with tf.device("/job:ps/task:1"):
+  weights_2 = tf.Variable(...)
+  biases_2 = tf.Variable(...)
+
+with tf.device("/job:worker/task:7"):
+  input, labels = ...
+  layer_1 = tf.nn.relu(tf.matmul(input, weights_1) + biases_1)
+  logits = tf.nn.relu(tf.matmul(layer_1, weights_2) + biases_2)
+  # ...
+  train_op = ...
+
+with tf.Session("grpc://worker7.example.com:2222") as sess:
+  for _ in range(10000):
+    sess.run(train_op)
+```
+
+And we define these devices by calling `tf.train.ClusterSpec`
+
+```python
+  # Create a cluster from the parameter server and worker hosts.
+  cluster = tf.train.ClusterSpec({"ps": ps_hosts, "worker": worker_hosts})
+
+  # Create and start a server for the local task.
+  server = tf.train.Server(cluster,
+                           job_name=FLAGS.job_name,
+                           task_index=FLAGS.task_index)
 ```
