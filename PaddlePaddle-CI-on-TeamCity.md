@@ -55,7 +55,7 @@ For administrator login info, please ask in Paddle Hi Group.
 1. Visit https://paddleci.ngrok.io/ and login as admin (please ask from your colleague or in the Hi Group for the password)
 1. Find the "PR_CI" section and click the "..." on right end (top right in the screenshot).
 [[images/ci_rebuild_0.png]]
-1. Select your PR branch (same as your PR number), "2133" in this example, and click "Run Build".
+1. Select your PR branch (same as your PR number, "2133" in this example) and click "Run Build".
 [[images/ci_rebuild_1.png]]
 
 ### Projects in CI
