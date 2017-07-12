@@ -1,6 +1,6 @@
 # Comparison of Distributed Training Implementation
 
-| Framework | Glossary | Communication | Distributed Network |
+| Framework | Glossary | Communication | Model Parallism |
 | --------- | -------- | ------------- | ------------------- |
 | Caffe2    | data_parallel_model | Gloo | No |
 | TensorFlow | device  | grpc | Yes |
