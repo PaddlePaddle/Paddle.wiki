@@ -110,7 +110,7 @@ def Net(img):
 | ------------- |:-------------:|
 | 94.4%     | 95.3% | 
 
-###Feature
+### Feature
 特点是，`sparsity_ratio`变化程log曲线，前期变化较大，到后期网络参数都比较重要，如果后期大量的cut掉参数，网络比较难`fine-tune`到好的效果，所以后期cut参数幅度很小。第二，整个过程为一个阶段，中间不需要重新启动网络。
 
 ## Sparse Forward acceleration
