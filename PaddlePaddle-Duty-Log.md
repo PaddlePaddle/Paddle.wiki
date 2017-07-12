@@ -1,3 +1,35 @@
+## 2017-07-12
+
+Caretaker : @typhoonzero(wuyi) @wanghaoshuang
+
+* [issue 2807](https://github.com/PaddlePaddle/Paddle/issues/2807) 
+  - 问题描述：使用pre-train的embedding词表初始化网络参数，加载参数异常。
+  - 跟进情况：@caoying继续跟进。
+
+* [issue 2812](https://github.com/PaddlePaddle/Paddle/issues/2812)
+  - 问题描述：PaddlePaddle存储的二进制模型参数文件的格式是什么样，如何转为明文?
+  - 跟进情况：@caoying 已跟进解决。另用户有需求使用v1的在pserver端存取大的稀疏模型，并应用于线上预测，需要port此功能到v2
+
+* [issue 2829](https://github.com/PaddlePaddle/Paddle/issues/2829)
+  - 问题描述：centos7.3 gpu 训练报错Not supported
+  - 跟进情况：已assign @dangqingqing，可能是v2的GPU sparse支持的问题
+
+* 用户群问题1: 
+  - 问题描述：内网安装Paddle错误找不到numpy头文件
+  - 跟进情况：与用户环境相关，多人提供了多个方案
+
+* 用户群问题2: 
+  - 问题描述：训练每个pass之间 参数会重新初始化吗？
+  - 跟进情况：@wuyi, @qiaolongfei已回答
+
+* 用户群问题3: 
+  - 问题描述：想问问随着训练轮数的增加，内存增长，如何估计使用的内存总量 
+  - 跟进情况：@wuyi, @wanghaoshuang建议提交issue排查是否是某些layer的问题
+
+* 用户群问题4: 
+  - 问题描述：0.9版的paddle代码在1.0版的集群上显示paddle command not found？ 
+  - 跟进情况：@wuyi跟进中，仍然不太明确用户的具体问题
+
 ## 2017-07-11
 
 Caretaker : @qijun @sunxinghai
