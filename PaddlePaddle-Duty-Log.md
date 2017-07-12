@@ -1,6 +1,6 @@
 ## 2017-07-12
 
-Caretaker : @typhoonzero(wuyi) @wanghaoshuang
+Caretaker : @wuyi @wanghaoshuang
 
 * [issue 2807](https://github.com/PaddlePaddle/Paddle/issues/2807) 
   - 问题描述：使用pre-train的embedding词表初始化网络参数，加载参数异常。
