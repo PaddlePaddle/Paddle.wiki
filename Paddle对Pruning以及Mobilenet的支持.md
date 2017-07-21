@@ -1,15 +1,17 @@
 # Paddle对Pruning以及Mobilenet的支持
 
-* Static pruning 
-* Dynamic pruning 
-* Sparse forward acceleration 
-* Mobilenet 
+### 关于对pruning以及mobilenet的模型测试可以到 https://github.com/NHZlX/PaddleModelZoo 下载
+<font color=gray size=5>Static pruning</font></br>
+<font color=gray size=5>Dynamic pruning</font></br>
+<font color=gray size=5>Sparse forward acceleration</font></br>
+<font color=gray size=5>Mobilenet</font>
 
 
 
 ## Static pruning
 
-> Static pruning是对一个已经训练好的模型任务上进行fine-tune。对于一个带参数的层(`conv or Fc`)指定一个稀疏度(`sparsity_ratio`)。在网络`fine-tune`开始前，将该层的参数的绝对值进行排序，根据稀疏度(`sparsity_ratio`)将较小的参数给剪切掉，然后进行`fine-tune`。整个`pruning`的过程分为多个阶段，因为`sparsity_ratio`是逐步递增的， 每变化一次`sparsity_ratio`， 网络都要重新启动。关于pruning的更多信息，可以查看 `https://arxiv.org/pdf/1506.02626.pdf`
+> Static pruning是对一个已经训练好的模型任务上进行fine-tune。对于一个带参数的层(`conv or Fc`)指定一个稀疏度(`sparsity_ratio`)。在网络`fine-tune`开始前，将该层的参数的绝对值进行排序，根据稀疏度(`sparsity_ratio`)将较小的参数给剪切掉，然后进行`fine-tune`。整个`pruning`的过程分为多个阶段，因为`sparsity_ratio`是逐步递增的， 每变化一次`sparsity_ratio`， 网络都要重新启动。关于pruning的更多信息，可以查看 `https://arxiv.org/pdf/1506.02626.pdf`. pruning
+> 之后可以进行稀疏加速，或者zip后也大大减少模型大小。
 
 ### Usage：
 
@@ -55,6 +57,9 @@ def Net(img):
 ## Dynamic pruning
 >PR中，https://github.com/PaddlePaddle/Paddle/pull/2603
 >
+>so，如果想试用的话，git clone https://github.com/NHZlX/Paddle.git  
+>并且 git checkout auto_pruning 
+>
 > 和`Static pruning`不同的是，`Dynamic pruning`的整个`fine-tune`过程为一个阶段。`Dynamic pruning` 是对一个已经训练好的模型任务上进行fine-tune。首先为每层指定一个稀疏度（`sparsity_ratio`）的`upper_bound`，表示该层最终要达到的稀疏度。从开始到训练结束，稀疏度从0逐渐增加到`upper_ bound`。为了避免稀疏度变化过于频繁， 每inter_pass个pass 变化一次(`通过对一些数据集（flowers102 etc）测试，每次变化一次`sparsity_ratio`，`inter_pass`设置为3基本可以微调到好的效果，其他具体任务还得进一步测试`），一共变化`end_pass`/`inter_pass`次，稀疏度（`sparsity_ratio`）变化的曲线如下 ![](https://raw.githubusercontent.com/NHZlX/Auto_pruning/master/examples/photo/log.png)
 
 
@@ -65,10 +70,10 @@ from paddle.v2.attr import Hook
 from paddle.v2.attr import ParamAttr
 
 def Net(img):
-	#inter_pass=3 end_pass=60 为默认参数
-	#每inter_pass次pass变化一次稀疏度，一共变化end_pass/inter_pass = 20次, 最终达到稀疏度0.8
-	hk = Hook('dynamic_pruning', upper_bound=0.8, 
-		inter_pass=3, end_pass=60)
+	#interval_pass=3 end_pass=60 为默认参数
+	#每interval_pass次pass变化一次稀疏度，一共变化end_pass/interval_pass = 20次, 最终达到稀疏度0.8
+	hk = Hook('dynamic_pruning', sparsity_upper_bound=0.8, 
+		interval_pass=3, end_pass=60)
 	net = paddle.layer.img_conv(
 	     input=net, filter_size=3, 
 	     num_filters=512, stride=1, 
@@ -76,7 +81,7 @@ def Net(img):
 	     param_attr = ParamAttr(update_hooks = hk))
 	
 	#表明最终达到0.95的稀疏度，inter_pass和end_pass采用默认值
-	hk1 = Hook('dynamic_pruning', upper_bound=0.95) 
+	hk1 = Hook('dynamic_pruning', sparsity_upper_bound=0.95) 
 	out = paddle.layer.fc(
         input=net, size=classdim, act=paddle.activation.Softmax(), 
         param_attr = ParamAttr(update_hooks=hk1))
@@ -110,7 +115,7 @@ def Net(img):
 | ------------- |:-------------:|
 | 94.4%     | 95.3% | 
 
-### Feature
+###Feature
 特点是，`sparsity_ratio`变化程log曲线，前期变化较大，到后期网络参数都比较重要，如果后期大量的cut掉参数，网络比较难`fine-tune`到好的效果，所以后期cut参数幅度很小。第二，整个过程为一个阶段，中间不需要重新启动网络。
 
 ## Sparse Forward acceleration
@@ -124,30 +129,30 @@ def Net(img):
 
 
 ## MobileNet
-> PR中，https://github.com/PaddlePaddle/Paddle/pull/2776
-> 
-> Paddle对`Mobilenet`计划实现在gpu训练加速以及cpu前向加速。目前Paddle已经支持`Mobilenet`的gpu训练加速(Pr中)。
+> 特殊的convolution，其中groups == inputChannels, 传统的group convolution的方式很慢，需要对depthwise conv的实现加速
+> 目前paddle 已经支持Depthwise Conv gpu训练加速
 
 
 ### Usage
 ```
 import paddle.v2 as paddle
-
+### 和卷积同一接口， 如果num_groups == inputChannels 后台判断使用depthwise conv.
 def depthwise_conv_bn_layer(input, filter_size, num_filters,
-                  stride, padding, channels=None, num_groups=1,
+                  stride, padding, inputChannels=None, num_groups=None,
                   active_type=paddle.activation.Relu()):
     """
     A wrapper for Depthwise conv layer with batch normalization layers.
     Note:
     conv layer has no activation.
     """
-    tmp = paddle.layer.img_depthwise_conv(
+    tmp = paddle.layer.img_conv(
                          input=input,
                          filter_size=filter_size,
-                         num_channels=channels,
+                         num_channels=inputChannels,
                          num_filters=num_filters,
                          stride=stride,
                          padding=padding,
+                         groups=num_groups,
                          act=paddle.activation.Linear(),
                          bias_attr=False)
                          
@@ -164,7 +169,7 @@ def depthwise_conv_bn_layer(input, filter_size, num_filters,
 |----| ------------- |:-------------:|
 |Group convolution |0.75|29.23|
 |Cudnn convolution|0.74|28.88 | 
-|Depthwise gpu acceleration|0.054|1.33|
+|Depthwise gpu acceleration|0.052|1.27|
 
 
 在Paddle上对`Mobilenet`在flowers102上进行训练，精度如下
@@ -174,5 +179,4 @@ def depthwise_conv_bn_layer(input, filter_size, num_filters,
 |     | 97.5%| 
 
 ### In process
-- there is still acceleration room for gpu.
 - cpu acceleration for mobilenet.
