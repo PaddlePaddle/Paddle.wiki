@@ -8,10 +8,10 @@
 - models.paddlepaddle.org: 
   - site/models
   - https://github.com/Superjom/paddle.models.git
-- exp.paddlepaddle.org:
+- blog.paddlepaddle.org:
   - 博客测试
   - site/blog
-  - https://github.com/Superjom/paddle_blog.git
+  - https://github.com/PaddlePaddle/portal.git, blog branch
 
 所有的git需要迁回到 paddlepaddle ，后续统一整理
 
