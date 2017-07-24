@@ -25,7 +25,7 @@
 - 网站基于 jekyll
 - 内容用 markdown 书写，方便 PR
 - 服务器端使用 Canddy.git ，自动拉取 github 中对应仓库的markdown文件的修改
-- 另外建立一个 `jekyll build -w` 的服务，当 markdown 文件更新，则重新编译 html
+- 另外建立一个 `jekyll build -w` 的服务，当 markdown 文件更新，自动重新编译 html
 
 # models 部署
 
