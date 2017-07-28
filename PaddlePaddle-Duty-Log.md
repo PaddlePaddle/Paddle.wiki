@@ -1,3 +1,106 @@
+## 2017-07-27
+
+值班人：@liuyiqun @liuyibing
+
+总结：
+
+历史issue: 关闭10个不活跃或已解决的issue；
+用户群问题: 16个，解决15个，1个正在跟进中；
+github issue: 3个，解决并关闭两个，1个正在跟进中。
+
+历史issue
+
+https://github.com/PaddlePaddle/Paddle/issues/775
+https://github.com/PaddlePaddle/Paddle/issues/1096
+https://github.com/PaddlePaddle/Paddle/issues/1368
+https://github.com/PaddlePaddle/Paddle/issues/1552
+https://github.com/PaddlePaddle/Paddle/issues/1525
+https://github.com/PaddlePaddle/Paddle/issues/1352
+https://github.com/PaddlePaddle/Paddle/issues/1728
+https://github.com/PaddlePaddle/Paddle/issues/1191
+https://github.com/PaddlePaddle/Paddle/issues/1856
+https://github.com/PaddlePaddle/Paddle/issues/1270
+
+用户群问题
+
+- 问题1：
+  -  问题描述：用户在一台机器上编译paddle，迁移到另一机器后运行时出现cuda运行错误
+  -  跟进情况：已解答。提示用户在新机器上重新编译paddle，以解决依赖问题。@yibing
+
+- 问题2：
+  - 问题描述：本地训练正常的网络，用户在MPI机器上训练权重全为零
+  - 跟进情况：@wuyi @yanxu 正在跟进。
+
+- 问题3：
+  - 问题描述：提交MPI任务不成功
+  - 跟进情况：已解答。qsub提交有超时导致receiver没反应，重启机器后重新提交任务解决。@wuyi
+
+- 问题4：
+  - 问题描述：在Paddle/paddle/capi下cmake出错
+  - 跟进情况：已解答。提示用户如需使用capi, 要在编译paddle时加上```WITH_C_API=ON```属性，帮助提供解答。@liaogang @yuyang 
+
+- 问题5：
+  - 问题描述：新版本的paddle怎么设置mpi集群和队列
+  - 跟进情况：已解答。按[wiki](http://wiki.baidu.com/pages/viewpage.action?pageId=327596461)安装receiver的客户端。@yanxu
+
+- 问题6：
+  - 问题描述：用户编译paddle报错 ```No CMAKE_Go_COMPILER could be found```
+  - 跟进情况：已解答。提示用户没有安装Go环境。@yibing
+
+- 问题7：
+  - 问题描述：用wiki的一键安装脚本出现 ```_sqlite3.so``` 相关的报错
+  - 跟进情况：已解答。仍可按用户所贴截图的方式予以修复。@jiayi @yaming
+
+- 问题8：
+  - 问题描述：用户使用类似book教程中的推荐模型，改变部分网络结构和cost，训练不收敛
+  - 跟进情况：已解答。提示用户先尝试训练教程中的模型，验证收敛性，再训练自己的模型对比实验。@yibing
+
+- 问题9：
+  - 问题描述：用户咨询如何输出auc
+  - 跟进情况：已解答。在evaluator中存在auc，给出相关代码链接供用户参考，并发现英文文档中缺少evaluator相关部分，待@yongfeng修复。@caoying @yibing
+
+- 问题10：
+  - 问题描述：用户咨询在v2 api中，reader的shuffle_size填-1是不是默认最大 
+  - 跟进情况：已解答。答案为否，提供代码链接供用户参考。@yibing
+
+- 问题11：
+  - 问题描述：用户咨询在cluster test的时候参数如何设置。
+  - 跟进情况：已解答。已在wiki中更新相关内容。@wuyi
+
+- 问题12：
+  - 问题描述：用户咨询在使能capi编译paddle时报错找不到```libpaddle_capi_shared.so```
+  - 跟进情况：已解答。在```CMakeLists.txt```中用```link_directories```指定相关库的路径。@daoyuan
+
+- 问题13：
+  - 问题描述：用户用MPI训练模型100个pass后失败
+  - 跟进情况：已解答。因用户使用节点数较多，怀疑部分节点出错导致任务失败，提示用户减少节点数并手动恢复模型训练。@yaming @yibing
+
+- 问题14：
+ - 问题描述：用户咨询若一个节点里开了多个线程，是每个线程都是设置的batch_size的数据量，还是多个线程平分batch_size的数据。
+ - 跟进情况：已解答。多个线程平分batch_size的数据。@caoying
+
+- 问题15：
+ - 问题描述：用户咨询使用两个mpi节点训练一个模型时，每个节点都会在output目录下存了一份params.tar.gz，如果使用这个模型。
+ - 跟进情况：已解答。参考[wiki](http://wiki.baidu.com/pages/viewpage.action?pageId=327596461)中的demo。@wuyi
+
+- 问题16：
+ - 问题描述：用户咨询v2版本在paddle.reader.shuffle()中，想让全部数据都放内存中，buf_size该怎么设置
+ - 跟进情况：已解答。可以将buf_size设置的足够大。@yaming
+
+github issue:
+
+- [issue 3081](https://github.com/PaddlePaddle/Paddle/issues/3081)
+  - 问题描述：同用户群问题4.
+  - 跟进情况：已在hi群解答，关闭issue。@yibing
+
+- [issue 3078](https://github.com/PaddlePaddle/Paddle/issues/3078)
+  - 问题描述：如何查看当前的paddle版本。
+  - 跟进情况：运行命令```paddle version```。@yaming
+
+- [issue 3080](https://github.com/PaddlePaddle/Paddle/issues/3080)
+  - 问题描述：生成binary conf的时候，dotmul_projection报assert param_attr is None错误
+  - 跟进情况：正在跟进。@yanxu
+
 ## 2017-07-12
 
 Caretaker : @wuyi @wanghaoshuang
