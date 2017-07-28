@@ -1,6 +1,6 @@
 ## 2017-07-27
 
-值班人：@liuyiqun @liuyibing
+Caretaker：@liuyiqun @liuyibing
 
 总结：
 
