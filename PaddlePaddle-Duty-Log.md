@@ -5,7 +5,9 @@ Caretaker：@liuyiqun @liuyibing
 总结：
 
 历史issue: 关闭10个不活跃或已解决的issue；
+
 用户群问题: 16个，解决15个，1个正在跟进中；
+
 github issue: 3个，解决并关闭两个，1个正在跟进中。
 
 历史issue
