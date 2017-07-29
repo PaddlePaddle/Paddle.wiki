@@ -1,3 +1,70 @@
+## 2017-07-28
+Caretaker：@yanxu @caoying
+值班人：@yanxu @caoying
+
+总结：
+
+用户群问题: 15个，解决15个；
+github issue: 5个，均已经回答用户。1个关闭，一个解决后用户无反馈。2个需要用户进一步自行排查或提供跟多信息。1个等待用户反馈。
+历史issue: 关闭10个不活跃或已解决的issue；
+
+用户群问题：
+- 问题1. 文本生成自定义数据时提示需要worddict和labeldict 。如果希望程序自动完成worddict和labeldict的生成 应该怎么做？
+  - 跟进情况：已解决。@yongfeng @yanxu
+- 问题2. 在模型里配置auc后 怎么看模型整体的auc。
+  - 跟进情况：已解决。V2 目前只输出当前batch 上的AUC，可以自行评估。@caoying
+- 问题3. docker加载了image 0.10.0rc2，在执行train.sh的时候，提示import error，no module named paddle.trainer.config_parser
+  - 跟进情况：已解决。0.10.0rc2 有bug，建议更新至最新镜像。@yanxu
+- 问题4. 请问paddle训练的时候，可以输入初始模型的地址么？就是在之前一个pass的基础上进行训练？
+    - 跟进情况：已解决。设置 `init_model_path` 参数@caoying
+- 问题5. 求v1版安装wiki
+    - 跟进情况：已解决。@caoying
+- 问题6. slot类型是Index，Embedding之后可以pooling吗？
+    - 跟进情况：已解答。@caoying
+-问题7. 我想使用Jupter Notebook ，在个人的云主机上起的docker，不能用主机公网ip+port的方式用paddle book吗?
+    - 跟进情况：已解决，需要配置安全策略。 @yanxu
+- 问题8. lstm训练出来的embedding后面拼接上几十个维度，这些维度都是通过一些规则来确定的。这种是否支持？
+    - 跟进情况：已解答。@caoying
+-问题9. 用ner的demo跑的序列标注模型，Test上precision，recall，F1显示0，是不是不正常？
+    - 跟进情况：需要用户提供更多信息。@caoying
+-问题10. 在LSTM的demo中，这个average_winodw是什么意思？
+    - 跟进情况：已解答。@caoying
+- 问题11. V2 如何在infer 时输出某个中间隐层。
+    - 跟进情况：已解答。@caoying
+-问题12. 提交MPI训练任务失败了，这个receiver为什么连接不了？
+    - 跟进情况：已解答。已经修复 reciver 问题 @wuyi @yanxu
+-问题13. 训练的时候没有把layer contact起来，有没有办法使用api把模型文件contanct起来保存为一个啊？
+    - 跟进情况：已解答。@caoying
+- 问题14：train的输入文件想用通配符
+    - 跟进情况：已解答。@wuyi @yanxu @wanghaoshuang
+- 问题15：怎样设置L1正则
+    - 跟进情况：已解答。@caoying
+
+Github issue：
+- issue 1. paddle训练在不同的pass结束之后随机报错，请问这个有可能是为什么呢？
+    - 跟进情况：并非随机报错，和数值优化异常有关。已经解答用户问题，需要用户自己也进行进一步排查。@caoying @yanxu
+- issue 2. 如何将多个embedding文件拼接起来。
+    - 跟进情况：已解决。@caoying
+- issue 3. paddle v1 训练时save model出现的问题。
+    - 跟进情况：非保存模型问题，可能和sparse updata 已经模型配置都有一定关系，需要用户自己也进行进一步排查。@yanxu
+- issue 4. 序列标注模型，Test上precision，recall，F1显示0。
+    - 跟进情况：已解答用户问题，需要用户自己也进行进一步排查，或提供更多信息。@caoying
+- issue 5. 如果要修改bi-lstm中forget gate的初始bias，应该如何修改
+    - 跟进情况：已解答。@caoying
+
+-历史issue
+  - https://github.com/PaddlePaddle/Paddle/issues/1049
+  - https://github.com/PaddlePaddle/Paddle/issues/1053
+  - https://github.com/PaddlePaddle/Paddle/issues/1056
+  - https://github.com/PaddlePaddle/Paddle/issues/1073
+  - https://github.com/PaddlePaddle/Paddle/issues/1076
+  - https://github.com/PaddlePaddle/Paddle/issues/1077
+  - https://github.com/PaddlePaddle/Paddle/issues/1117
+  - https://github.com/PaddlePaddle/Paddle/issues/1261
+  - https://github.com/PaddlePaddle/Paddle/issues/1358
+  - https://github.com/PaddlePaddle/Paddle/issues/1467
+
+
 ## 2017-07-27
 
 Caretaker：@liuyiqun @liuyibing
