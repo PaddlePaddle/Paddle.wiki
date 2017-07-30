@@ -1,5 +1,5 @@
 ## 2017-07-28
-Caretaker：@yanxu @caoying
+
 值班人：@yanxu @caoying
 
 总结：
