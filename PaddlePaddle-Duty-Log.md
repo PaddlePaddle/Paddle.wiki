@@ -1,3 +1,63 @@
+
+## 2017-08-03
+
+值班人：@qijun @xinghai
+
+总结：
+
+用户群问题: 15个，解决15个；
+github issue: 5个，均已经回答用户。1个关闭，一个解决后用户无反馈。2个需要用户进一步自行排查或提供跟多信息。1个等待用户反馈。
+历史issue: 关闭10个不活跃或已解决的issue；
+
+用户群问题：
+- 问题1. 集群训练 thirdparty 参数传递了不存在的文件导致出错。
+  - 跟进情况：已解决。@yanxu
+- 问题2. 二分类问题不恰当使用损失函数(MultiBinaryLabelCrossEntropy)导出出错。
+  - 跟进情况：已解决。换用classification_cost。@yaming @caoying
+- 问题3. 集群训练如何上传使用自定义数据，以及如何查看run_sentiment.sh示例数据。
+  - 跟进情况：已解决。@qijun
+- 问题4. 集群训练dataprovider能否访问全部数据已统计全局字典。
+    - 跟进情况：已解决。不可以，只能预处理。@xinghai
+- 问题5. 预测lib库的链接问题。
+    - 跟进情况：已解决, 需链接glog和mkl等相关库。@yuyang
+- 问题6. 在infer时指定output的hdfs路径，并将预测结果写到./output/，但任务结束后，结果未成功保存到hdfs上。
+    - 跟进情况：跟进中，等待用户反馈。@yanxu
+-问题7. 集群训练失败，但另一组实验（仅有端口、output路径、参数）不同，可以成功运行。
+    - 跟进情况：跟进中，等待用户反馈。@qijun
+-问题9. 集群任务提交失败，可能为端口占用和配置文件有误
+    - 跟进情况：跟进解答中，等待用户进一步反馈。@yanxu
+-问题10. 模型训练收敛不正常。
+    - 跟进情况：已解答，数据未shuffle。@qijun
+- 问题11. interger_value(2) 参数解释。
+    - 跟进情况：已解答。@xinghai @caoying
+-问题12. MPI任务receiver连接失败。
+    - 跟进情况：已解答。已重启 receiver。  @wuyi 
+-问题13. classification_cost 和 softmax 激活的使用疑问。
+    - 跟进情况：已解答。@caoying
+- 问题14：test时batch size使用疑问。
+    - 跟进情况：已解答。@xingahi
+
+Github issue：
+- issue 3160. 关于cnn，lstm文本训练结果不收敛的问题？
+    - 跟进情况：跟进中，怀疑由于用户数据未shuffle，等待用户进一步反馈中。@qijun
+- issue 3175. v2的MPI任务，设置sparse update后速度没提高
+    - 跟进情况：跟进中，用户的v1和v2比较不严格，等待用户进一步反馈中。@wuyi
+- issue 3182. c-api是否支持多slot混合类型输入。
+    - 跟进情况：已标记为feature request.@qijun
+
+-历史issue(关闭）
+    - https://github.com/PaddlePaddle/Paddle/issues/1343
+    - https://github.com/PaddlePaddle/Paddle/issues/1359
+    - https://github.com/PaddlePaddle/Paddle/issues/1388
+    - https://github.com/PaddlePaddle/Paddle/issues/1395
+    - https://github.com/PaddlePaddle/Paddle/issues/1419
+    - https://github.com/PaddlePaddle/Paddle/issues/1415
+    - https://github.com/PaddlePaddle/Paddle/issues/1643
+    - https://github.com/PaddlePaddle/Paddle/issues/1757
+    - https://github.com/PaddlePaddle/Paddle/issues/1834
+    - https://github.com/PaddlePaddle/Paddle/issues/1867
+
+
 ## 2017-07-28
 
 值班人：@yanxu @caoying
