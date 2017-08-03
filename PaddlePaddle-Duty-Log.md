@@ -39,7 +39,7 @@ Github issue：
 - issue 3182. c-api是否支持多slot混合类型输入。
     - 跟进情况：已标记为feature request. @qijun
 
--历史issue(关闭）
+- 历史issue(关闭）
     - https://github.com/PaddlePaddle/Paddle/issues/1343
     - https://github.com/PaddlePaddle/Paddle/issues/1359
     - https://github.com/PaddlePaddle/Paddle/issues/1388
