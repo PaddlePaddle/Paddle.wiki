@@ -98,10 +98,11 @@ You will need at least one TeamCity agent to run builds. TeamCity build agent co
 
 1. Launch agent
 
-Our Agents that need to use GPU through `nvidia-docker`, and it's hard to run `nvidia-docker` inside a docker container. So the easiest way is to run the agent natively (without using docker). Run (reference: [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent)):
-```bash
-/home/teamcity/bin/agent.sh start
+   Our Agents that need to use GPU through `nvidia-docker`, and it's hard to run `nvidia-docker` inside a docker container. So the easiest way is to run the agent natively (without using docker). Run (reference: [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent)):
+   ```bash
+   /home/teamcity/bin/agent.sh start
 ```
+
 
 ### Projects in CI
 
