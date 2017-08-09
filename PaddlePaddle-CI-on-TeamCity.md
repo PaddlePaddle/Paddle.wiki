@@ -57,7 +57,7 @@ Where `~/data/teamcity` is the host machine directory to serve as TeamCity Data 
 
 We will need at least one TeamCity agent to run builds. TeamCity build agent connects to the TeamCity server and spawns the actual build processes.
 
-1. Make sure nvidia-docker is working correctly:
+1. Make sure `nvidia-docker` is working correctly:
 
 	Run the following command:
 	```bash
