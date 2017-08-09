@@ -61,7 +61,7 @@ We will need at least one TeamCity agent to run builds. TeamCity build agent con
 
 	Run the following command:
 	```bash
-	nvidia-docker run --rm nvidia/cuda nvidia-smi
+	$ nvidia-docker run --rm nvidia/cuda nvidia-smi
 	```
 
 	If you see output similar to:
@@ -83,7 +83,7 @@ We will need at least one TeamCity agent to run builds. TeamCity build agent con
 	|  No running processes found                                                 |
 	+-----------------------------------------------------------------------------+
 	```
-	then nvidia-docker is working correctly, we can proceed to next step.
+	then nvidia-docker is working correctly, we can proceed to the next step.
 
 	If the command prints error message or got stuck, use `systemctl` to start `docker` and `nvidia-docker` services:
 	```bash
@@ -94,14 +94,14 @@ We will need at least one TeamCity agent to run builds. TeamCity build agent con
 	If anything goes wrong starting the services, `systemctl status docker`, `systemctl status nvidia-docker`, `journalctl -xe` is your debugging friend.
 
 	There are many things that could go wrong. Here are few things we encountered before:
-	1. Disk out of space: run `docker rmi -f $(docker images -q -f dangling=true)` to clean dangling docker images. (we already run this command every day using `crontab`)
+	1. Disk out of space: run `docker rmi -f $(docker images -q -f dangling=true)` to clean dangling docker images. (we run this command every day using `crontab`)
 	1. Firewall is on: run `systemctl disable firewalld` to disable firewall.
 
 1. Launch agent
 
    Our Agents that need to use GPU through `nvidia-docker`, and it's hard to run `nvidia-docker` inside a docker container. So the easiest way is to run the agent natively (without using docker). Run (reference: [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent)):
    ```bash
-   /home/teamcity/bin/agent.sh start
+   $ /home/teamcity/bin/agent.sh start
    ```
 
 ### Projects in CI
