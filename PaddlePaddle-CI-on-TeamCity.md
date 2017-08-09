@@ -55,21 +55,53 @@ Where `~/data/teamcity` is the host machine directory to serve as TeamCity Data 
 
 ### Launch TeamCity Agent Instance
 
-Official TeamCity Agent [Docker Image](https://hub.docker.com/r/jetbrains/teamcity-agent/)
-
 You will need at least one TeamCity agent to run builds. TeamCity build agent connects to the TeamCity server and spawns the actual build processes.
 
-Use the following command to start a container with TeamCity agent running inside:
+1. Make sure nvidia-docker is working correctly:
+	Run the following command:
+	```bash
+	nvidia-docker run --rm nvidia/cuda nvidia-smi
+	```
 
+	If you see output similar to:
+	```text
+	+-----------------------------------------------------------------------------+
+	| NVIDIA-SMI 375.51                 Driver Version: 375.51                    |
+	|-------------------------------+----------------------+----------------------+
+	| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+	| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+	|===============================+======================+======================|
+	|   0  GeForce GTX TIT...  Off  | 0000:08:00.0     Off |                  N/A |
+	| 22%   41C    P8    27W / 250W |      0MiB / 12204MiB |      0%      Default |
+	+-------------------------------+----------------------+----------------------+
+
+	+-----------------------------------------------------------------------------+
+	| Processes:                                                       GPU Memory |
+	|  GPU       PID  Type  Process name                               Usage      |
+	|=============================================================================|
+	|  No running processes found                                                 |
+	+-----------------------------------------------------------------------------+
+	```
+	Then nvidia-docker is working correctly, we can proceed to next step.
+
+	If the command print error message or got stuck, use `systemctl` to start `docker` and `nvidia-docker`:
+	```bash
+	$ systemctl start docker
+	$ systemctl start nvidia-docker
+	```
+
+	If anything goes wrong, `systemctl status docker`, `systemctl status nvidia-docker`, `journalctl -xe` is your debugging friend.
+
+	There are many things that could go wrong. Here are few things we encountered before:
+	1. Disk out of space: run `docker rmi -f $(docker images -q -f dangling=true)` to clean dangling docker images.
+	1. Firewall is on: run `systemctl disable firewalld` to disable firewall.
+
+1. Launch agent
+
+Our Agents that need to use GPU through `nvidia-docker`, and it's hard to run `nvidia-docker` inside a docker container. So the easiest way is to run the agent natively (without using docker). Run (reference: [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent)):
 ```bash
-docker run -d --name teamcity-agent-instance -e SERVER_URL="http://172.19.32.20:8111" --privileged  -v /data/teamcity_agent/conf:/data/teamcity_agent/conf -v /var/run/docker.sock:/var/run/docker.sock -v /opt/buildagent/work:/opt/buildagent/work jetbrains/teamcity-agent
+/home/teamcity/bin/agent.sh start
 ```
-
-where `SERVER_URL="http://172.19.32.20:8111"` is full URL for TeamCity server, accessible by the agent.
-
-**NOTE:** Because we need to build the latest PaddlePaddle image within TeamCity agent container, then run unit test based upon generated image. The container should be run with `—privileged` flag to enable new Docker daemon running within your container.
-
-For Agents that need to use GPU through `nvidia-docker`, this method does not work, since `nvidia-docker` is not visible inside the container. We need to launch the build agent without docker through `./bin/agent.sh start`: See [here](https://confluence.jetbrains.com/display/TCD10/Setting+up+and+Running+Additional+Build+Agents#SettingupandRunningAdditionalBuildAgents-StartingtheBuildAgent).
 
 ### Projects in CI
 
