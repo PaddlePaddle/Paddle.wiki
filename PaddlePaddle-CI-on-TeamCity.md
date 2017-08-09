@@ -58,6 +58,7 @@ Where `~/data/teamcity` is the host machine directory to serve as TeamCity Data 
 You will need at least one TeamCity agent to run builds. TeamCity build agent connects to the TeamCity server and spawns the actual build processes.
 
 1. Make sure nvidia-docker is working correctly:
+
 	Run the following command:
 	```bash
 	nvidia-docker run --rm nvidia/cuda nvidia-smi
@@ -82,18 +83,18 @@ You will need at least one TeamCity agent to run builds. TeamCity build agent co
 	|  No running processes found                                                 |
 	+-----------------------------------------------------------------------------+
 	```
-	Then nvidia-docker is working correctly, we can proceed to next step.
+	then nvidia-docker is working correctly, we can proceed to next step.
 
-	If the command print error message or got stuck, use `systemctl` to start `docker` and `nvidia-docker`:
+	If the command prints error message or got stuck, use `systemctl` to start `docker` and `nvidia-docker` services:
 	```bash
 	$ systemctl start docker
 	$ systemctl start nvidia-docker
 	```
 
-	If anything goes wrong, `systemctl status docker`, `systemctl status nvidia-docker`, `journalctl -xe` is your debugging friend.
+	If anything goes wrong starting the services, `systemctl status docker`, `systemctl status nvidia-docker`, `journalctl -xe` is your debugging friend.
 
 	There are many things that could go wrong. Here are few things we encountered before:
-	1. Disk out of space: run `docker rmi -f $(docker images -q -f dangling=true)` to clean dangling docker images.
+	1. Disk out of space: run `docker rmi -f $(docker images -q -f dangling=true)` to clean dangling docker images. (we already run this command every day using `crontab`)
 	1. Firewall is on: run `systemctl disable firewalld` to disable firewall.
 
 1. Launch agent
@@ -102,7 +103,6 @@ You will need at least one TeamCity agent to run builds. TeamCity build agent co
    ```bash
    /home/teamcity/bin/agent.sh start
    ```
-
 
 ### Projects in CI
 
