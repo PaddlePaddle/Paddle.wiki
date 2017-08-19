@@ -1,3 +1,21 @@
+## 2018-08-19
+值班人：@yanxu @caoying
+
+- 关闭10个已解决历史issue
+- Hi用户群： 无
+- Github issue：1 个新增 issue，已回复解答
+
+- 关闭的 10 个 issue
+    - https://github.com/PaddlePaddle/Paddle/issues/1316
+    - https://github.com/PaddlePaddle/Paddle/issues/1104
+    - https://github.com/PaddlePaddle/Paddle/issues/2461
+    - https://github.com/PaddlePaddle/Paddle/issues/2831
+    - https://github.com/PaddlePaddle/Paddle/issues/2794
+    - https://github.com/PaddlePaddle/Paddle/issues/2677
+    - https://github.com/PaddlePaddle/Paddle/issues/2946
+    - https://github.com/PaddlePaddle/Paddle/issues/3023
+    - https://github.com/PaddlePaddle/Paddle/issues/3384
+    - https://github.com/PaddlePaddle/Paddle/issues/3139
 
 ## 2017-08-02
 
