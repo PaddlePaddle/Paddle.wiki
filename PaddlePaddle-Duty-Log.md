@@ -17,6 +17,70 @@
     - https://github.com/PaddlePaddle/Paddle/issues/3384
     - https://github.com/PaddlePaddle/Paddle/issues/3139
 
+## 2017-08-18
+
+值班人：@liuyiqun @liuyibing
+
+总结：
+
+关闭历史issue 6 个；
+
+用户群问题6个，已全部解答；
+
+github issue 5个，3个已解决，1个跟进中，1个待跟进。
+
+历史 issue:
+
+- https://github.com/PaddlePaddle/Paddle/issues/2458
+- https://github.com/PaddlePaddle/Paddle/issues/1350
+- https://github.com/PaddlePaddle/Paddle/issues/2173
+- https://github.com/PaddlePaddle/Paddle/issues/1725
+- https://github.com/PaddlePaddle/Paddle/issues/1505
+- https://github.com/PaddlePaddle/Paddle/issues/2279
+
+用户群问题：
+
+- 问题1：单机多cpu训练的时候，增加trainer_count数目提升计算速度不明显，
+  - 跟进情况：已解答。可能是单个CPU计算能力利用不充分，建议用户固定很大的batch_size进行测试。@yiqun
+
+- 问题2：paddle 模型在wutai02机器上wget不下来
+  - 跟进情况：其他用户解答，用noah申请hpc的节点门神，登录机器查看
+
+- 问题3：mpi的计算资源一般都是什么时候申请，向什么地方申请？
+  - 跟进情况：已解答。联系部门OP进行申请，MPI集群的使用参考wiki。@wuyi @yaming @yibing
+
+- 问题4：mpi集群使用是否需要本地安装 hpc_client
+  - 问题描述：已解答。v2 api 不需要 hpc_client。@wuyi @yibing
+  
+- 问题5：使用capi加载模型，出core，报错找不到目录下的文件
+  - 问题描述：已解答。用户load目录的方式错误。 @yiqun
+
+- 问题6： 使用一键安装工具安装时的编译报错
+  - 已解答。python环境问题。@yiqun
+  
+github issue:
+
+- issue [3567](https://github.com/PaddlePaddle/Paddle/issues/3567)
+  - python训练配置脚本本地运行通过，MPI集群报错SIGFPE
+  - 已解答。已解决。推荐历史相似issue中的解决方案。@yiqun
+
+- issue [#3565](https://github.com/PaddlePaddle/Paddle/issues/3565)
+  - 问题描述： v2怎么在训练时固定某些节点的参数使之不被更新
+  - 跟进情况：已解决。为不同的参数设置不同的学习率。 @yiqun
+
+- issue [#3573](https://github.com/PaddlePaddle/Paddle/issues/3573)
+  - 问题描述：paddle v2 dssm demo 训练报错
+  - 跟进情况：待跟进
+
+- issue [#3575](https://github.com/PaddlePaddle/Paddle/issues/3575)
+  - 问题描述：paddle android capi 偶尔出现异常 ```Check failed: !IsGoogleLoggingInitialized()```
+  - 跟进情况：跟进中，检查是否存在多次init。 @yiqun
+
+- issue [#3572](https://github.com/PaddlePaddle/Paddle/issues/3572)
+  - 问题描述：使用paddle-capi.so库时报错
+  - 跟进情况：用户自行解决，issue closed。
+
+
 ## 2017-08-02
 
 值班人：@qijun @xinghai
