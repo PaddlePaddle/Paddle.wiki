@@ -1,7 +1,7 @@
 # Distributed Training Survey
 
-This article surveys how other popular DL frameworks do distributed training.
+This article surveys how other popular Deep Learning frameworks do distributed training.
 
-## TensorFlow
+## Axies
 
-### Key Concepts
+### A different `*.py` for local / distributed training or not
