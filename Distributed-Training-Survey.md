@@ -4,4 +4,4 @@ This article surveys how other popular Deep Learning frameworks do distributed t
 
 ## Axies
 
-### A different `*.py` for local / distributed training or not
+- A different `*.py` for local / distributed training or not
