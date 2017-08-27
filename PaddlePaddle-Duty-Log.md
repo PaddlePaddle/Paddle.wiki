@@ -1,5 +1,5 @@
 ## 2018-08-27
-值班人：@yanxu @caoying
+值班人：@yanxu @caoying @chenxi
 
 - 关闭 10个历史 issue
 - Hi用户群： 无
