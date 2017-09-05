@@ -1,3 +1,62 @@
+## 2017-09-05
+
+值班人：曹莹
+
+用户群问题 ： 8 个，已解答 8 个
+
+github isssue ：7 个，3 个已关闭，3 个已解答，1 个需要进一步排查
+
+关闭 历史 issue： 3 个
+
+- 用户群问题
+    1. C-API 有文档吗？
+       - 已解答：@曹莹
+    2. 集群训练出错询问原因。
+       - 已解答：@曹莹
+    3. 单 slot 和多 slot 区别，什么时候用单slot，什么时候用多 slot
+       - 已解答：@曹莹
+    4. 把Paddle保存的原始文件解压之后再压缩，模型无法加载。
+       - 已解答：@郭晟 @武毅
+    5. 集群训练时，test文件夹下的文件在多结点之间怎样分配。
+       - 已解答：@武毅
+    6. 集群预测时报错咨询。
+       - 缺少足够信息，无法确定原因。@曹莹
+    7. 多个输入如何指定不同的 initial_std
+       - 已解答：@曹莹
+    8. nmt模型训练十几个pass后，cost不降反增，进而变为nan。
+       - 已解答: @曹莹
+
+- github issue
+    1. [closed] https://github.com/PaddlePaddle/Paddle/issues/3854
+        - 问题 ： `Table Projection: Check failed: in_->ids`
+        - 状态：已解答  @曹莹
+    2. https://github.com/PaddlePaddle/Paddle/issues/3867
+        - 问题：希望了解 embedding layer 在 PaddlePaddle 中的具体实现
+        - 状态：已解答解决 @曹莹
+    3. https://github.com/PaddlePaddle/models/issues/229
+        - 问题：每个 Pass 的 Test 中，各个 node 的 cost 不一致。
+        - 状态：有待进一步排查；谢谢 @武毅 ~
+    4. https://github.com/PaddlePaddle/Paddle/issues/3884
+        - 问题：V2 在提交任务的时候怎么关闭掉大部分的 info log日志
+        - 状态：已解答，用户无反馈 @曹莹
+    5. https://github.com/PaddlePaddle/Paddle/issues/3880
+        - 问题：centos 7 上面源码安装paddle
+        - 状态：已解答 ； 谢谢 @武毅
+    6. [closed] https://github.com/PaddlePaddle/Paddle/issues/3879
+        - 问题：使用厂内二进制安装不成功；
+        - 状态：未解答但用户自行关闭问题
+    7. [closed] https://github.com/PaddlePaddle/Paddle/issues/3847
+        - 问题：集群训练失败
+        - 状态：已解决，由于用户的数据处理脚本有bug 谢谢 @武毅
+
+- 关闭历史 issue
+    1. https://github.com/PaddlePaddle/Paddle/issues/2415
+    2. https://github.com/PaddlePaddle/Paddle/issues/2246 fixed by https://github.com/PaddlePaddle/Paddle/pull/3845
+    3. https://github.com/PaddlePaddle/Paddle/issues/3802 fixed by https://github.com/PaddlePaddle/Paddle/pull/3844
+
+
+
+
 ## 2018-08-27
 值班人：@yanxu @caoying @chenxi
 
