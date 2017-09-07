@@ -4,7 +4,8 @@
   - https://github.com/PaddlePaddle/portal.git
 - doc.paddlepaddle.org: 
   - site/exp
-  - https://github.com/Superjom/paddle.docs.git
+  - https://github.com/PaddlePaddle/paddlepaddle.git
+  - gh-pages
 - models.paddlepaddle.org: 
   - site/models
   - https://github.com/Superjom/paddle.models.git
