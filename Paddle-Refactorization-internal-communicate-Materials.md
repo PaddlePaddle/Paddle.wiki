@@ -13,6 +13,21 @@ The concept to represent them is:
 |Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|or.h#L64)|
 
 ---
+# Train Process
+1. Use Python to describe their Computation.
+1. Framework generates `Compile Time Graph`.
+1. Framework check and transform Compile Time Graph:
+  ```shell
+  a. Check correctness of the configuration.
+  b. Infer shape of some data according to config and other data.
+  c. Do memory plan and reuse.
+  d. generate backward and optimization part of the Graph.
+  e. split the graph for distributed computation.
+  ```
+4. Framework translate the Compile Time Graph into RunTime Graph.
+4. Run the RunTime Graph.
+
+---
 ## Compile Time and Runtime
 
 ```text
@@ -38,19 +53,6 @@ Compile Time -> Intermediate Representation (IR) -> Runtime
   - Automatic model parallel (planned for future)
 
 ---
-# Train Process
-1. Use Python to describe their Computation.
-1. Framework generates `Compile Time Graph`.
-1. Framework check and transform Compile Time Graph:
-  ```shell
-  a. Check correctness of the configuration.
-  b. Infer shape of some data according to config and other data.
-  c. Do memory plan and reuse.
-  d. generate backward and optimization part of the Graph.
-  e. split the graph for distributed computation.
-  ```
-4. Framework translate the Compile Time Graph into RunTime Graph.
-4. Run the RunTime Graph.
 
 # Operator/OpWithKernel/OpKernel
 
