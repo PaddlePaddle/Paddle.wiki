@@ -15,10 +15,10 @@ The concept to represent them is:
 |Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|
 
 ---
-# Train/Infer Process
+# Train Process
 1. Use Python to describe their Computation.
-1. Framework transform it into `Compile Time Graph`.
-1. Framework will do several things on CompileTime Graph:
+1. Framework generates `Compile Time Graph`.
+1. Framework check and transform Compile Time Graph:
   ```shell
   a. Check correctness of the configuration.
   b. Infer shape of some data according to config and other data.
@@ -26,5 +26,5 @@ The concept to represent them is:
   d. generate backward and optimization part of the Graph.
   e. split the graph for distributed computation.
   ```
-4. Framework translate the CompileTime Graph into RunTime Graph.
+4. Framework translate the Compile Time Graph into RunTime Graph.
 4. Run the RunTime Graph.
