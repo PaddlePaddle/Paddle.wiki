@@ -13,7 +13,7 @@ The concept to represent them is:
 |Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|or.h#L64)|
 
 ---
-## Intermediate Representation
+## Compile Time and Runtime
 
 ```text
 Compile Time -> Intermediate Representation (IR) -> Runtime
