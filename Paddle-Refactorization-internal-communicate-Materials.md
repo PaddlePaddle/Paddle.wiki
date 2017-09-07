@@ -4,6 +4,32 @@
 1. PaddlePaddle use [Computation Graph](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md) to describe Neural Network.
 
 1. Computation Graph has two stages: `Compile Time` & `Runtime`.
+Slide:
+```text
+## Compile Time and Runtime
+
+```text
+Compile Time -> Intermediate Representation (IR) -> Runtime
+```
+
+### Benefit
+
+- Optimization
+  ```text
+  Compile Time -> IR -> Optimized IR -> Runtime
+  ```
+- Send automatically partitioned IR to different GPU / nodes.
+  - Automatic data parallel
+    ```text
+    Compile Time
+    |-> Single GPU IR
+        |-> [trainer-IR-0, trainer-IR-1, pserver-IR]
+            |-> Node-0 (runs trainer-IR-0)
+            |-> Node-1 (runs trainer-IR-1)
+            |-> Node-2 (runs pserver-IR)
+    ```
+  - Automatic model parallel (planned for future)
+```
 
 1. Computation Graph is constructed by: `Data Node` & `Operation Node`
 
