@@ -188,6 +188,21 @@ make sure the registration process is executed and linked.
   - take the documentation quality into account when doing PR
   - preview the documentations, read and improve them from users' perspective
 
+# Backward Module (1/2)
+### Create Backward Opeartor
+- Mapping from forward Op to backward Op
+![backward](https://gist.githubusercontent.com/dzhwinter/a6fbd4623ee76c459f7f94591fd1abf0/raw/61026ab6e518e66bde66a889bc42557a1fccff33/backward.png)
+---
+# Backward Module (2/2)
+### Build Backward Network
+- **Input** graph of forward operators
+- **Output** graph of backward operators
+- **corner case in construction**
+	- shared variable => insert `Add` operator
+	- no gradient => insert `fill_zero_grad` operator
+	- recursive netOp => call `Backward` recursively
+	- RNN Op => recursively call `Backward` on stepnet
+	 
 
 
 
