@@ -1,11 +1,18 @@
-# Computation Graph
-
 ## Background
 1. PaddlePaddle use [Computation Graph](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md) to describe Neural Network.
 
-1. Computation Graph has two stages: `Compile Time` & `Runtime`.
-Slide:
-```text
+1. Computation Graph is constructed by: `Data Node` & `Operation Node`
+
+1. There are two kinds of Computation Graph: `Compile Time` & `Runtime`.
+
+The concept to represent them is:
+
+| |compile time|runtime|
+|---|---|---|
+|Data|[VarDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L107)|[Variable(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/variable.h#L24)|
+|Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|or.h#L64)|
+
+---
 ## Compile Time and Runtime
 
 ```text
@@ -29,16 +36,6 @@ Compile Time -> Intermediate Representation (IR) -> Runtime
             |-> Node-2 (runs pserver-IR)
     ```
   - Automatic model parallel (planned for future)
-```
-
-1. Computation Graph is constructed by: `Data Node` & `Operation Node`
-
-The concept to represent them is:
-
-| |compile time|runtime|
-|---|---|---|
-|Data|[VarDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L107)|[Variable(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/variable.h#L24)|
-|Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|
 
 ---
 # Train Process
