@@ -28,10 +28,10 @@ The concept to represent them is:
 4. Run the RunTime Graph.
 
 ---
-## Compile Time and Runtime
+## Intermediate Representation (IR)
 
 ```text
-Compile Time -> Intermediate Representation (IR) -> Runtime
+Compile Time -> IR -> Runtime
 ```
 
 ### Benefit
