@@ -40,7 +40,7 @@ Compile Time -> Intermediate Representation (IR) -> Runtime
   ```text
   Compile Time -> IR -> Optimized IR -> Runtime
   ```
-- Send automatically partitioned IR to different GPU / nodes.
+- Send automatically partitioned IR to different nodes.
   - Automatic data parallel
     ```text
     Compile Time
