@@ -1,29 +1,39 @@
+# Computation Graph
+
 ## Background
 1. PaddlePaddle use [Computation Graph](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md) to describe Neural Network.
 
-1. Computation Graph is constructed by: `Data Node` & `Operation Node`
+1. Graph is constructed by: `Data Node` & `Operation Node`
 
-1. There are two kinds of Computation Graph: `Compile Time` & `Runtime`.
+1.  Graph should be able to be serialized for distributed trianing.
 
-The concept to represent them is:
+1. There are two stages to process the Graph:
+  - `Compile Time`: generate, check and optimize the Graph.
+   - `RumTime`: execute the Graph.
+
+---
+# Concepts of Computation Graph
+
 
 | |compile time|runtime|
 |---|---|---|
 |Data|[VarDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L107)|[Variable(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/variable.h#L24)|
-|Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|or.h#L64)|
+|Operation|[OpDesc(proto)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L35)|[Operator(cpp)](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/operator.h#L64)|
 
 ---
-# Train Process
-1. Use Python to describe their Computation.
-1. Framework generates `Compile Time Graph`.
-1. Framework check and transform Compile Time Graph:
+# Training Process
+1. User Use Python code to describe the Computation.
+1. `Compile Time`: generates Graph.
+1. `Compile Time`: check, optimize, and transform Graph.
   ```shell
-  a. Check correctness of the configuration.
-  b. Infer shape of some data according to config and other data.
+  a. Check data size and attribute.
+  b. Infer the shape of data.
   c. Do memory plan and reuse.
-  d. generate backward and optimization part of the Graph.
-  e. split the graph for distributed computation.
+  d. Generate backward and optimization part of the Graph.
+  e. split the graph for distributed training.
   ```
+4. `RunTime`: Run Graph.
+
 4. Framework translate the Compile Time Graph into RunTime Graph.
 4. Run the RunTime Graph.
 
