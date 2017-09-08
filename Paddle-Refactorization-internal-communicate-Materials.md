@@ -33,7 +33,7 @@
    1. Generate backward and optimization part of the Graph.
    1. split the graph for distributed training.
 
-4. `RunTime`: Run Graph.
+4. `Runtime`: Run Graph.
 
 ---
 ## Intermediate Representation (IR)
