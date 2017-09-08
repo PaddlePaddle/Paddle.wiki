@@ -10,8 +10,8 @@
 1. A graph should be able to be serialized for distributed training.
 
 1. There are two stages to process the Graph:
-  - `Compile Time`: generate, check and optimize the Graph.
-  - `Runtime`: execute the Graph.
+   1. `Compile Time`: generate, check and optimize the Graph.
+   1. `Runtime`: execute the Graph.
 
 ---
 # Concepts of Computation Graph
