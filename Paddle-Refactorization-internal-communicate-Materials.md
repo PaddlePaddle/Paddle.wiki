@@ -27,13 +27,13 @@
 1. User Use Python code to describe the Computation.
 1. `Compile Time`: generates Graph.
 1. `Compile Time`: check, optimize, and transform Graph.
-  ```shell
-  a. Check data size and attribute.
-  b. Infer the shape of data.
-  c. Do memory plan and reuse.
-  d. Generate backward and optimization part of the Graph.
-  e. split the graph for distributed training.
-  ```
+
+   1. Check data size and attribute.
+   1. Infer the shape of data.
+   1. Do memory plan and reuse.
+   1. Generate backward and optimization part of the Graph.
+   1. split the graph for distributed training.
+
 4. `RunTime`: Run Graph.
 
 ---
