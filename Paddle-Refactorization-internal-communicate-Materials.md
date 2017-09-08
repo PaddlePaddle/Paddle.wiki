@@ -110,7 +110,7 @@ Compile Time -> IR -> Runtime
 ---
 # Operator Register
 
-## Why register is needed?
+## Why register is necessary?
 We need a method to build mappings between Op type names and Op classes.
 
 ## How to do the register?
