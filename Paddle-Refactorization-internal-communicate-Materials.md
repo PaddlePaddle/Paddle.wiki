@@ -10,8 +10,8 @@
 1. A graph should be able to be serialized for distributed training.
 
 1. There are two stages to process the Graph:
-   1. `Compile Time`: generate, check and optimize the Graph.
-   1. `Runtime`: execute the Graph.
+   1. *compile*: runs a Python program to generate a protobuf message representation of the graph and send it to the C++ library/binaries, and
+   1. `run`: construct class Variable and OperatorBase instances and run them.
 
 ---
 # Concepts of Computation Graph
