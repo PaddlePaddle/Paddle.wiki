@@ -3,7 +3,9 @@
 ## Background
 1. PaddlePaddle represent the training and inference of DL models by [computation graphs](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md).
 
-1. A graph is constructed by: `Data Node` & `Operation Node`
+1. Graphs are constructed by a Python program.
+
+1. A graph is composed of variabels and operators.
 
 1. A graph should be able to be serialized for distributed training.
 
