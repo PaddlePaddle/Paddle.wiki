@@ -3,9 +3,9 @@
 ## Background
 1. PaddlePaddle use [Computation Graph](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md) to describe Neural Network.
 
-1. Graph is constructed by: `Data Node` & `Operation Node`
+1. A graph is constructed by: `Data Node` & `Operation Node`
 
-1. Graph should be able to be serialized for distributed training.
+1. A graph should be able to be serialized for distributed training.
 
 1. There are two stages to process the Graph:
   - `Compile Time`: generate, check and optimize the Graph.
@@ -154,6 +154,25 @@ make sure the registration process is executed and linked.
 	2. with the completed `proto` and `checker`, build a new key-value pair in the `OpInfoMap` 
 
 4. Invoke `USE` macro in where the Op is used to make sure it is linked.
+
+---
+# Backward Module (1/2)
+### Create Backward Operator
+- Mapping from forwarding Op to backward Op
+![backward](https://gist.githubusercontent.com/dzhwinter/a6fbd4623ee76c459f7f94591fd1abf0/raw/61026ab6e518e66bde66a889bc42557a1fccff33/backward.png)
+
+---
+# Backward Module (2/2)
+### Build Backward Network
+- **Input** graph of forwarding operators
+- **Output** graph of backward operators
+- **corner case in construction**
+	- shared variable => insert `Add` operator
+	- no gradient => insert `fill_zero_grad` operator
+	- recursive netOp => call `Backward` recursively
+	- RNN Op => recursively call `Backward` on stepnet
+	 
+
 ---
 # Scope, Variable, Tensor
 
@@ -171,7 +190,7 @@ make sure the registration process is executed and linked.
 ## the difference with original RNNOp
 - as an operator is more intuitive than `RNNOp`,
 - offers new interface `Eval(targets)` to deduce the minimal block to `Run`,
-- fits the compile-time/ runtime seperation design.
+- fits the compile-time/ runtime separation design.
   - during the compilation, `SymbolTable` stores `VarDesc`s and `OpDesc`s and serialize to a `BlockDesc`
   - when graph executes, a Block with `BlockDesc` passed in creates `Op` and `Var` then `Run`
   
@@ -180,8 +199,8 @@ make sure the registration process is executed and linked.
 - take Paddle/books as the main line, the requirement of the models motivates framework refactoring,
 - model migration
   - framework development gives **priority support** to model migration, for example,
-    - the Mnist demo needs a python interface,
-    - the RNN models requires the framework to support `LoDTensor`.
+    - the MNIST demo needs a Python interface,
+    - the RNN models require the framework to support `LoDTensor`.
   - determine some timelines,
   - heavily-relied Ops need to be migrated first,
   - different models can be migrated parallelly.
@@ -192,27 +211,11 @@ make sure the registration process is executed and linked.
 # Control the migration quality
 - compare the performance of migrated models with old ones.
 - follow google C style
-- build the automatic workflow of generating python/C++ documentations
-  - the documentation of layers and ops should be written inside code
+- build the automatic workflow of generating Python/C++ documentations
+  - the documentation of layers and ops should be written inside the code
   - take the documentation quality into account when doing PR
   - preview the documentations, read and improve them from users' perspective
 
----
-# Backward Module (1/2)
-### Create Backward Operator
-- Mapping from forward Op to backward Op
-![backward](https://gist.githubusercontent.com/dzhwinter/a6fbd4623ee76c459f7f94591fd1abf0/raw/61026ab6e518e66bde66a889bc42557a1fccff33/backward.png)
----
-# Backward Module (2/2)
-### Build Backward Network
-- **Input** graph of forward operators
-- **Output** graph of backward operators
-- **corner case in construction**
-	- shared variable => insert `Add` operator
-	- no gradient => insert `fill_zero_grad` operator
-	- recursive netOp => call `Backward` recursively
-	- RNN Op => recursively call `Backward` on stepnet
-	 
 
 
 
