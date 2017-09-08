@@ -11,7 +11,7 @@
 
 1. There are two stages to process the Graph:
    1. *compile*: runs a Python program to generate a protobuf message representation of the graph and send it to the C++ library/binaries, and
-   1. `run`: construct class Variable and OperatorBase instances and run them.
+   1. *run*: construct class Variable and OperatorBase instances and run them.
 
 ---
 # Concepts of Computation Graph
