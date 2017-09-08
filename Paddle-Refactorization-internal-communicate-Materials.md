@@ -1,7 +1,7 @@
 # Computation Graph
 
 ## Background
-1. PaddlePaddle use [Computation Graph](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md) to describe Neural Network.
+1. PaddlePaddle represent the training and inference of DL models by [computation graphs](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md).
 
 1. A graph is constructed by: `Data Node` & `Operation Node`
 
