@@ -1,6 +1,5 @@
 # Computation Graph
 
-## Background
 1. PaddlePaddle represent the training and inference of DL models by [computation graphs](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/graph.md).
 
 1. Graphs are constructed by a Python program.
