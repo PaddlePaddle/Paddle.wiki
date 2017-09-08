@@ -5,11 +5,11 @@
 
 1. Graph is constructed by: `Data Node` & `Operation Node`
 
-1.  Graph should be able to be serialized for distributed trianing.
+1. Graph should be able to be serialized for distributed training.
 
 1. There are two stages to process the Graph:
   - `Compile Time`: generate, check and optimize the Graph.
-   - `RumTime`: execute the Graph.
+  - `Runtime`: execute the Graph.
 
 ---
 # Concepts of Computation Graph
@@ -33,9 +33,6 @@
   e. split the graph for distributed training.
   ```
 4. `RunTime`: Run Graph.
-
-4. Framework translate the Compile Time Graph into RunTime Graph.
-4. Run the RunTime Graph.
 
 ---
 ## Intermediate Representation (IR)
