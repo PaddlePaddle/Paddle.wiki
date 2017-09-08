@@ -180,6 +180,7 @@ make sure the registration process is executed and linked.
 * `Tensor` is an n-dimension array with type.
 	* Only dims and data pointers are stored in `Tensor`.
 	* All operators on `Tensor` is written in `Operator` or global functions.
+	* variable length Tensor design [LoDTensor](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/lod_tensor.md)
 * `Variable` is the inputs and outputs of an operator. Not just `Tensor`.
 	* step_scopes in RNN is a variable and not a tensor.
 * `Scope` is where variables store at.
