@@ -18,3 +18,8 @@ nvidia-docker run -it --name xxx paddlepaddle/book:latest-gpu /bin/bash
 |Sentiment Analysis|canpio||
 |Semantic Role Labeling|dzhwinter||
 |Machine Translation|superjom||
+
+## 目标
+1. 保证CPU/GPU训练都是可用的。
+1. 一个统一的docker image(CI自动编译出来的)
+1. 训练几个模型放到某个地方提供下载。
