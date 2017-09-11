@@ -4,7 +4,7 @@
 # CPU
 docker run -it --name xxx paddlepaddle/book:latest /bin/bash
 # GPU
-nvidia-docker run -d -p 8888:8888 paddlepaddle/book:latest-gpu
+nvidia-docker run -it --name xxx paddlepaddle/book:latest-gpu /bin/bash
 ```
 
 
