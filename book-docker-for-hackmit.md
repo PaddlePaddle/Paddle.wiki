@@ -1,3 +1,8 @@
+### checklist
+1. Inference service.
+2. Mnist web server demo.
+3. pretrained model
+3. Amazon GPU Instance.
 
 ### docker 使用
 ```shell
