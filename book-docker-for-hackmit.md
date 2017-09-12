@@ -2,9 +2,9 @@
 ### docker 使用
 ```shell
 # CPU
-docker run -it --name xxx paddlepaddle/book:latest /bin/bash
+docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest /bin/bash
 # GPU
-nvidia-docker run -it --name xxx paddlepaddle/book:latest-gpu /bin/bash
+nvidia-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:latest-gpu /bin/bash
 ```
 
 
