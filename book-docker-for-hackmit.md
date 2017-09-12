@@ -16,7 +16,7 @@ nvidia-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:
 |Word2Vec|jacquesqiao||
 |Personalized Recommendation|superjom||
 |Sentiment Analysis|canpio||
-|Semantic Role Labeling|dzhwinter||
+|Semantic Role Labeling|dzhwinter|chinese example, deleted|
 |Machine Translation|superjom||
 
 ## 目标
