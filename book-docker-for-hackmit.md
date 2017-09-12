@@ -30,4 +30,4 @@ nvidia-docker run -it -v $HOME/.cache:/root/.cache --name xxx paddlepaddle/book:
 ## 方案
 经过讨论，决定：
 1. 发布一个只包含book内容的，可用的docker image
-1. 训练好的模型直接通过链接放到某个 wiki 页面上。
+1. 训练好的模型直接通过链接放到某个 [wiki 页面](https://github.com/PaddlePaddle/book/wiki/PaddlePaddle-Book-pretrained-model)上。
