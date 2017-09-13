@@ -7,7 +7,7 @@ Think it as a Virtual Machine Image, but has no operating system shipped with it
 ### Container
 A runtime instance of an image.
 
-## Install Docker
+## Install Docker runtime
 ### Installers
 1. for Mac: https://download.docker.com/mac/stable/Docker.dmg
 1. for Windows: https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
