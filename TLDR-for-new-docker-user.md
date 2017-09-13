@@ -42,7 +42,7 @@ where `-t` means keeping the instance in the foreground and interact with it lik
 ### To deploy, run, interact and also mount a local folder into it
 `docker run -t -v /foo:/bar paddlepaddle/paddle:0.10.0rc2`
 
-where `-v /foo:/bar' means mounting your local machine's folder '/foo' to container's '/bar' path
+where `-v /foo:/bar` means mounting your local machine's folder '/foo' to container's '/bar' path
 
 ### To deploy, run, interact, mount, and forward a host port to container's
 `docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/paddle:0.10.0rc2`
