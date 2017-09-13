@@ -1,5 +1,8 @@
-Welcome to the Paddle wiki!
+## Links
+[official website](http://paddlepaddle.org/)
+[PaddlePaddle Book](http://book.paddlepaddle.org/)
 
+## Team 
 [Check Paddle Statistics](https://github.com/baidu/Paddle/wiki/Check-Paddle-Statistics)
 
 [Paddle Members on Duty](https://github.com/baidu/Paddle/wiki/Paddle-Members-on-Duty)
@@ -10,7 +13,7 @@ Welcome to the Paddle wiki!
 
 [Weekly Meeting](WeeklyMeeting)
 
-PaddlePaddle Tech Writer
+## PaddlePaddle Tech Writer
 * [Translated into Chinese](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Tech-Writer(translated-into-Chinese))
 * [Tutorial](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Tech-Writer(Tutorial))
 
