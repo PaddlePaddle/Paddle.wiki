@@ -1,5 +1,6 @@
 ## Docker explained in 1 line
-You could think of docker as a Virtual Machine with no performance overhead. 
+
+An Docker image is like a virtual machine image.  A running instance of a Docker image is known as a Docker container. You could think of a Docker container as a virtual machine instance with almost no performance overhead. 
 
 ## Quick Concepts
 ### Image
