@@ -1,1 +1,49 @@
-placeholder for now
+## Docker explained in 1 line
+Think it as a Virtual Machine with no performance overhead. 
+
+## Quick Concepts
+### Image
+Think it as a Virtual Machine Image, but has no operating system shipped with it. 
+### Container
+A runtime instance of an image.
+
+## Install Docker
+### Installers
+1. for Mac: https://download.docker.com/mac/stable/Docker.dmg
+1. for Windows: https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
+
+### Test if it's properly installed
+Open 'Terminal'(Mac) or 'Commandline'(Windows), type the command `docker` to see if it pops help message like
+
+``` text
+$ docker
+
+Usage:	docker COMMAND
+
+A self-sufficient runtime for containers
+
+Options:
+...
+```
+if you see the message like this, you are good to go.
+
+## Usage
+### To deploy and run an image
+`docker run paddlepaddle/paddle:0.10.0rc2`
+
+where `paddlepaddle/paddle` is the image id in dockerhub, `0.10.0rc2` is the tag name of the image
+
+### To deploy, run an image and interact with it via command line
+`docker run -t paddlepaddle/paddle:0.10.0rc2`
+
+where `-t' means keeping the instance in the foreground and interact with it like you logged in a remote machine.
+
+### To deploy, run, interact and also mount a local folder into it
+`docker run -t -v /foo:/bar paddlepaddle/paddle:0.10.0rc2`
+
+where `-v /foo:/bar' means mounting your local machine's folder '/foo' to container's '/bar' path
+
+### To deploy, run, interact, mount, and forward a host port to container's
+`docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/paddle:0.10.0rc2`
+
+where `-p 80:8080` means any request to host's 80 port will be forwarded to container's 8080 port.
