@@ -1,9 +1,9 @@
 ## Docker explained in 1 line
-Think it as a Virtual Machine with no performance overhead. 
+While not technically correct, you could think of it as a Virtual Machine with no performance overhead. 
 
 ## Quick Concepts
 ### Image
-Think it as a Virtual Machine Image, but has no operating system shipped with it. 
+Think of it as a Virtual Machine Image, but has no operating system shipped with it. 
 ### Container
 A runtime instance of an image.
 
