@@ -1,9 +1,9 @@
 ## Docker explained in 1 line
-While not technically correct, you could think of it as a Virtual Machine with no performance overhead. 
+You could think of docker as a Virtual Machine with no performance overhead. 
 
 ## Quick Concepts
 ### Image
-Think of it as a Virtual Machine Image, but has no operating system shipped with it. 
+Think of it as a Virtual Machine Image, but has no operating system shipped with it.
 ### Container
 A runtime instance of an image.
 
@@ -63,3 +63,6 @@ if `docker stop` is not powerful enough, try `docker kill`
 `docker restart 591a09a8a5be`
 
 where `591a09a8a5be` is the container id.
+
+# Other documentation
+https://docs.docker.com/ .
