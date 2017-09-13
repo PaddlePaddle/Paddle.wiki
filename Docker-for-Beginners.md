@@ -1,41 +1,52 @@
-## Docker explained in 1 line
+# Docker Explained in One Minute
 
 A Docker image is like a virtual machine image.
 
 A running instance of a Docker image is known as a Docker container. 
 
-You could think of a Docker container as a virtual machine instance with almost no performance overhead. 
+You could think of a Docker container as a virtual machine instance with almost no performance overhead.
 
-## Quick Concepts
-### Image
-Think of it as a Virtual Machine Image, but has no operating system shipped with it.
-### Container
-A runtime instance of an image.
+## Install Docker Runtime
 
-## Install Docker runtime
+The Docker runtime is like a virtual machine management system, say, VirtualBox or VMware.
+
 ### Installers
-1. for Mac: https://download.docker.com/mac/stable/Docker.dmg
-1. for Windows: https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
-1. for Linux, please refer to this [link](https://docs.docker.com/engine/installation/)
+
+1. For Mac: https://download.docker.com/mac/stable/Docker.dmg
+1. For Windows: https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
+1. For Linux: https://docs.docker.com/engine/installation/
 
 ### Test if it's properly installed
-Open 'Terminal'(Mac) or 'Commandline'(Windows), type the command `docker` to see if it pops help message like
+
+Open 'Terminal'(Mac) or 'Commandline'(Windows), type the command `docker version`.  If you see both client and server versions like the following, you are ready to go.
 
 ``` text
-$ docker
+$ docker version
+Client:
+ Version:      17.09.0-ce-rc1
+ API version:  1.31
+ Go version:   go1.8.3
+ Git commit:   ae21824
+ Built:        Wed Sep  6 22:25:36 2017
+ OS/Arch:      darwin/amd64
 
-Usage:	docker COMMAND
-
-A self-sufficient runtime for containers
-
-Options:
-...
+Server:
+ Version:      17.09.0-ce-rc1
+ API version:  1.32 (minimum version 1.12)
+ Go version:   go1.8.3
+ Git commit:   ae21824
+ Built:        Wed Sep  6 22:31:19 2017
+ OS/Arch:      linux/amd64
+ Experimental: true
 ```
-if you see the message like this, you are good to go.
 
 ## Usage
-### To deploy and run an image
-`docker run paddlepaddle/paddle:0.10.0rc2`
+
+### To download and run an image
+
+```bash
+docker run paddlepaddle/book:0.10.0
+```
 
 where `paddlepaddle/paddle` is the image id in dockerhub, `0.10.0rc2` is the tag name of the image
 
