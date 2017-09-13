@@ -11,6 +11,7 @@ A runtime instance of an image.
 ### Installers
 1. for Mac: https://download.docker.com/mac/stable/Docker.dmg
 1. for Windows: https://download.docker.com/win/stable/Docker%20for%20Windows%20Installer.exe
+1. for Linux, please refer to this [link](https://docs.docker.com/engine/installation/)
 
 ### Test if it's properly installed
 Open 'Terminal'(Mac) or 'Commandline'(Windows), type the command `docker` to see if it pops help message like
@@ -47,3 +48,18 @@ where `-v /foo:/bar' means mounting your local machine's folder '/foo' to contai
 `docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/paddle:0.10.0rc2`
 
 where `-p 80:8080` means any request to host's 80 port will be forwarded to container's 8080 port.
+
+### To list all containers running
+`docker ps`. if you need to list containers in 'stopped' state, use `docker ps -a`.
+
+### To stop a container
+`docker stop 591a09a8a5be`
+
+where `591a09a8a5be` is the container id which you can find from `docker ps`.
+
+if `docker stop` is not powerful enough, try `docker kill`
+
+### To restart a container
+`docker restart 591a09a8a5be`
+
+where `591a09a8a5be` is the container id.
