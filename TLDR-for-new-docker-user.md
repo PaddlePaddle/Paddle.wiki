@@ -37,7 +37,7 @@ where `paddlepaddle/paddle` is the image id in dockerhub, `0.10.0rc2` is the tag
 ### To deploy, run an image and interact with it via command line
 `docker run -t paddlepaddle/paddle:0.10.0rc2`
 
-where `-t' means keeping the instance in the foreground and interact with it like you logged in a remote machine.
+where `-t` means keeping the instance in the foreground and interact with it like you logged in a remote machine.
 
 ### To deploy, run, interact and also mount a local folder into it
 `docker run -t -v /foo:/bar paddlepaddle/paddle:0.10.0rc2`
