@@ -45,40 +45,61 @@ Server:
 ### To download and run an image
 
 ```bash
-docker run paddlepaddle/book:latest
+docker run paddlepaddle/book
 ```
 
-where `paddlepaddle/book` is the image id in dockerhub, `latest` is the tag name of the image
+where `paddlepaddle/book` is the image id in Dockerhub, `latest` is the tag name of the image
 
 ### To deploy, run an image and interact with it via command line
-`docker run -t paddlepaddle/book:latest`
+
+```bash
+docker run -t paddlepaddle/book
+```
 
 where `-t` means keeping the instance in the foreground and interact with it like you logged in a remote machine.
 
 ### To deploy, run, interact and also mount a local folder into it
-`docker run -t -v /foo:/bar paddlepaddle/book:latest`
+
+```bash
+docker run -t -v /foo:/bar paddlepaddle/book
+```
 
 where `-v /foo:/bar` means mounting your local machine's folder '/foo' to container's '/bar' path
 
 ### To deploy, run, interact, mount, and forward a host port to container's
-`docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/book:latest`
+
+```bash
+docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/book
+```
 
 where `-p 80:8080` means any request to host's 80 port will be forwarded to container's 8080 port.
 
 ### To list all containers running
-`docker ps`. if you need to list containers in 'stopped' state, use `docker ps -a`.
+
+```bash
+docker ps
+```
+
+if you need to list containers in 'stopped' state, use `docker ps -a`.
 
 ### To stop a container
-`docker stop 591a09a8a5be`
+
+```bash
+docker stop 591a09a8a5be
+```
 
 where `591a09a8a5be` is the container id which you can find from `docker ps`.
 
 if `docker stop` is not powerful enough, try `docker kill`
 
 ### To restart a container
-`docker restart 591a09a8a5be`
+
+```bash
+docker restart 591a09a8a5be
+```
 
 where `591a09a8a5be` is the container id.
 
-# Other documentation
+## Additonal Documentation
+
 https://docs.docker.com/
