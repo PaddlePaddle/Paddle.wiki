@@ -48,20 +48,20 @@ Server:
 docker run paddlepaddle/book:0.10.0
 ```
 
-where `paddlepaddle/paddle` is the image id in dockerhub, `0.10.0rc2` is the tag name of the image
+where `paddlepaddle/book` is the image id in dockerhub, `0.10.0` is the tag name of the image
 
 ### To deploy, run an image and interact with it via command line
-`docker run -t paddlepaddle/paddle:0.10.0rc2`
+`docker run -t paddlepaddle/book:0.10.0`
 
 where `-t` means keeping the instance in the foreground and interact with it like you logged in a remote machine.
 
 ### To deploy, run, interact and also mount a local folder into it
-`docker run -t -v /foo:/bar paddlepaddle/paddle:0.10.0rc2`
+`docker run -t -v /foo:/bar paddlepaddle/book:0.10.0`
 
 where `-v /foo:/bar` means mounting your local machine's folder '/foo' to container's '/bar' path
 
 ### To deploy, run, interact, mount, and forward a host port to container's
-`docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/paddle:0.10.0rc2`
+`docker run -t -v /foo:/bar -p 80:8080  paddlepaddle/book:0.10.0`
 
 where `-p 80:8080` means any request to host's 80 port will be forwarded to container's 8080 port.
 
@@ -81,4 +81,4 @@ if `docker stop` is not powerful enough, try `docker kill`
 where `591a09a8a5be` is the container id.
 
 # Other documentation
-https://docs.docker.com/ .
+https://docs.docker.com/
