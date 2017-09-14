@@ -1,5 +1,3 @@
-# Docker Explained in One Minute
-
 A Docker image is like a virtual machine image.
 
 A running instance of a Docker image is known as a Docker container. 
