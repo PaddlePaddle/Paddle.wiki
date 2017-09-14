@@ -46,7 +46,7 @@ Server:
 docker run paddlepaddle/book
 ```
 
-where `paddlepaddle/book` is the image id in Dockerhub, `latest` is the tag name of the image
+where `paddlepaddle/book` is the image id in Dockerhub. Here we omit tag name, docker will use `latest` by default.
 
 ### To deploy, run an image and interact with it via command line
 
