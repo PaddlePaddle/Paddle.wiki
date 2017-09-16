@@ -96,6 +96,17 @@ if `docker stop` is not powerful enough, try `docker kill`
 docker restart 591a09a8a5be
 ```
 
+### To re enter a container
+1. first make sure the container is running. use
+```bash
+docker ps -a
+```
+and check `STATUS`.
+2. attach it
+```bash
+docker attach $container_id
+```
+
 where `591a09a8a5be` is the container id.
 
 ## Additonal Documentation
