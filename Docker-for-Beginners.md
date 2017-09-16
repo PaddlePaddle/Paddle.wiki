@@ -102,6 +102,7 @@ docker restart 591a09a8a5be
 docker ps -a
 ```
 and check `STATUS`.
+
 2. attach it
 ```bash
 docker attach $container_id
