@@ -1,3 +1,25 @@
+## 2017-09-16
+
+Caretaker : @sunxinghai
+
+* 无 Issue 问题
+
+* 用户群问题1: 
+  - 问题描述:  yq01-idl-gpu-offline14 机器卡住，任务提交失败。
+  - 跟进情况：已解决。（@weibao)
+
+* 处理历史Issue（关闭）：
+  - https://github.com/PaddlePaddle/Paddle/issues/2697
+  - https://github.com/PaddlePaddle/Paddle/issues/2677
+  - https://github.com/PaddlePaddle/Paddle/issues/2794
+  - https://github.com/PaddlePaddle/Paddle/issues/2861
+  - https://github.com/PaddlePaddle/Paddle/issues/2475
+  - https://github.com/PaddlePaddle/Paddle/issues/2476
+  - https://github.com/PaddlePaddle/Paddle/issues/2470
+  - https://github.com/PaddlePaddle/Paddle/issues/2510
+  - https://github.com/PaddlePaddle/Paddle/issues/2531
+  - https://github.com/PaddlePaddle/Paddle/issues/2875
+
 ## 2017-09-05
 
 值班人：曹莹
