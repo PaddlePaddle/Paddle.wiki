@@ -21,4 +21,4 @@ PR                                                                              
 [PR#4121](https://github.com/PaddlePaddle/Paddle/pull/4121)   | @zchen0211           |@qingqing01
 [PR#4139](https://github.com/PaddlePaddle/Paddle/pull/4139)   | @gongweibao          |@QiJune  @qingqing01
 [PR#4144](https://github.com/PaddlePaddle/Paddle/pull/4144)   | @lcy-seso            |@Xreki  @jacquesqiao  
-[PR#4146](https://github.com/PaddlePaddle/Paddle/pull/4146)   | chengduoZH           |@hedaoyuan
+[PR#4146](https://github.com/PaddlePaddle/Paddle/pull/4146)   | @chengduoZH          |@hedaoyuan
