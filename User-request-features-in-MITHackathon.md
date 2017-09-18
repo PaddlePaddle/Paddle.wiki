@@ -1,1 +1,0 @@
-- In reinforcement learning we want to calculate gradients normally then multiply them by an advantage function. Is there a way to pass this into the backpass function?
