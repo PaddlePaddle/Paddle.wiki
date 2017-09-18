@@ -1,5 +1,5 @@
 
-PR                                                                                |  Author                              |  Reviewer
+PR                                                                                |  Author                              |  Reviewers
 ------------------------------------------------------------ | :--------------------| :--------------------
 [PR#3817](https://github.com/PaddlePaddle/Paddle/pull/3817)   | @xinghai-sun         |@qingqing01
 [PR#3906](https://github.com/PaddlePaddle/Paddle/pull/3906)   | @wanghaoshuang       |@dzhwinter
