@@ -14,7 +14,7 @@ PR                                                                              
 [PR#4061](https://github.com/PaddlePaddle/Paddle/pull/4061)   | @pkuyym              |@reyoung @jacquesqiao
 [PR#4063](https://github.com/PaddlePaddle/Paddle/pull/4063)   | @typhoonzero         |@jacquesqiao @Canpio
 [PR#4064](https://github.com/PaddlePaddle/Paddle/pull/4064)   | @kuke                |@QiJune  @pkuyym
-[PR#4071](https://github.com/PaddlePaddle/Paddle/pull/4071)   | @QiJune              |@reyoung
+[PR#4071](https://github.com/PaddlePaddle/Paddle/pull/4071)   | @QiJune              |@reyoung @hedaoyuan
 [PR#4081](https://github.com/PaddlePaddle/Paddle/pull/4081)   | @xinghai-sun         |@qingqing01
 [PR#4086](https://github.com/PaddlePaddle/Paddle/pull/4086)   | @guoshengCS          |@QiJune  @gongweibao
 [PR#4098](https://github.com/PaddlePaddle/Paddle/pull/4098)   | @kuke                |@Yancey1989 @Canpio
