@@ -1,5 +1,6 @@
 ## Design 
 * [Design doc of the refactoring](https://github.com/PaddlePaddle/Paddle/tree/develop/doc/design)
+* [Overview](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/refactorization.md)
 
 ## Code
 * [Framework](https://github.com/PaddlePaddle/Paddle/tree/develop/paddle/framework)
