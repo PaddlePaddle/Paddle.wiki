@@ -15,4 +15,4 @@
 * [Webpage Deploy](https://github.com/PaddlePaddle/Paddle/wiki/Homepage-and-other-documents-deploy)
 
 ## Refactoring
-* [Design Doc]()
+* [Design Doc](https://github.com/PaddlePaddle/Paddle/wiki/Design-of-refactoring)
