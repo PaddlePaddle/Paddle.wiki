@@ -1,7 +1,7 @@
 
 PR                                                                                |  Author                              |  Reviewers
 ------------------------------------------------------------ | :--------------------| :--------------------
-~~[PR#3817](https://github.com/PaddlePaddle/Paddle/pull/3817)~~   | @xinghai-sun         |~~@qingqing01 @pkuyym~~
+~~[PR#3817](https://github.com/PaddlePaddle/Paddle/pull/3817)~~   | ~~@xinghai-sun~~         |~~@qingqing01 @pkuyym~~
 [PR#3906](https://github.com/PaddlePaddle/Paddle/pull/3906)   | @wanghaoshuang       |@dzhwinter  @qingqing01
 [PR#3913](https://github.com/PaddlePaddle/Paddle/pull/3913)   | @pkuyym              |@Superjom @qingqing01 @QiJune
 [PR#3920](https://github.com/PaddlePaddle/Paddle/pull/3920)   | @NHZIX               |@Xreki @Canpio 
@@ -15,7 +15,7 @@ PR                                                                              
 [PR#4063](https://github.com/PaddlePaddle/Paddle/pull/4063)   | @typhoonzero         |@jacquesqiao @Canpio
 [PR#4064](https://github.com/PaddlePaddle/Paddle/pull/4064)   | @kuke                |@QiJune  @pkuyym
 [PR#4071](https://github.com/PaddlePaddle/Paddle/pull/4071)   | @QiJune              |@reyoung @hedaoyuan
-~~[PR#4081](https://github.com/PaddlePaddle/Paddle/pull/4081)~~   | @xinghai-sun         |~~@qingqing01 @lcy-seso~~
+~~[PR#4081](https://github.com/PaddlePaddle/Paddle/pull/4081)~~   | ~~@xinghai-sun~~         |~~@qingqing01 @lcy-seso~~
 [PR#4086](https://github.com/PaddlePaddle/Paddle/pull/4086)   | @guoshengCS          |@QiJune  @gongweibao
 [PR#4098](https://github.com/PaddlePaddle/Paddle/pull/4098)   | @kuke                |@Yancey1989 @Canpio
 [PR#4121](https://github.com/PaddlePaddle/Paddle/pull/4121)   | @zchen0211           |@qingqing01  @Superjom
