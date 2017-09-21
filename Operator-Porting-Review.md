@@ -4,7 +4,7 @@ PR                                                                              
 ~~[PR#3817](https://github.com/PaddlePaddle/Paddle/pull/3817)~~   | ~~@xinghai-sun~~         |~~@qingqing01 @pkuyym~~
 [PR#3906](https://github.com/PaddlePaddle/Paddle/pull/3906)   | @wanghaoshuang       |@dzhwinter  @qingqing01
 ~~[PR#3913](https://github.com/PaddlePaddle/Paddle/pull/3913)~~   | ~~@pkuyym~~              |~~@Superjom @qingqing01 @QiJune~~
-[PR#3920](https://github.com/PaddlePaddle/Paddle/pull/3920)   | @NHZIX               |@Xreki @Canpio 
+[PR#3920](https://github.com/PaddlePaddle/Paddle/pull/3920)~~   | ~~@NHZIX~~               |~~@Xreki @Canpio~~ 
 [PR#3925](https://github.com/PaddlePaddle/Paddle/pull/3925)   | @luotao1             |@dzhwinter @qingqing01
 [PR#3937](https://github.com/PaddlePaddle/Paddle/pull/3937)   | @wanghaoshuang       |@reyoung @Canpio
 [PR#3987](https://github.com/PaddlePaddle/Paddle/pull/3987)   | @pkuyym              |@jacquesqiao  @xinghai-sun @luotao1
