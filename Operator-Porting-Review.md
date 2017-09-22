@@ -9,12 +9,12 @@ PR                                                                              
 ~~[PR#3937](https://github.com/PaddlePaddle/Paddle/pull/3937)~~   | ~~@wanghaoshuang~~       |~~@reyoung @Canpio~~
 ~~[PR#3987](https://github.com/PaddlePaddle/Paddle/pull/3987)~~   |~~@pkuyym~~              |~~@jacquesqiao  @xinghai-sun @luotao1~~
 [PR#3989](https://github.com/PaddlePaddle/Paddle/pull/3989)   | @pkuyym              |@Superjom @lsy-seso
-[PR#4042](https://github.com/PaddlePaddle/Paddle/pull/4042)   | @hedaoyuan           |@Xreki @chengduoZH @qingqing01
+~~[PR#4042](https://github.com/PaddlePaddle/Paddle/pull/4042)~~   |~~@hedaoyuan~~           |~~@Xreki @chengduoZH @qingqing01~~
 [PR#4046](https://github.com/PaddlePaddle/Paddle/pull/4188)   | @Yancey1989          |@typhoonzero @Xreki
 [PR#4061](https://github.com/PaddlePaddle/Paddle/pull/4061)   | @pkuyym              |@reyoung @jacquesqiao
 [PR#4063](https://github.com/PaddlePaddle/Paddle/pull/4063)   | @typhoonzero         |@jacquesqiao @Canpio
 [PR#4064](https://github.com/PaddlePaddle/Paddle/pull/4064)   | @kuke                |@QiJune  @pkuyym
-[PR#4071](https://github.com/PaddlePaddle/Paddle/pull/4071)   | @QiJune              |@reyoung @hedaoyuan
+~~[PR#4071](https://github.com/PaddlePaddle/Paddle/pull/4071)~~   | ~~@QiJune~~              |~~@reyoung @hedaoyuan~~
 ~~[PR#4081](https://github.com/PaddlePaddle/Paddle/pull/4081)~~   | ~~@xinghai-sun~~         |~~@qingqing01 @lcy-seso~~
 [PR#4086](https://github.com/PaddlePaddle/Paddle/pull/4086)   | @guoshengCS          |@QiJune  @gongweibao
 ~~[PR#4098](https://github.com/PaddlePaddle/Paddle/pull/4098)~~   | ~~@kuke~~                |~~@Yancey1989 @Canpio~~
