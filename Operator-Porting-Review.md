@@ -24,6 +24,6 @@ PR                                                                              
 [PR#4146](https://github.com/PaddlePaddle/Paddle/pull/4146)   | @chengduoZH          |@hedaoyuan @Xreki @Superjom
 ~~[PR#4913](https://github.com/PaddlePaddle/Paddle/pull/4193)~~   | ~~@luotao1~~             |~~@qingqing01 @reyoung~~
 [PR#4188](https://github.com/PaddlePaddle/Paddle/pull/4188)   | @Yancey1989          |@reyoung @Xreki
-[PR#4285](https://github.com/PaddlePaddle/Paddle/pull/4285)   | @kuke                |@okuyym @lcy-seso @Canpio
+[PR#4285](https://github.com/PaddlePaddle/Paddle/pull/4285)   | @kuke                |@pkuyym @lcy-seso @Canpio
 [PR#4195](https://github.com/PaddlePaddle/Paddle/pull/4195)   | @typhoonzero         |@reyoung @hedaoyuan @chengduoZH
 [PR#4240](https://github.com/PaddlePaddle/Paddle/pull/4240)   | @zchen0211           |@zchen0211 @zchen0211 @zchen0211
