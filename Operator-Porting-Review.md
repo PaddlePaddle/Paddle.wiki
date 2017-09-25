@@ -25,3 +25,4 @@ PR                                                                              
 ~~[PR#4913](https://github.com/PaddlePaddle/Paddle/pull/4193)~~   | ~~@luotao1~~             |~~@qingqing01 @reyoung~~
 [PR#4188](https://github.com/PaddlePaddle/Paddle/pull/4188)   | @Yancey1989          |@reyoung @Xreki
 [PR#4285](https://github.com/PaddlePaddle/Paddle/pull/4285)   | @kuke                |@okuyym @lcy-seso @Canpio
+[PR#4195](https://github.com/PaddlePaddle/Paddle/pull/4195)   | @typhoonzero         |@reyoung @hedaoyuan @chengduoZH
