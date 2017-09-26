@@ -48,6 +48,14 @@ docker run paddlepaddle/book
 
 where `paddlepaddle/book` is the image id in Dockerhub. Here we omit tag name, docker will use `latest` by default.
 
+If you see messages of the following form
+
+```
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+```
+
+It means you need to run Docker so the daemon is on.
+
 ### To deploy, run an image and interact with it via command line
 
 ```bash
