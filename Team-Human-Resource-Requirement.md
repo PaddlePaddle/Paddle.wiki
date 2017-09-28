@@ -30,7 +30,7 @@ Required Skills:
 1. Test-driven Development.
 
 
-Please send your resume to : paddle-dev[at]baidu.com
+Please send your resume to : `paddle-dev@baidu.com`
 ***
 
 ### 关于PaddlePaddle
