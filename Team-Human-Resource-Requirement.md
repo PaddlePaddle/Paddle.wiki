@@ -29,6 +29,8 @@ Required Skills:
 1. Clear logic in speaking and writing.
 1. Test-driven Development.
 
+
+JD to:paddle-dev[at]baidu.com
 ***
 
 ### 关于PaddlePaddle
@@ -62,3 +64,5 @@ Required Skills:
  - 熟悉测试驱动开发的流程。   
  - 具有良好的表达和写作能力。 
  - 对开源项目有过代码贡献的优先。
+
+简历请发送至:paddle-dev[at]baidu.com
