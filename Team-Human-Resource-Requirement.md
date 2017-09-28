@@ -65,4 +65,4 @@ Please send your resume to : paddle-dev[at]baidu.com
  - 具有良好的表达和写作能力。 
  - 对开源项目有过代码贡献的优先。
 
-简历请发送至 : paddle-dev[at]baidu.com
+简历请发送至 : `paddle-dev@baidu.com`
