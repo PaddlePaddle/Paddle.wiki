@@ -42,16 +42,16 @@ For administrator login info, please ask in Paddle Hi Group.
 
 Official TeamCity Server [Docker Image](https://hub.docker.com/r/jetbrains/teamcity-server/)
 
-Here, we launch a TeamCity server on `172.19.32.20` and expose port `8111` to enable visual configuration
+Here, we launch a TeamCity server on `172.19.32.197` and expose port `8111` to enable visual configuration
 on local browser.
 
 Use the following command to start a container with TeamCity Server:
 
 ```bash
-docker run -d --name teamcity-server-instance -p 8111:8111 -v ~/data/teamcity:/data/teamcity jetbrains/teamcity-server
+docker run -d --name teamcity-server-instance -v /home/teamcity_server/_data/:/data/teamcity_server/datadir -v /home/teamcity_server/logs/:/opt/teamcity/logs -p 8111:8111 jetbrains/teamcity-server
 ```
 
-Where `~/data/teamcity` is the host machine directory to serve as TeamCity Data Directory where TeamCity stores project settings and build results. Pass empty directory for the brand new start. When the mapping is not set, you will lose all the TeamCity settings on container shutdown.
+Where `/home/teamcity_server/` is the host machine directory to serve as TeamCity Data Directory where TeamCity stores project settings and build results. Pass empty directory for the brand new start. When the mapping is not set, you will lose all the TeamCity settings on container shutdown.
 
 ### Launch TeamCity Agent Instance
 
