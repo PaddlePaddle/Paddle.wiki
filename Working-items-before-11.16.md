@@ -22,11 +22,11 @@ digraph G {
 
    regular [label="Regularization", shape=box, style=filled, fillcolor=gray]
 
-   l1_op [label="[C++]l1 regularization"]
-   l2_op [label="[C++]l2 regularization"]
+   l1_op [label="[C++] l1 regularization"]
+   l2_op [label="[C++] l2 regularization"]
 
-   l1 [label="[Python]l1 regularization"]
-   l2 [label="[Python]l2 regularization"]
+   l1 [label="[Python] l1 regularization"]
+   l2 [label="[Python] l2 regularization"]
 
    regular -> l1_op -> l1
    regular -> l2_op -> l2
