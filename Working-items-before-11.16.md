@@ -67,7 +67,7 @@ digraph G {
    python_executor -> executor_test
 
    dynamic_rnn_design [label="Dynamic RNN Code Implementation [DESIGN]", shape=box, style=filled, fillcolor=green]
-   dynamic_rnn_implementation [label="[C++] Dynamic RNN implement", style=filled, fillcolor=green]
+   dynamic_rnn_implementation [label="[C++] Dynamic RNN implementation", style=filled, fillcolor=green]
 
    dynamic_rnn_python_test [label="[Python] Dynamic RNN python test"]
    dynamic_rnn_decoder_design [label="Dynamic RNN decoder [DESIGN]", shape=box, style=filled, fillcolor=gray]
