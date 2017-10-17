@@ -17,16 +17,19 @@ digraph G {
    optimizer -> adam
    optimizer -> adagrad
 
-   model_average [label="Model Average",  label="Model Average [Need To Design]", shape=box, style=filled, fillcolor=gray]
+   model_average [label="Model Average",  label="Model Average", shape=box, style=filled, fillcolor=gray]
    optimizer -> model_average
 
-   regular [label="regularization [NeedToDesign]", shape=box, style=filled, fillcolor=gray]
+   regular [label="Regularization", shape=box, style=filled, fillcolor=gray]
+
+   l1_op [label="[C++]l1 regularization"]
+   l2_op [label="[C++]l2 regularization"]
 
    l1 [label="[Python]l1 regularization"]
-   l2 [label="[Python] l2 regularization"]
+   l2 [label="[Python]l2 regularization"]
 
-   regular -> l1
-   regular -> l2
+   regular -> l1_op -> l1
+   regular -> l2_op -> l2
 
    multi_gpu [label="[C++] NCCL GPU [2Days]", style=filled, fillcolor=gray]
 
@@ -54,7 +57,7 @@ digraph G {
    selected_rows_infer_shape -> selected_rows_lookup_grad_op
    selected_rows_math_functions -> selected_rows_lookup_grad_op
 
-   change_rnn_by_executor [label="[C++] Change Static RNN use Executor", style=filled, fillcolor=gray]
+   change_rnn_by_executor [label="[C++] Change Static RNN to use Executor", style=filled, fillcolor=gray]
    executor_test [label="[Python] Test Executor in Python", style=filled, fillcolor=gray]
    executor_rnn [label="[Python] Executor RNN Support"]
    basic_executor [label="Basic Executor", style=filled, fillcolor=green]
@@ -90,7 +93,7 @@ digraph G {
    backward -> multi_block_backward_test
    backward -> backward_sync
 
-   python_layer_design [ label="Python Layer function design", shape=box, style=filled, fillcolor=green]
+   python_layer_design [ label="Python layer function design", shape=box, style=filled, fillcolor=green]
    python_layer_helper_impl [ label="Python layer helper impl", style=filled, fillcolor=green]
    python_layer_design -> python_layer_helper_impl
 
