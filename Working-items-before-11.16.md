@@ -10,7 +10,7 @@ digraph G {
    optimizer -> adam
    optimizer -> adagrad
 
-   model_average [label="Model Average",  label="Model Average [Need To Design]", shape=box]
+   model_average [label="Model Average",  label="Model Average [Need To Design]", shape=box, style=filled, fillcolor=gray]
    optimizer -> model_average
 
    regular [label="regularization [NeedToDesign]", shape=box, style=filled, fillcolor=gray]
