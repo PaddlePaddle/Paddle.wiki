@@ -9,9 +9,9 @@ dot -Tpng graph.dot > graph.png
 digraph G {
    rankdir=LR
    optimizer [label="Optimizer [Draft Merged]", style=filled, fillcolor=green]
-   momentum [label="[Python] Momentum Optimizer"]
-   adam [label="[Python] Adam optimizer"]
-   adagrad [label="[Python] Adagrad optimizer"]
+   momentum [label="[Python] Momentum Optimizer", style=filled, fillcolor=gray]
+   adam [label="[Python] Adam optimizer", style=filled, fillcolor=gray]
+   adagrad [label="[Python] Adagrad optimizer", style=filled, fillcolor=gray]
 
    optimizer -> momentum
    optimizer -> adam
@@ -20,7 +20,7 @@ digraph G {
    model_average [label="Model Average",  label="Model Average", shape=box, style=filled, fillcolor=gray]
    optimizer -> model_average
 
-   regular [label="Regularization", shape=box, style=filled, fillcolor=gray]
+   regular [label="Regularization", shape=box, style=filled, fillcolor=green]
 
    l1_op [label="[C++] l1 regularization"]
    l2_op [label="[C++] l2 regularization"]
@@ -40,8 +40,8 @@ digraph G {
    selected_rows_infer_shape [label="[C++] SelectedRows InferShape", style=filled, fillcolor=gray]
 
    selected_rows_sum_op [label="SelectedRows Sum Op"]
-   selected_rows_sgd [label="SelectedRows SGD Op"]
-   selected_rows_lookup_grad_op [label="SelectedRows SGD grad op"]
+   selected_rows_sgd [label="SelectedRows SGD Op", style=filled, fillcolor=green]
+   selected_rows_lookup_grad_op [label="SelectedRows Lookup table Grad Op"]
 
    selected_rows_design -> selected_rows_cpp_class
    selected_rows_cpp_class -> selected_rows_math_functions
@@ -59,6 +59,20 @@ digraph G {
 
    change_rnn_by_executor [label="[C++] Change Static RNN to use Executor", style=filled, fillcolor=gray]
    executor_test [label="[Python] Test Executor in Python", style=filled, fillcolor=gray]
+   update_unittest_framework_by_compile_time [label="[Python] Update unittest framework to compile time"]
+   update_unittest_framework_by_compile_time -> change_rnn_by_executor
+   update_unittest_framework_by_compile_time -> selected_rows_lookup_grad_op
+   update_unittest_framework_by_compile_time -> selected_rows_sgd
+   update_unittest_framework_by_compile_time -> selected_rows_sum_op
+
+   remove_deprecated_backward [label="Remove backward in runtime"]
+   remove_netop [label="Remove netop"]
+
+   update_unittest_framework_by_compile_time -> remove_deprecated_backward
+   update_unittest_framework_by_compile_time -> remove_netop
+
+
+   executor_test -> update_unittest_framework_by_compile_time
    executor_rnn [label="[Python] Executor RNN Support"]
    basic_executor [label="Basic Executor", style=filled, fillcolor=green]
    python_executor [label="Expose Executor in Python", style=filled, fillcolor=green]
@@ -83,7 +97,7 @@ digraph G {
    dynamic_rnn_implementation ->  dynamic_rnn_decoder_impl
    dynamic_rnn_decoder_impl -> dynamic_rnn_python_test
 
-   batch_norm [label="[C++] Batch Norm"]
+   batch_norm [label="[C++] Batch Norm", style=filled, fillcolor=gray]
 
    backward [ label="Basic Backward", style=filled, fillcolor=green]
    backward_sync [ label="Sync C++/Python ops", style=filled, fillcolor=green]
@@ -102,7 +116,7 @@ digraph G {
 
    set_data_in_python -> executor_test
 
-   book_chapter_1_layer_test [label="[book.1] Fit a line, layer tests"]
+   book_chapter_1_layer_test [label="[book.1] Fit a line, layer tests", style=filled, fillcolor=green]
    book_chapter_1_layer_run [label="[book.1] Run Fit a line"]
    python_layer_helper_impl -> book_chapter_1_layer_test
 
@@ -112,7 +126,7 @@ digraph G {
    executor_test -> book_chapter_1_layer_run
    momentum -> book_chapter_1_layer_run
 
-   book_chapter_2_layer_test [label="[book.2] MNIST layer tests"]
+   book_chapter_2_layer_test [label="[book.2] MNIST layer tests", style=filled, fillcolor=gray]
    book_chapter_2_layer_run [label="[book.2] Run MNIST"]
 
    python_layer_helper_impl -> book_chapter_2_layer_test
