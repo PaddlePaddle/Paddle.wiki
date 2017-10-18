@@ -4,7 +4,6 @@ Just copy the source file to graph.dot, and use the following command to compile
 dot -Tpng graph.dot > graph.png
 ```
 
-
 ```dot
 digraph G {
    rankdir=LR
