@@ -8,7 +8,7 @@ dot -Tpng graph.dot > graph.png
 digraph G {
    rankdir=LR
    optimizer [label="Optimizer [Draft Merged]", style=filled, fillcolor=green]
-   momentum [label="[Python] Momentum Optimizer", style=filled, fillcolor=gray]
+   momentum [label="[Python] Momentum Optimizer", style=filled, fillcolor=green]
    adam [label="[Python] Adam optimizer", style=filled, fillcolor=gray]
    adagrad [label="[Python] Adagrad optimizer", style=filled, fillcolor=gray]
 
