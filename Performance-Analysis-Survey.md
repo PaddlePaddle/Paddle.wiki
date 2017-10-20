@@ -27,7 +27,7 @@ FFTW's approach for speeding up computation is three-fold (as mentioned in their
 * They use code generation to optimize small routines
 * They optimize computation based on a machine’s memory hierarchy.
 
-It seems like a ton of engineering effort has gone into this package.  It is unlikely that Paddle contributors have the bandwidth to take a similar approach, since we want to make computation on both CPU and GPU faster, as well as different types of computation.  Ideally, we can rely on a library to make the decisions at runtime on which implementations to use.
+A large amount of engineering effort has gone into this package.  It is unlikely that Paddle contributors have the bandwidth to take a similar approach, since we want to make computation on a variety of CPU/GPU models faster, and we also have more operation types.  Ideally, we can rely on a library to make the decisions at runtime on which implementations to use.
 
 ### CUB - CUDA Unbound
 
