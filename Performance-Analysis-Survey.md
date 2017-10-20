@@ -27,6 +27,8 @@ FFTW's approach for speeding up computation is three-fold (as mentioned in their
 * They use code generation to optimize small routines
 * They optimize computation based on a machine’s memory hierarchy.
 
+FFTW accumulates "wisdom". That is, it can be run in modes where it tries many different possible "plans" of computation and learns which are optimal for a given data size on that particular machine. It can store this knowledge for future reuse. See [this page](http://www.fftw.org/fftw3_doc/Words-of-Wisdom_002dSaving-Plans.html) for more information.
+
 A large amount of engineering effort has gone into this package.  It is unlikely that Paddle contributors have the bandwidth to take a similar approach, since we want to make computation on a variety of CPU/GPU models faster, and we also have more operation types.  Ideally, we can rely on a library to make the decisions at runtime on which implementations to use.
 
 ### CUB - CUDA Unbound
