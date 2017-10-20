@@ -39,6 +39,14 @@ https://github.com/NVlabs/cub
 
 ### NNVM
 
+https://github.com/dmlc/nnvm
+
+NNVM provides an intermediate representation for high-level graph compilation (e.g. operator scheduling and memory management). An open question is whether we can use NNVM/TLM for optimization rather than re-inventing the wheel.  We should weigh whether the invasive change to Paddle worth the performance benefits across platforms.  While we could keep the interface for users the same, using NNVM in Paddle would require rewriting significant parts of the framework.  [This repository](https://github.com/tqchen/tinyflow) contains a tutorial on building a framework using NNVM.  They include a couple benchmarks in their [press release](http://www.tvmlang.org/2017/10/06/nnvm-compiler-announcement.html); we should use the library more and benchmark our primary use cases before seriously considering switching to using NNVM.
+
 ### TVM
+
+https://github.com/dmlc/tvm
+
+TVM supports many platforms (GPU, CPU, Raspberry Pi, smart phones, etc).  It contains libraries that produce optimized machine code as well as platform-agnostic wrappers around those kernels.  Using TVM would require adding an additional set of implementations (alongside the Cuda and CPU kernels) that use TVM's abstraction layer.  [This tutorial](https://github.com/dmlc/tvm/blob/master/tutorials/get_started.py) contains example code for a vector addition (in Python, though they have a C++ endpoint as well).  We may still want to implement our own graph-based optimizations on top of TVM if we use TVM and not NNVM.
 
 ### XLA
