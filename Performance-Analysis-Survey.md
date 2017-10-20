@@ -1,0 +1,1 @@
+This page will list summaries of existing techniques for performance analysis and optimization.  The purpose of this survey is to make an informed decision on how to design Paddle's performance benchmarking tools.
