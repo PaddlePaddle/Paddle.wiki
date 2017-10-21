@@ -18,6 +18,13 @@ https://developer.nvidia.com/nvidia-visual-profiler
 
 http://math-atlas.sourceforge.net/
 
+There is a nice description of techniques used by ATLAS to provide optimized performance for many platforms on [Wikipedia](https://en.wikipedia.org/wiki/Automatically_Tuned_Linear_Algebra_Software).
+
+The three principles mentioned are:
+* Parametrization
+* Multiple implementation
+* Code generation
+
 ### FFTW - Fastest Fourier Transform in the West
 
 http://www.fftw.org/
