@@ -1,9 +1,9 @@
 *** This is a draft! ***
 
 
-### What is the difference bwtween Run and RunAync
+### What is the difference between Run and RunAync
 
-Page 9 shows SimpleNet::Run and SimpleNet::RunAsync.
+Page 9 shows SimpleNet::Run and SimpleNet::RunAsync.:q
 
 Both calls ops in the topologically sorted order; whereas `SimpleNet::Run` calls `OperatorBase::Run(stream_id=0)`, and `SimpleNet::RunAsync` calls `OperatorBased::RunAsync(stream_id=0)`.
 
