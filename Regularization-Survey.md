@@ -12,26 +12,26 @@ On surveying existing frameworks like Tensorflow, PyTorch, Caffe, etc, it can be
       d_p.add_(weight_decay, p.data)
     ```
     This is a very restrictive way of doing regularization and does not give the users enough flexibility. 
-    
-    **Advantages**:
-    -  It is easy to implement for us.
-    -  Faster execution of backward. However, it can be done manually by advanced users too.
 
-  **Disadvantages**:
-    - Not flexible for other regularizations such as L1/L0 regularization.
-    - Does not allow for different regularization coefficient for different parameters. For example, in most models, ony the weight matrices are regularized and the bias vectors are unregularized.
-    - Tightly coupled optimizer and regularization implementation. 
-    - Without forward op for regularization, it is not possible to plot a graph of overall loss vs iteration
+**Advantages**:
+  -  It is easy to implement for us.
+  -  Faster execution of backward. However, it can be done manually by advanced users too.
+
+**Disadvantages**:
+  - Not flexible for other regularizations such as L1/L0 regularization.
+  - Does not allow for different regularization coefficient for different parameters. For example, in most models, only the weight matrices are regularized and the bias vectors are unregularized.
+  - Tightly coupled optimizer and regularization implementation. 
+  - Without forward op for regularization, it is not possible to plot a graph of overall loss vs iteration
 
 
 2. Adding regularization ops to the graph through Python API. This approach is used by Tensorflow, Theano and Lasagne. Using this approach, we manually add regularization ops to the graph and then add the regularization loss to the final loss function before sending them to the optimizer.
 
-  **Advantages**:
-    - Allows for greater flexibility to the users of Paddle. Using this approach, the users can put different regularization to different parameters and also choose parameters that are not a part of regularization.
-    - Makes it easy for the users to customize and extend the framework. 
+**Advantages**:
+  - Allows for greater flexibility to the users of Paddle. Using this approach, the users can put different regularization to different parameters and also choose parameters that are not a part of regularization.
+  - Makes it easy for the users to customize and extend the framework. 
 
-  **Disadvantages**:
-    - Implementation requires comprehensive design and time. 
+**Disadvantages**:
+  - Implementation requires comprehensive design and time. 
 
 Now, let us look at each framework in a little bit more detail. 
 
