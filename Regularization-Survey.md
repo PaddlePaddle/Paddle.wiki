@@ -60,3 +60,9 @@ An important point to note is that PyTorch supports L2 regularization in **all**
 Caffe supports both L2 and L1 regularization through the weight decay approach. However, it supports regularization for the [SGD Solver](http://caffe.berkeleyvision.org/tutorial/solver.html). The code for the weight decay can be found [here](https://github.com/BVLC/caffe/blob/master/src/caffe/solvers/sgd_solver.cpp#L145)
 
 ### Caffe2 
+
+Caffe2 is one of the most unique frameworks in terms of regularization. Caffe2 supports both the above discussed methods for regularization.
+
+1. Caffe2 supports L2 regularization by weight decay in its SGD optimizers. This is similar to the implementation in PyTorch and Caffe. This can be seen in the following [operator](https://github.com/caffe2/caffe2/blob/master/caffe2/sgd/fp32_momentum_sgd_op.h#L51) and also in the following [Python API](https://github.com/caffe2/caffe2/blob/master/caffe2/python/helpers/train.py#L73).
+
+2. In addition to weight decay, Caffe2 also supports regularization by adding operators to the forward pass that add the regularization loss to the overall loss. This implementation can be found in the following Python [module](https://github.com/caffe2/caffe2/blob/master/caffe2/python/regularizer.py)
