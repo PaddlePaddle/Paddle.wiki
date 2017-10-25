@@ -41,3 +41,22 @@ In Tensorflow, regularization is done by adding regularization ops to the graph.
   - Tensorflow provides L1 and L2 regularization through the [`tf.contrib`](https://www.tensorflow.org/versions/r0.12/api_docs/python/contrib.layers/regularizers) package. These ops are added to the graph and are executed in both forward and backward pass. 
   - In Tensorflow all the regularization losses are added to the [`tf.GraphKeys.REGULARIZATION_LOSSES`](https://www.tensorflow.org/api_docs/python/tf/GraphKeys). This is like a global variable where the regularization losses are accumulated. It is the responsibility of the user to add these losses to the classification loss before optimization. 
   - In Python code of Tensorflow, regularization is specified while creating layers through `tf.contrib.layers`. An example can be found [here](https://www.tensorflow.org/versions/r0.12/api_docs/python/contrib.layers/higher_level_ops_for_building_neural_network_layers_#fully_connected).
+
+### PyTorch
+
+PyTorch only supports L2 Regularization through the weight decay attribute in its optimizers. 
+  ```python
+  opt =  torch.optim.SGD(params, lr=0.2, weight_decay=0.2)
+  ```
+At every optimization step, this code will add the gradient of the L2 Norm of the params to the gradient of the params with respect to the loss function. This can seen in the following code snippet:
+  ```python
+    if weight_decay != 0:
+      d_p.add_(weight_decay, p.data)
+  ```
+An important point to note is that PyTorch supports L2 regularization in **all** its optimizers through the weight decay. 
+
+### Caffe 
+
+Caffe supports both L2 and L1 regularization through the weight decay approach. However, it supports regularization for the [SGD Solver](http://caffe.berkeleyvision.org/tutorial/solver.html). The code for the weight decay can be found [here](https://github.com/BVLC/caffe/blob/master/src/caffe/solvers/sgd_solver.cpp#L145)
+
+### Caffe2 
