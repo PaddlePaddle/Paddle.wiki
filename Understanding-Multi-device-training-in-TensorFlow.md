@@ -1,4 +1,3 @@
-# Understanding Multi-device training in TensorFlow
 
 In the TensorFlow framework, when a system supports multiple computing devices, we can leverage the multi-device training setup. In TensorFlow, the supported device types are CPU and GPU and they are represented as strings.
 The CPU of the machine is represented as : "/cpu:0"
