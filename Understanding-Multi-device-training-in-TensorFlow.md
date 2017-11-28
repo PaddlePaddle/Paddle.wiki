@@ -73,7 +73,7 @@ sess = tf.Session(config=tf.ConfigProto(
 ## Using multiple GPUs on computing devices
 
 To run a model on multiple GPUs, we can construct the model in a multi-tower fashion where each tower is assigned to a different GPU as shown in the figure below:
-<img src="./images/gpu_gpu.png" align="center"/><br/>
+![](https://github.com/kavyasrinet/Paddle/blob/multi_device_tf/doc/design/images/gpu_gpu.png)
 
 Let us follow the following example to see how this would look like in code:
 
