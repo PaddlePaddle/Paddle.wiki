@@ -53,6 +53,14 @@ docker run -d --name teamcity-server-instance -v /home/teamcity_server/_data/:/d
 
 Where `/home/teamcity_server/` is the host machine directory to serve as TeamCity Data Directory where TeamCity stores project settings and build results. Pass empty directory for the brand new start. When the mapping is not set, you will lose all the TeamCity settings on container shutdown.
 
+Note: if the teamcity web server does not start with after running the above command, try create a new log folder:
+```bash
+cd /home/teamcity_server/
+mv logs logs_backup
+mkdir logs
+# run the above command again
+```
+
 ### Launch TeamCity Agent Instance
 
 We will need at least one TeamCity agent to run builds. TeamCity build agent connects to the TeamCity server and spawns the actual build processes.
