@@ -7,10 +7,10 @@ On surveying existing frameworks like Tensorflow, PyTorch, Caffe, etc, it can be
   opt =  torch.optim.SGD(params, lr=0.2, weight_decay=0.2)
   ```
     At every optimization step, this code will add the gradient of the L2 Norm of the params to the gradient of the params with respect to the loss function. This can seen in the following code snippet:
-    ```python
-    if weight_decay != 0:
+  ```python
+  if weight_decay != 0:
       d_p.add_(weight_decay, p.data)
-    ```
+  ```
     This is a very restrictive way of doing regularization and does not give the users enough flexibility. 
 
 **Advantages**:
