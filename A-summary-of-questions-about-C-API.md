@@ -1,5 +1,3 @@
-# A summary of questions about C-API
-
 - About documentation
 - About input and output
 - About compiling
