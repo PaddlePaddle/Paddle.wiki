@@ -40,7 +40,7 @@
 ## About multithreading
 - `paddle_init` is global, it can be called repeatedly. This is achieved by setting a static variable in the `paddle_init`. This approach may be no problem for CPU multithreading, but it is problematic for GPU multithreading. [#4297](https://github.com/PaddlePaddle/Paddle/issues/4297)
 - When C-API library carries out GPU multithread inference, cublas status: not initialized error occurs ([#5669](https://github.com/PaddlePaddle/Paddle/issues/5669)), which may be a bug of multithreading. The GPU resources of other threads outside main thread are not initialized. 
-- With users responding to multithreading, inference will lose data. [#4227](https://github.com/PaddlePaddle/Paddle/issues/4227) [#4294](https://github.com/PaddlePaddle/Paddle/issues/4294) [#4040](https://github.com/PaddlePaddle/Paddle/issues/4040)
+- With users responding to multithreading, inference will lose data. [#4227](https://github.com/PaddlePaddle/Paddle/issues/4227) [#4294](https://github.com/PaddlePaddle/Paddle/issues/4294) [#4040](https://github.com/PaddlePaddle/Paddle/issues/4040) [#5433](https://github.com/PaddlePaddle/Paddle/issues/5433)
 
 
 ## About interface
