@@ -16,7 +16,7 @@
 - In the model running, there will be some unnecessary log, how to set not the output of these log?
 
 ### Present situation：
-- About the operating principle and operation process of C-API, Zhang Chao and Cao Ying have a [PR](https://github.com/PaddlePaddle/models/pull/385) under models. They write very well.
+- About the operating principle and operation process of C-API, Zhang Chao and Cao Ying have a [PR](https://github.com/PaddlePaddle/models/pull/385) under models. They write very well. [#372](https://github.com/PaddlePaddle/models/issues/372)
 
 
 ## About data structure related to input and output
