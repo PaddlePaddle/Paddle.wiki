@@ -100,6 +100,8 @@ horovod is based on Tensorflow and NCCL 2 to improve the performance of tensorfl
 NCCL 2 introduced the ability to run ring-allreduce across multiple machines, enabling us to take advantage of its many performance boosting optimizations.
 
 ### refs
+* https://developer.nvidia.com/nccl
 * https://devblogs.nvidia.com/parallelforall/fast-multi-gpu-collectives-nccl/
 * http://docs.nvidia.com/deeplearning/sdk/nccl-install-guide/index.html
 * https://eng.uber.com/horovod/
+* https://github.com/uber/horovod/tree/master/examples
