@@ -42,3 +42,5 @@
         1. 迁移现有demo/models；
         1. 结合新的应用开发新的 demo/models；
         1. 高性能加速（与INTEL&NVIDIA联合开发）；
+   1. 12月初：
+    	1. 完成新版本release发布工作
