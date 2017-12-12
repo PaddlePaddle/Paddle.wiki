@@ -16,3 +16,6 @@
 
 ## Refactoring
 * [Design Doc](https://github.com/PaddlePaddle/Paddle/wiki/Design-of-refactoring)
+
+## Survey
+
