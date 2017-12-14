@@ -1,4 +1,4 @@
-## survey of CUDA Unified-Memory
+## Survey of CUDA Unified-Memory
 
 ### Defination
 Unified Memory creates a pool of managed memory that is shared between the CPU and GPU, bridging the CPU-GPU divide. Managed memory is accessible to both the CPU and GPU using a single pointer. The key is that the system automatically migrates data allocated in Unified Memory between host and device so that it looks like CPU memory to code running on the CPU, and like GPU memory to code running on the GPU.
