@@ -70,6 +70,13 @@ CUDA transparently migrates dirty pages, which can be slow. Therefore, this allo
 1. Each data will both use CPU memory and GPU memory, if most of operators just need GPU memory, this is a huge waste of host memory.
 1. If we want to support other device that with independent memory, such as FPGA, we still need to copy data between devices, so it's better to have a auto sync method for different kind of devices.
 
+
+1. 速度比显示拷贝要慢，因为会多做一些数据同步的事儿
+1. 把所有GPU memory看成一个大的memory，不方便控制使用
+1. 分配存储的时候会同时分配GPU存储和CPU存储
+1. 未来如果我们要支持其他自带存储的设备，比如FPGA，依然需要一个内存同步测策略，Unified Memory搞不定。
+1. tensorflow用Unified Memory来做测试框架，这个倒是可以参考
+
 ## Refs
 - https://devblogs.nvidia.com/parallelforall/unified-memory-in-cuda-6/
 - https://devblogs.nvidia.com/parallelforall/unified-memory-cuda-beginners/
