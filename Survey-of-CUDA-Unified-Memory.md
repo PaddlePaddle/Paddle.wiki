@@ -46,7 +46,7 @@ void sortfile(FILE *fp, int N) {
 
 ### performance
 #### speed
-a little slower then explicit copy because of redundant memory transfers
+a little slower(1.0 ~ 1.1) then explicit copy because of redundant memory transfers
 
 ## Problems
 
