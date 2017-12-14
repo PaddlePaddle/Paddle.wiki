@@ -70,7 +70,7 @@ CUDA transparently migrates dirty pages, which can be slow. Therefore, this allo
 1. Each data will both use CPU memory and GPU memory, if most of operators just need GPU memory, this is a huge waste of host memory.
 1. If we want to support other device that with independent memory, such as FPGA, we still need to copy data between devices, so it's better to have a auto sync method for different kind of devices.
 
-
+## 结论
 1. 速度比显示拷贝要慢，因为会多做一些数据同步的事儿
 1. 把所有GPU memory看成一个大的memory，不方便控制使用
 1. 分配存储的时候会同时分配GPU存储和CPU存储
