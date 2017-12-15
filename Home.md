@@ -20,3 +20,4 @@
 ## Survey
 * [NCCL2-Survey](https://github.com/PaddlePaddle/Paddle/wiki/NCCL2-Survey)
 * [Survey-of-CUDA-Unified-Memory](https://github.com/PaddlePaddle/Paddle/wiki/Survey-of-CUDA-Unified-Memory)
+* [Survey-on-Multi-GPU-Feature](https://github.com/dzhwinter/Paddle/wiki/Survey-on-Multi-GPU-Feature)
