@@ -7,7 +7,7 @@ curl -s -u wangkuiyi https://api.github.com/repos/PaddlePaddle/Paddle/releases  
 1. Check the total pulls of Docker images:
 
    ```
-curl  https://hub.docker.com/v2/repositories/paddledev/paddle/  | grep pull_count  | sed "s/,/\n/g" | grep pull_count |awk -F: '{print $2}'
+curl  https://hub.docker.com/v2/repositories/paddlepaddle/paddle/  | grep pull_count  | sed "s/,/\n/g" | grep pull_count |awk -F: '{print $2}'
    ```
 
 1. Check the number of git clones in recent 14 days:
