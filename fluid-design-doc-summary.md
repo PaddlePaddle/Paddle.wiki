@@ -30,6 +30,5 @@ Operator (to-be-added)
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/backward.md
 ### Optimizer 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/optimizer.md
-
-## Parallel design:
+### Parallel design:
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/concurrent_programming.md
