@@ -3,27 +3,27 @@
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/fluid.md
 
 ## Compile time:
-Program desc —> main data structures 
+- Program desc —> main data structures 
 https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto
-Program 
+- Program 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/program.md
-Block 
+- Block 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/block.md
-var_desc 
+- var_desc 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/var_desc.md
-op_desc 
+- op_desc 
 https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/framework.proto#L33
 
 ## Run time:
-Tensor       
+- Tensor       
 https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/tensor.md
-Scope 
+- Scope 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/scope.md
-Variable 
+- Variable 
 https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/variable.md
-Executor 
+- Executor 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/executor.md
-Operator (to-be-added) 
+- Operator (to-be-added) 
 
 ## Other key modules
 ### Backward  
