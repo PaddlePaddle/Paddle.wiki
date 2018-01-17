@@ -4,6 +4,8 @@
 Please refer to this document:
 [`new_op`](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/dev/new_op_en.md)
 
+The mechanism that an Operator choose a kernel is in this document. [`switch_kernel`](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/switch_kernel.md)
+
 ### Step 2. Register the Operator and it's kernels to framework
 
 After writing the components described in [`new_op`](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/dev/new_op_en.md). We should register the Operator and its kernels into the framework.
