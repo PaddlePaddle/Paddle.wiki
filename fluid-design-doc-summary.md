@@ -23,7 +23,8 @@ https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/scope.md
 https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/framework/variable.md
 - Executor 
 https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/executor.md
-- Operator (to-be-added) 
+- Operator switch kernel
+https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/switch_kernel.md
 
 ## Other key modules
 ### Backward  
