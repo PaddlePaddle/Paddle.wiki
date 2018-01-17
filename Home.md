@@ -15,7 +15,7 @@
 * [Webpage Deploy](https://github.com/PaddlePaddle/Paddle/wiki/Homepage-and-other-documents-deploy)
 
 ## Fluid
-* [fluid-design-doc-summary](https://github.com/PaddlePaddle/Paddle/wiki/fluid-design-doc-summary)
+* [fluid design doc summary](https://github.com/PaddlePaddle/Paddle/wiki/fluid-design-doc-summary)
 * [How to Add Operators for new Library or Device](https://github.com/PaddlePaddle/Paddle/wiki/How-to-Add-Operators-for-new-Library-or-Device)
 
 ## Refactoring
