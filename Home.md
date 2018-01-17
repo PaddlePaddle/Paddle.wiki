@@ -16,6 +16,7 @@
 
 ## Fluid
 * [fluid-design-doc-summary](https://github.com/PaddlePaddle/Paddle/wiki/fluid-design-doc-summary)
+* [How-to-Add-Operators-for-new-Library-or-Device](https://github.com/PaddlePaddle/Paddle/wiki/How-to-Add-Operators-for-new-Library-or-Device)
 
 ## Refactoring
 * [Design Doc](https://github.com/PaddlePaddle/Paddle/wiki/Design-of-refactoring)
