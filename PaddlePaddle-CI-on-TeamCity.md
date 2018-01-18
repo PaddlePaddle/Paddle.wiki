@@ -61,6 +61,12 @@ mkdir logs
 # run the above command again
 ```
 
+#### Launch ngrok
+
+The TeamCity server is behind a firewall, we are using ngrok as a tunnel for external access.
+
+Run command: `~/ngrok http -subdomain paddleci 8111` to start ngrok.
+
 ### Launch TeamCity Agent Instance
 
 We will need at least one TeamCity agent to run builds. TeamCity build agent connects to the TeamCity server and spawns the actual build processes.
