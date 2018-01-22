@@ -159,6 +159,7 @@ docker start teamcity_server_container_id
 docker exec -it teamcity_server_container_id bash
 ./run_server.sh
 # press: Control-P + Control-Q (detach the docker container session)
+# reference: https://stackoverflow.com/a/25354585
 ```
 
 ## Reference
