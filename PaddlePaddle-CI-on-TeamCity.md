@@ -140,6 +140,27 @@ Currently, we have three projects on TeamCity CI system.
 
 Please check out [TeamCity Documentation](https://confluence.jetbrains.com/display/TCD10/Creating+and+Editing+Projects) to find more details.
 
+### Error Shooting
+
+`docker logs teamcity_server_container_id` give the TeamCity server log.
+
+If you see the following logs:
+```
+Database connections pool exhausted: all 50 connections are busy for 60 seconds. If this causes server slowdown or hanging, report this to TeamCity support including this log file and a set of the server thread dumps. In order to include connection taking stack traces, set internal property teamcity.db.pool.rememberBorrowerStackTrace = true
+```
+
+We need to restart the TeamCity server:
+
+#### Restart TeamCity Server
+
+```bash
+docker stop teamcity_server_container_id
+docker start teamcity_server_container_id
+docker exec -it teamcity_server_container_id bash
+./run_server.sh
+# press: Control-P + Control-Q (detach the docker container session)
+```
+
 ## Reference
 
 1. TeamCity vs Jenkins for Continuous Integration, https://www.upguard.com/articles/teamcity-vs.-jenkins-for-continuous-integration
