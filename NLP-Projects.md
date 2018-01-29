@@ -1,3 +1,4 @@
+```python
 from __future__ import print_function
 import numpy as np
 import paddle.v2 as paddle
@@ -135,3 +136,4 @@ for pass_id in xrange(PASS_NUM):
     # save model every epoch
     pass_test_acc = test(exe)
     print("test_acc: %f" % pass_test_acc)
+```
