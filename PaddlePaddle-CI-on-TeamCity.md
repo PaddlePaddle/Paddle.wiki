@@ -162,6 +162,10 @@ docker exec -it teamcity_server_container_id bash
 # reference: https://stackoverflow.com/a/25354585
 ```
 
+#### Run out of space in /data/teamcity_server/datadir
+
+Go to http://172.19.32.197:8111/admin/admin.html?item=cleanup , click the button "Start clean-up now"
+
 ## Reference
 
 1. TeamCity vs Jenkins for Continuous Integration, https://www.upguard.com/articles/teamcity-vs.-jenkins-for-continuous-integration
