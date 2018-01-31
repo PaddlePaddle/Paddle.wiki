@@ -75,7 +75,7 @@ We will need at least one TeamCity agent to run builds. TeamCity build agent con
 
 	Run the following command:
 	```bash
-	$ nvidia-docker run --rm nvidia/cuda nvidia-smi
+	$ nvidia-docker run --rm nvidia/cuda:8.0-cudnn5-runtime-ubuntu16.04 nvidia-smi
 	```
 
 	If you see output similar to:
