@@ -45,7 +45,7 @@ Official TeamCity Server [Docker Image](https://hub.docker.com/r/jetbrains/teamc
 We are using Postgres as the external database for teamcity. Before you launch teamcity, start a Postgres using following command:
 
 ```bash
-docker run --name teamcity-db -p 5432:5432 -e POSTGRES_PASSWORD=112233 -d postgres -c "synchronous_commit=off" -c 'shared_buffers=512MB' -c 'max_wal_size=1500MB' -c 'checkpoint_completion_target=0.9'
+docker run --name teamcity-db -p 5432:5432 -e POSTGRES_PASSWORD=XXXXXX -d postgres -c "synchronous_commit=off" -c 'shared_buffers=512MB' -c 'max_wal_size=1500MB' -c 'checkpoint_completion_target=0.9'
 ```
 Then you will need to create a table named `teamcity` in this postgres instance.
 
