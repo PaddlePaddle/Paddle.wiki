@@ -41,8 +41,8 @@
    Yes, we need both.  The global `use_mkldnn` flag is supposed to be used by our kernel-selection mechanism.  The per-operator `use_mkldnn` attribute is used in unit tests to have fine-grained control of kernel-selection.
 
 7. In paddle v2 there are c++UTs for operators. In fluid it seems that there are only python UTs. Should we apply to that and create UTs for MKLDNN OPs in python?
-   - Yes, and you should modify the 
-   [`if core.is_compiled_with_cuda() and core.op_support_gpu(self.op_type):       places.append(core.CUDAPlace(0))`](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/v2/fluid/tests/op_test.py#L337), adding MKLDNNPlace to ensure the UTs.
+   - Yes, you should only modify the 
+   [`if core.is_compiled_with_cuda() and core.op_support_gpu(self.op_type):       places.append(core.CUDAPlace(0))`](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/v2/fluid/tests/op_test.py#L337), adding MKLDNNPlace. Then, the UTs for MKLDNN OPs in python would be created automatically.
     - Python UT actually call c++ core to do computation.
 
 8. Can you define “Intel” label and use it with issues you find we (Intel) team should look at?
