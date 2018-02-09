@@ -3,7 +3,7 @@
    - Yes, but only by contributors who have the write permission.  According to Github's permission management rules, if a user could create a PR without forking, it assumes that the user has the write permission to the main repo, thus s/he could git push his/her feature branch into the main repo.  However, as the number of contributors of PaddlePaddle grows, we have to formalize the permission management process -- new contributors start from the read permission only, after several rounds of PRs, they could get the write permission if a number of committers endorse his/her work.
 
 2. What is kAnyLayout. How should we treat tensor in such layout when we want to transform it to some other layout, let say the MKLDNN one?
-   - kAnyLayout means fluid need not to care about the layout, some model does not need to handle layout. For a model that need Layout, the layout should be set, process and passed along with tensor.  We will add related interface like InferLayout or ShareLayout soon.
+   - [kAnyLayout](https://github.com/PaddlePaddle/Paddle/blob/5ad1aef051349a73b00b8d611f0ae2508f02490b/paddle/framework/data_layout.h#L25-L29) means fluid need not to care about the layout, some model does not need to handle layout. For a model that need Layout, the layout should be set, process and passed along with tensor.  We will add related interface like InferLayout or ShareLayout soon.
 
 3. Why only convolution and pooling have “use_cudnn” flag both in paddle v2 and fluid? Does it make sense to allow user to choose if cudnn has to be used only for these two OPs?
    - Yes, Only these two OPs have cudnn implementation.
