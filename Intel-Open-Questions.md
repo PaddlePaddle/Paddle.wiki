@@ -7,6 +7,7 @@
    https://github.com/PaddlePaddle/Paddle/issues/8298
 
 3. Why only convolution and pooling have “use_cudnn” flag both in paddle v2 and fluid? Does it make sense to allow user to choose if cudnn has to be used only for these two OPs?
+  
    cuDNN was designed to accelerate image processing related operators, in particular, convolution and pooling (see [CUDNN_LIBRARY.pdf](http://snurran.sics.se/hops/cudnn/CUDNN_Library.pdf) page-3). For these operators, we do prefer that our users could benefit from cuDNN; however, not all users have NVIDIA hardware required by cuDNN.  Therefore, we want that (1) our image related operators could work with and without cuDNN, and (2) our unit tests can verify that these operators work with and without cuDNN.  The operator attributes `use_cudnn` currently serves the purpose of specifying explicitly if the operators should use cuDNN during testing.
 
    As long as we are sure that any other operator could benefit from cuDNN, we should add the `use_cudnn` attribute to them too.
