@@ -34,6 +34,8 @@
    1. Create a new class `MKLDNNTensor` (if Intel friends think this is proper) derived from `Tensor`, and
    1. add the property `mkldnn_memory_format_t format_` into `MKLDNNTenosr`.
 
+   All above are just a proposal. Maybe a discussion in an issue could involve more contributors and lead to a good solution.
+
 6. Should we use both global use_mkldnn flag and per-OP use_ mkldnn flag as it is in paddle v2?
    - In fluid, we should use MKLDNNPlace instead of use_mkldnn flag. For examples , [`place = fluid.CUDAPlace(0)`](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/v2/fluid/tests/book/test_fit_a_line.py#L46).
    - Fluid will provide Priority mechanism and a better configuration interface.
