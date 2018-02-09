@@ -21,9 +21,18 @@
    Please be aware that Fluid is conceptually different from TensorFlow or PyTorch in that a Fluid application program, when executed, doesn't do either training or inference; instead, it just exports itself into another format, a ProgramDesc protobuf message.  Then, the Python Fluid program calls C++ class Executor to run this message just like a (Python/Ruby/Java) interpreter executes a pre-compiled (Python/Ruby/Java) program.
 
 5. We're going to add new DataLayout enum like kMKLDNN in paddle to avoid unnecessary transformations to MKLDNN format, which is required for this library to work efficiently. Are you OK with that?
-   - Yes, you can add new layout type.
-   - Fluid will provide InferLayout/ShareLayout to set/pass layout alone with Tensor.
-   - Fluid will add a registry for registering layout transformation functions to the framework. Intel can use it to register data layout transformation function, and the framework will call it automatically.
+
+   According to the answer to question 2, our DataLayout is not a general concept related with all Tensors, but only an additional piece of information for tensors that represent images. So, we are going to remove the `layout_` property from class Tensor.  However, it could be that [MKLDNN layout](https://github.com/intel/mkl-dnn/blob/master/src/common/c_types_map.hpp#L100) is conceptually different from  PaddlePaddle's `DataLayout`.  The solution could be:
+
+   1. Rename DataLayout into FourDimImageTensorLayout.
+   1. Move the property `FourDimImageTensorLayout layout_` out from class `Tensor`.
+   1. Create a new class `ImageTensor` derived from `Tensor` and has the above property.
+   1. Register this new Fluid data type `ImageTensor` in `framework.proto` as described in the above issue.
+
+   Similar things could be done with MKLDNN layout:
+
+   1. Create a new class `MKLDNNTensor` (if Intel friends think this is proper) derived from `Tensor`, and
+   1. add the property `mkldnn_memory_format_t format_` into `MKLDNNTenosr`.
 
 6. Should we use both global use_mkldnn flag and per-OP use_ mkldnn flag as it is in paddle v2?
    - In fluid, we should use MKLDNNPlace instead of use_mkldnn flag. For examples , [`place = fluid.CUDAPlace(0)`](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/v2/fluid/tests/book/test_fit_a_line.py#L46).
