@@ -13,7 +13,12 @@
    As long as we are sure that any other operator could benefit from cuDNN, we should add the `use_cudnn` attribute to them too.
 
 4. How does Python executes C++ code? Particularly, how C++ operations are registered to be available in Python
-   - We use [pybind](https://github.com/PaddlePaddle/Paddle/tree/develop/paddle/pybind) to register C++ OPs. 
+   
+   1. Our [CMakeList.txt](https://github.com/PaddlePaddle/Paddle/blob/develop/python/CMakeLists.txt#L47) builds Fluid C++ code into core.so, so Fluid application developers could `import` it.
+
+   1. We use [pybind](https://github.com/PaddlePaddle/Paddle/tree/develop/paddle/pybind) to expose C++ functionalities to Python.
+
+   Please be aware that Fluid is conceptually different from TensorFlow or PyTorch in that a Fluid application program, when executed, doesn't do either training or inference; instead, it just exports itself into another format, a ProgramDesc protobuf message.  Then, the Python Fluid program calls C++ class Executor to run this message just like a (Python/Ruby/Java) interpreter executes a pre-compiled (Python/Ruby/Java) program.
 
 5. We're going to add new DataLayout enum like kMKLDNN in paddle to avoid unnecessary transformations to MKLDNN format, which is required for this library to work efficiently. Are you OK with that?
    - Yes, you can add new layout type.
