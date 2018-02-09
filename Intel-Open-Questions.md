@@ -37,8 +37,8 @@
    All above are just a proposal. Maybe a discussion in an issue could involve more contributors and lead to a good solution.
 
 6. Should we use both global use_mkldnn flag and per-OP use_ mkldnn flag as it is in paddle v2?
-   - In fluid, we should use MKLDNNPlace instead of use_mkldnn flag. For examples , [`place = fluid.CUDAPlace(0)`](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/v2/fluid/tests/book/test_fit_a_line.py#L46).
-   - Fluid will provide Priority mechanism and a better configuration interface.
+
+   Yes, we need both.  The global `use_mkldnn` flag is supposed to be used by our kernel-selection mechanism.  The per-operator `use_mkldnn` attribute is used in unit tests to have fine-grained control of kernel-selection.
 
 7. In paddle v2 there are c++UTs for operators. In fluid it seems that there are only python UTs. Should we apply to that and create UTs for MKLDNN OPs in python?
    - Yes, and you should modify the 
