@@ -48,3 +48,6 @@
 
 8. Can you define “Intel” label and use it with issues you find we (Intel) team should look at?
    - Sure. We already created it.
+
+What should do to add MKLDNN kernel
+ - https://github.com/PaddlePaddle/Paddle/issues/8305
