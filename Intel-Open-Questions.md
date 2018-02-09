@@ -1,10 +1,3 @@
-### Process of workload
-We suggest that not using a feature branch for workload, reasons are as follows:
-  - A feature branch may contain a lot of codes, which is hard to be reviewed and merged.
-  - A PR should contain as little codes as possible, which is easy to be reviewed and fast to be merged.
-  - Small and frequent PRs will help both of us to advance the work as soon as possible, and find out the problem in time.
-  - We can use github project to manage all related issues and PRs.
-
 ### Intel Open Questions
 1. Is it possible to create PR to PaddlePaddle repo without using a fork?
    - Yes, but only by contributors who have the write permission.  According to Github's permission management rules, if a user could create a PR without forking, it assumes that the user has the write permission to the main repo, thus s/he could git push his/her feature branch into the main repo.  However, as the number of contributors of PaddlePaddle grows, we have to formalize the permission management process -- new contributors start from the read permission only, after several rounds of PRs, they could get the write permission if a number of committers endorse his/her work.
