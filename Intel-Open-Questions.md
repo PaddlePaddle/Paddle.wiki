@@ -44,4 +44,4 @@
     - Python UT actually call c++ core to do computation.
 
 8. Can you define “Intel” label and use it with issues you find we (Intel) team should look at?
-   - Yes, we can. But how about "MKLDNN" label instead of "Intel" label?
+   - Sure. We already created it.
