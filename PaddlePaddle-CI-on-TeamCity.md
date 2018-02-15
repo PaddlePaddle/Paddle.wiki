@@ -1,11 +1,11 @@
 ## TLDR
-1. I need to restart my build
-1. I need to check my build log
-1. I need to setup the whole CI system
-1. I need to add an agent
-1. I need to backup/restore teamcity
-1. I need to upgrade teamcity
-1. General trouble shooting
+1. [I need to restart my build](#paddlepaddle-ci-dashboard)
+1. [I need to check my build log](#view-build-log)
+1. [I need to setup the whole CI system](#launch-teamcity-ci-system)
+1. [I need to add an agent](#setup-teamcity-agents)
+1. [I need to backup/restore teamcity](#i-need-to-backuprestore-teamcity)
+1. [I need to upgrade teamcity](#i-need-to-upgrade-teamcity)
+1. [General trouble shooting](#trouble-shooting)
 
 ## PaddlePaddle's CI system
 
