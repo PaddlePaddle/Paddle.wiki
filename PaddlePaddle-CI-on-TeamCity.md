@@ -292,6 +292,9 @@ sudo <teamcity root>/bin/agent.sh start
 
 If you agent is running in CentOS, there is another possibility: docker's overlay fs is running inside cl-root, which is limited to 50G in most of the case. The solution is to point docker graph path to a larger disk partition. To do so, I found [this](https://linuxconfig.org/how-to-move-docker-s-default-var-lib-docker-to-another-directory-on-ubuntu-debian-linux) and [this](https://forums.docker.com/t/how-do-i-change-the-docker-image-installation-directory/1169/21) very useful.
 
+## Add Build Agent License
+
+TeamCity offers 3 free build agents, additional agent needs to be purchased. You will be given a license key after the purchase. To register the license, login into the TeamCity webpage, click "Administration" on the top right corner, then click "Licenses".
 
 ## Reference
 
