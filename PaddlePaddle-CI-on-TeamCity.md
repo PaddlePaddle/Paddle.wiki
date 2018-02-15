@@ -6,6 +6,7 @@
 1. [I need to backup/restore teamcity](#i-need-to-backuprestore-teamcity)
 1. [I need to upgrade teamcity](#i-need-to-upgrade-teamcity)
 1. [General trouble shooting](#trouble-shooting)
+1. [Add need build agent](#add-build-agent-license)
 
 ## PaddlePaddle's CI system
 
