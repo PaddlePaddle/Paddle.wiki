@@ -135,7 +135,7 @@ Run command: `~/ngrok http -subdomain paddleci 8111` to start ngrok.
 
 #### Setup teamcity agents
 
-As a distributed builds system, we still need to setup several agents to start building.
+As a distributed builds system, we still need to setup at least one agent to start building.
 
 In our case, we recommend either Ubuntu or CentOS as host system. If you need to build IOS or OSX distributions, you will need to setup Mac Agents.
 
