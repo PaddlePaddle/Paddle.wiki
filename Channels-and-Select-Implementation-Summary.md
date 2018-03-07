@@ -38,5 +38,6 @@ with fluid.Select() as select:
 Note that the implementation does NOT actually use the `fluid.channel_send` or `fluid.channel_recv` ops. Instead, highlights of its implementation are as follows:
 
 * There is a `select` op, and for each possible case inside of the select, a `conditional_block` op is used. All the `conditional_block`s are encapsulated in a separate block, which we can call the "cases block".
-* The execution of the `select` op is inspired by Go's implementation (https://github.com/golang/go/blob/master/src/runtime/select.go) which has been summarized well here: http://www.tapirgames.com/blog/golang-concurrent-select-implementation
+* The execution of the `select` op and its communication protocol with Channels is inspired by Go's implementation (https://github.com/golang/go/blob/master/src/runtime/select.go) which has been summarized well here: http://www.tapirgames.com/blog/golang-concurrent-select-implementation
+* The `select` op waits until it can resolve which case it needs to be executed.
 * It is the responsibility of `select` op to set a variable that shall be used by each of the `conditional_block`s with the help of a `equals` op to determine whether it should execute the statements within its block.
