@@ -15,6 +15,28 @@ Key ideas that we got inspired from include:
 * Unified implementation for both buffered and unbuffered channels.
 * Scenarios in which to panic and block.
 
+The redesign also changes the contents of the buffer queue to be a `QueueMessage` that can hold data of any template type and allows blocking using a conditional variable.
 
 # Select design and implementation
 
+Select has been modeled after Go's `select` syntax. Similar to what has been proposed in [the original design doc](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/design/csp.md), the Python API into the operators looks like:
+
+```
+with fluid.Select() as select:
+    with select.case(fluid.channel_send, ch1, input_value):
+        # Execute something.
+        ...
+
+    with select.case(fluid.channel_recv, ch2, result2):
+        # Execute something with result2.
+        pass
+
+    with select.default():
+        pass
+```
+
+Note that the implementation does NOT actually use the `fluid.channel_send` or `fluid.channel_recv` ops. Instead, highlights of its implementation are as follows:
+
+* There is a `select` op, and for each possible case inside of the select, a `conditional_block` op is used. All the `conditional_block`s are encapsulated in a separate block, which we can call the "cases block".
+* The execution of the `select` op is inspired by Go's implementation (https://github.com/golang/go/blob/master/src/runtime/select.go) which has been summarized well here: http://www.tapirgames.com/blog/golang-concurrent-select-implementation
+* It is the responsibility of `select` op to set a variable that shall be used by each of the `conditional_block`s with the help of a `equals` op to determine whether it should execute the statements within its block.
