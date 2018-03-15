@@ -6,6 +6,7 @@
 * [Check Paddle Statistics](https://github.com/baidu/Paddle/wiki/Check-Paddle-Statistics)
 * [Paddle TeamCity CI](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-CI-on-TeamCity)
 * [Weekly Meeting](WeeklyMeeting)
+* [How to Write Weekly Report](HowToWriteWeeklyReport)
 
 ## PaddlePaddle Tech Writer
 * [Translated into Chinese](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Tech-Writer(translated-into-Chinese))
