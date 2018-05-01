@@ -44,7 +44,7 @@ It calls `OpDefBuilderWrapper`'s constructor.  Then all subsequent calls to `.In
 
 ### Selective Registration
 
-In above code snippet, [`SHOULD_REGISTER_OP(name)`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/selective_registration.h.html) is `true` by default.  However, if we pass `-DSELECTIVE_RGISTRATION` to GCC, only Ops declared in a file called `ops_to_register.h` are registered and will be linked.  This approach limits the size of the generated binary file.
+In above code snippet, [`SHOULD_REGISTER_OP(name)`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/selective_registration.h.html) is `true` by default.  However, if we pass `-DSELECTIVE_REGISTRATION` to GCC, only Ops declared in a file called `ops_to_register.h` are registered and will be linked.  This approach limits the size of the generated binary file.
 
 The class template [`OpDefBuilderWrapper`](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/framework/op.h.html#tensorflow::register_op::OpDefBuilderWrapper) accepts a template parameter `should_register`.  The specialization with `should_register=true` contains a data member of type `OpDefBuilder`, and all its methods calls methods of `OpDefBuiilder`.  The specialization with `should_register=false` had the same set of methods but defined as no-ops.
 
