@@ -5,7 +5,7 @@ Normally if a user wants to use PaddlePaddle, he could just pull the latest Dock
 
 `latest` has the latest prod version and is normally smaller whereas `latest-dev` is the latest develop version with all the necessary tools installed (e.g., Git, Vim, various C++/Python libraries, etc.) therefore is usually larger. As of May 8, 2018, `latest-dev` is 2GB and `latest` is 529 MB.
 
-Note even the `latest-dev` Docker image might miss some even more recent code. So if a user (probably a developer) wants to build PaddlePaddle with the latest code, or wants to involve his local changes, then he could build PaddlePaddle from source. Furthermore, this can also allow the user to customize the build by tuning different parameters. For example, he could disable distributed functionality (WITH_DISTRIBUTE=OFF) if he only runs PaddlePaddle locally.
+Note even the `latest-dev` Docker image might miss some even-more-recent code or local changes. So if a user (probably a developer) wants to build PaddlePaddle with the latest code, or wants to involve his local changes, then he could build PaddlePaddle from source. Furthermore, this can also allow the user to customize the build by tuning different parameters. For example, he could disable distributed functionality (WITH_DISTRIBUTE=OFF) if he only runs PaddlePaddle locally.
 
 
 
