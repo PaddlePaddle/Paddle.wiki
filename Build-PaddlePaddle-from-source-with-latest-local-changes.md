@@ -31,7 +31,7 @@ The safest way to guarantee PaddlePaddle can work is to first build the latest d
 ```bash
 docker built -t mypaddle .
 ```
-This dev image is very large (5.2GB as of May 8, 2018).s
+This dev image is very large (5.2GB as of May 8, 2018)
 
 #### Build prod image from the dev environment
 Now we have a fresh dev environment from the dev image we just built in the previous step, we can use it to build a fresh prod PaddlePaddle.
