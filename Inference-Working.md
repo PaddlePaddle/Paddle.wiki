@@ -1,7 +1,18 @@
 In this wiki, we will keep updating the latest works on Paddle Inference.
 
 # Plan
+## Inference Analysis
+## GPU acceleration
+### Support TensorRT by sub-graph engines
+### Support third-party engines like Anakin
+## CPU acceleration
+### MKLDNN
 
+# Need discussion
 
+- Refactor inference documentation and deploy on the official website
+- tracking the status of different branches
+- refine the GitHub/projects
+- determine the date of the internal weekly meeting
 
 # Weekly status
