@@ -9,8 +9,8 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 ### MKLDNN
 
 # Milestones
-- https://github.com/PaddlePaddle/Paddle/milestone/10
-- https://github.com/PaddlePaddle/Paddle/milestone/9
+- [Inference Sub-graph Tester](https://github.com/PaddlePaddle/Paddle/milestone/10)
+- [Inference on Engine](https://github.com/PaddlePaddle/Paddle/milestone/9)
 
 # Need discussion this week
 
