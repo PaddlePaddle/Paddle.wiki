@@ -8,6 +8,10 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 ## CPU acceleration
 ### MKLDNN
 
+# Milestones
+- https://github.com/PaddlePaddle/Paddle/milestone/10
+- https://github.com/PaddlePaddle/Paddle/milestone/9
+
 # Need discussion this week
 
 - Refactor inference documentation and deploy on the official website
