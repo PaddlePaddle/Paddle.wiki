@@ -8,7 +8,7 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 ## CPU acceleration
 ### MKLDNN
 
-# Need discussion
+# Need discussion this week
 
 - Refactor inference documentation and deploy on the official website
 - tracking the status of different branches
