@@ -21,3 +21,4 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 - determine the date of the internal weekly meeting
 
 # Weekly status
+- [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
