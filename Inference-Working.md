@@ -16,6 +16,7 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 
 - Refactor inference documentation and deploy on the official website
 - tracking the status of different branches
+- tracking the status of deployment seven models
 - the plan of MKLDNN, more clear milestones
 - refine the GitHub/projects
 - determine the date of the internal weekly meeting
