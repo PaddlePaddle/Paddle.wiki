@@ -14,13 +14,13 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 
 # Need discussion this week
 
-- Refactor inference documentation and deploy on the official website
-- tracking the status of different branches
-- the plan of MKLDNN, more clear milestones
-- refine the GitHub/projects
-- determine the date of the internal weekly meeting
-- have a GitHub wiki for tracking the common questions and bugs
-- Release the Inference Lib with a document containing version details such as the following information so that users can reproduce it
+- [ ] Refactor inference documentation and deploy on the official website
+- [ ] tracking the status of different branches
+- [ ] the plan of MKLDNN, more clear milestones
+- [ ] refine the GitHub/projects
+- [ ] determine the date of the internal weekly meeting
+- [ ] have a GitHub wiki for tracking the common questions and bugs
+- [ ] Release the Inference Lib with a document containing version details such as the following information so that users can reproduce it
   - commit id
   - the compilation commands and flags
   - a performance report (QA provides)
