@@ -19,6 +19,6 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 - the plan of MKLDNN, more clear milestones
 - refine the GitHub/projects
 - determine the date of the internal weekly meeting
-
+- have a GitHub wiki for tracking the common questions and bugs
 # Weekly status
 - [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
