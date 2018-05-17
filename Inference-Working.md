@@ -29,3 +29,6 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 
 # Weekly status
 - [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
+
+# Reference
+- [Model optimization before July 5, Internal Agroup](http://agroup.baidu.com/paddlepaddle/md/article/917068)
