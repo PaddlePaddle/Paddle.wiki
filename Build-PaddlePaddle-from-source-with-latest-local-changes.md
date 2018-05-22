@@ -29,7 +29,7 @@ git clone https://github.com/PaddlePaddle/Paddle.git
 The safest way to guarantee PaddlePaddle can work is to first build the latest dev image from the user's computer. The dev image has all the dev tools installs, such as Vim, Git and util libraries.
 
 ```bash
-docker built -t mypaddle .
+docker build -t mypaddle .
 ```
 This dev image is very large (5.2GB as of May 8, 2018)
 
@@ -51,7 +51,7 @@ Inside the dev environment, we can build a Dockerfile for the light-weight prod 
     ========================================
 ```
 
-Then we exit from the dev environment and go to `paddle/build` to build the light-weight prod image  which runs faster with a smaller size.
+Then we exit from the dev environment and go to `paddle/build` to build the light-weight prod image which runs faster with a smaller size.
 
 ```bash
 λ 38f6e151afea /paddle {develop} exit
@@ -61,7 +61,7 @@ Then we exit from the dev environment and go to `paddle/build` to build the ligh
 
 This prod version has a much smaller size (1.6GB as of May 8, 2018)
 
-Then we can start and login to the prod container and all the changes, both Python and C++, are taking effect in that container
+Then we can start and log in to the prod container and all the changes, both Python and C++, are taking effect in that container
 
 ```bash
 docker run -it -v `pwd`:/paddle mypaddleprod /bin/bash
