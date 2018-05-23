@@ -50,29 +50,30 @@
 - 确认和波兰团队的双周会议，暂定下周三下午一点为第一次会议。
 - MKLDNN的时间规划，波兰团队邮件中说这周末给出（他们经理Marcin在外面参加会议）。
   - we are merging internally the latest code, supporting MKL-DNN data layouts, elementwise_add and SUM to check, how are we doing with Resnet training/inference and to identify next bottlenecks.
- - CRNN-CTC model shall also benefit from those upgrades.  From OPs point of view, we will look at top_k  layer and optimize algorithm by parallelizing it (as it is a sorting problem, MKL-DNN isn’t a good place to implement it)
-- Merge [add mkldnn to paddle lib](https://github.com/PaddlePaddle/Paddle/pull/10705) @qiaolongfei 
-- Merge [Reuse of pooling mkldnn primitives](https://github.com/PaddlePaddle/Paddle/pull/10747) @intel team
-- Merge [Update activations for MKL-DNN](https://github.com/PaddlePaddle/Paddle/pull/10597) @intel team
+  - CRNN-CTC model shall also benefit from those upgrades.  From OPs point of view, we will look at top_k  layer and optimize algorithm by parallelizing it (as it is a sorting problem, MKL-DNN isn’t a good place to implement it)
+- Merged [add mkldnn to paddle lib](https://github.com/PaddlePaddle/Paddle/pull/10705) @qiaolongfei 
+- Merged [Reuse of pooling mkldnn primitives](https://github.com/PaddlePaddle/Paddle/pull/10747) @intel team
+- Merged [Update activations for MKL-DNN](https://github.com/PaddlePaddle/Paddle/pull/10597) @intel team
+- Merged [enable MKLDNN inference test](https://github.com/PaddlePaddle/Paddle/pull/10701) @tangjian
 
 ## CPU核心模型优化
 ## 子图Engine进展
 - framework
-  - Merged [inference/analysis/data flow graph](https://github.com/PaddlePaddle/Paddle/pull/10776)
-  - PR [refine/data flow graph](https://github.com/PaddlePaddle/Paddle/pull/10867)
+  - Merged [inference/analysis/data flow graph](https://github.com/PaddlePaddle/Paddle/pull/10776) @yanchunwei
+  - PR [refine/data flow graph](https://github.com/PaddlePaddle/Paddle/pull/10867) @yanchunwei
 - subgraph test
-  - PR [feature/mul converter](https://github.com/PaddlePaddle/Paddle/pull/10841)
+  - PR [feature/mul converter](https://github.com/PaddlePaddle/Paddle/pull/10841) @yanchunwei
 
 ## 高层接口封装
-- Merged [Move contrib to paddle/](https://github.com/PaddlePaddle/Paddle/pull/10815)
-- PR [feature/inference api demo impl](https://github.com/PaddlePaddle/Paddle/pull/10825)
+- Merged [Move contrib to paddle/](https://github.com/PaddlePaddle/Paddle/pull/10815) @yanchunwei
+- PR [feature/inference api demo impl](https://github.com/PaddlePaddle/Paddle/pull/10825) @yanchunwei
 
 ## 版本发布 & 文档
 
 ### CI 编译
-- Merged [add version and cmakecache in inference_lib](https://github.com/PaddlePaddle/Paddle/pull/10807)
-- Merged [change CMAKE_INSTALL_PREFIX in inference_lib_dist to FLUID_INSTALL_DIR](https://github.com/PaddlePaddle/Paddle/pull/10827)
-- auto build and deploy fluid.tgz on TeamCity([cuda8.0_cudnn5_avx_mkl](https://paddleci.ngrok.io/repository/download/Manylinux1_Cuda80cudnn5cp27cp27mu/36640:id/fluid.tgz)) with @yanxu
+- Merged [add version and cmakecache in inference_lib](https://github.com/PaddlePaddle/Paddle/pull/10807) @luotao
+- Merged [change CMAKE_INSTALL_PREFIX in inference_lib_dist to FLUID_INSTALL_DIR](https://github.com/PaddlePaddle/Paddle/pull/10827) @luotao
+- auto build and deploy fluid.tgz on TeamCity([cuda8.0_cudnn5_avx_mkl](https://paddleci.ngrok.io/repository/download/Manylinux1_Cuda80cudnn5cp27cp27mu/36640:id/fluid.tgz)) @luotao @yanxu
 
 存在问题：
 - 包有多余路径：paddle/build/fluid_install_dir
