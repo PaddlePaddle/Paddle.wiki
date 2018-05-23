@@ -46,8 +46,25 @@
 - 尽早完成子图测试验证
 
 # 5-23
+
 ## MKLDNN 进展
 ## CPU核心模型优化
 ## 子图Engine进展
+- framework
+  - Merged [inference/analysis/data flow graph](https://github.com/PaddlePaddle/Paddle/pull/10776)
+  - PR [refine/data flow graph](https://github.com/PaddlePaddle/Paddle/pull/10867)
+- subgraph test
+  - PR [feature/mul converter](https://github.com/PaddlePaddle/Paddle/pull/10841)
+
+## 高层接口封装
+- Merged [Move contrib to paddle/](https://github.com/PaddlePaddle/Paddle/pull/10815)
+- PR [feature/inference api demo impl](https://github.com/PaddlePaddle/Paddle/pull/10825)
+
+## 版本发布 & 文档
+
+### CI 编译
+### 文档
+
+## Bug fix
 
   
