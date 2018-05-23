@@ -62,7 +62,14 @@
 ## 版本发布 & 文档
 
 ### CI 编译
+- [add version and cmakecache in inference_lib](https://github.com/PaddlePaddle/Paddle/pull/10807)
+- [change CMAKE_INSTALL_PREFIX in inference_lib_dist to FLUID_INSTALL_DIR](https://github.com/PaddlePaddle/Paddle/pull/10827)
+- auto build and deploy fluid.tgz on TeamCity(cuda8.0_cudnn5_avx_mkl) with @yanxu
+
+存在问题：1）包路径为paddle/build/fluid_install_dir，需要更新 2）GIT COMMIT ID在CI中没有打出来
+
 ### 文档
+- Merged [Add Inference doc for fluid](https://github.com/PaddlePaddle/Paddle/pull/10858) @weixing [官网展示](http://www.paddlepaddle.org/docs/develop/documentation/fluid/zh/howto/inference/inference_support_in_fluid.html)
 
 ## Bug fix
 
