@@ -14,6 +14,8 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 
 # Need discussion this week
 - how to sync the status, using Omniplan one by one?
+- https://github.com/PaddlePaddle/Paddle/issues/10803
+  - what `save_inference_model` should do
 
 # Weekly status
 - [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
