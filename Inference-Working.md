@@ -13,8 +13,7 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 - [Inference on Engine](https://github.com/PaddlePaddle/Paddle/milestone/9)
 
 # Need discussion this week
-
-
+- how to sync the status, using Omniplan one by one?
 
 # Weekly status
 - [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
