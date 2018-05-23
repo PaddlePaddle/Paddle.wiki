@@ -14,6 +14,7 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 
 # Need discussion this week
 - how to sync the status, using Omniplan one by one?
+- MKLDNN bi-weekly time
 - when @guochaorong or someone others could take over the CI deployment?
 - Is the name of `make inference_lib_dist` suitable? since train in C++ end also use this commend: [Add cpp trainer lib and demo](https://github.com/PaddlePaddle/Paddle/pull/10681)
 - how about the application status of 6148 CPU?
