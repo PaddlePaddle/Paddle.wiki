@@ -1,4 +1,18 @@
 # 5-16 会议纪要
+## 计划讨论
+- Refactor inference documentation and deploy on the official website
+- tracking the status of different branches
+- tracking the status of deployment seven models
+- the plan of MKLDNN, more clear milestones
+- refine the GitHub/projects
+- determine the date of the internal weekly meeting
+- have a GitHub wiki for tracking the common questions and bugs
+- Release the Inference Lib with a document containing version details such as the following information so that users can reproduce it
+  - commit id
+  - the compilation commands and flags
+  - a performance report (QA provides)
+- Higher API to hide the underlying details (including concepts, third-party symbols)
+
 ## 文档方面
 建立文档机制，初期可以让 shanyi 帮把现有文档迁移到 `paddle/doc`，同时开始跑通部署到 official site 的流程
 
