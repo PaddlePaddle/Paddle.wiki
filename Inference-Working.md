@@ -16,6 +16,8 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 - how to sync the status, using Omniplan one by one?
 - https://github.com/PaddlePaddle/Paddle/issues/10803
   - what `save_inference_model` should do
+- when @guochaorong or someone others could take over the CI deployment?
+- is the name of `make inference_lib_dist` suitable? since train in C++ end also use this commend: [Add cpp trainer lib and demo](https://github.com/PaddlePaddle/Paddle/pull/10681)
 
 # Weekly status
 - [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
