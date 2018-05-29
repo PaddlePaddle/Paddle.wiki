@@ -88,3 +88,18 @@
 # 5-23 会议纪要
 - MKLDNN 如何与Intel团队沟通产出/承诺有疑惑，需要@wangyi确定
 - `save_inference_model` 需要接受targets 留空，默认输出所有逻辑（除了backward)
+
+# 5-31 会议纪要
+## 整体进展：
+
+## 本周进展
+  
+1. MKLDNN
+
+2. 高层API
+      
+3. CPU核心模型优化   
+
+## 下周计划
+
+## release-note
