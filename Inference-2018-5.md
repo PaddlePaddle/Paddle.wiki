@@ -45,6 +45,17 @@
 ## GPU 方向
 - 尽早完成子图测试验证
 
+# 5-23 待讨论
+- how to sync the status, using Omniplan one by one?
+- MKLDNN bi-weekly time
+- when @guochaorong or someone others could take over the CI deployment?
+- Is the name of `make inference_lib_dist` suitable? since train in C++ end also use this commend: [Add cpp trainer lib and demo](https://github.com/PaddlePaddle/Paddle/pull/10681)
+- how about the application status of 6148 CPU?
+- issue:
+  - what `save_inference_model` should do: https://github.com/PaddlePaddle/Paddle/issues/10803
+  - op clip in `save_inference_model` https://github.com/PaddlePaddle/Paddle/issues/10811
+  - global mkldnn flag: https://github.com/PaddlePaddle/Paddle/issues/10765
+
 # 5-23 周报
 ## MKLDNN 进展
 - 确认和波兰团队的双周会议，暂定下周三下午一点为第一次会议。
