@@ -1,4 +1,5 @@
 # 5-31 Need discussion this week
+- ResNet50在6148上的训练和预测性能，与Intel Team对齐（QA）
 
 # 5-31 周报
 ## 整体进展：
