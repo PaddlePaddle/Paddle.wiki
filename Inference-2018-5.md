@@ -8,7 +8,9 @@
 ### MKLDNN
 - [Merged] Blas optimized elementwise_add forward and backward passes (10% speedup on elemtwise_add op of OCR CRNN_CTC model): https://github.com/PaddlePaddle/Paddle/pull/10913 @intel-team
 - [Review] Top K algorithm parallel version: https://github.com/PaddlePaddle/Paddle/pull/10941 @intel-team
-- [Doing] ResNet50 benchmark on fluid (MKLML version first) @intel-team  
+- [Doing] ResNet50 benchmark on fluid (MKLML version first) @intel-team
+- [Merged] speedup vInvSqrt vLogqp vTanh with mklml in V2：https://github.com/PaddlePaddle/Paddle/pull/10934 @tangjian
+- [Merged] fix inference_lib_dist deps：https://github.com/PaddlePaddle/Paddle/pull/10988 @tangjian 
 
 ### 高层API
       
