@@ -5,13 +5,21 @@
 
 ## 本周进展
   
-1. MKLDNN
+### MKLDNN
+- [Merged] Blas optimized elementwise_add forward and backward passes (10% speedup on elemtwise_add op of OCR CRNN_CTC model): https://github.com/PaddlePaddle/Paddle/pull/10913 @intel-team
+- [Review] Top K algorithm parallel version: https://github.com/PaddlePaddle/Paddle/pull/10941 @intel-team
+- [Doing] ResNet50 benchmark on fluid (MKLML version first) @intel-team  
 
-2. 高层API
+### 高层API
       
-3. CPU核心模型优化 
+### CPU核心模型优化
+- OCR: 使用mklml动态库会导致其他任务coredump
+  - [已验证生效] 因为在使用MKLDNN和MKLML的时候会需要iomp.so，所以线上也必须要链接**iomp**。但是线上有很多服务已经使用了**gomp**，我们需要推荐用户直接使用**iomp**，链接方式是：`target_link_libraries(${TARGET_NAME} "-L${MKLML_LIB_DIR} -liomp5 -Wl,--as-needed")` @tangjian @yangjingyuan-OCR
+  - [正在进行中] 依然存在mklml动态库与其他任务的mkl静态库冲突的问题。尝试使用MKL大包中的`-lmkl_core -lmkl_intel_lp64 -lmkl_sequential`进行编译，尝试[v1版本](https://github.com/PaddlePaddle/Paddle/commit/5a5b729747bf093adea0782b80d607b1b59b653c )的情况。@luotao @yangjingyuan-OCR @lixuan-OCR
+  - [正在沟通中] 向Intel MKL组的 ying.hu@intel.com 寻求单线程和多线程版的静态MKLML库  
 
-4. 文档 && CI版本假设  
+### 文档 && CI版本
+- TeamCity上打印Git Commid Id @yanxu @luotao https://github.com/PaddlePaddle/Paddle/pull/10991  
 
 ## 下周计划
 
