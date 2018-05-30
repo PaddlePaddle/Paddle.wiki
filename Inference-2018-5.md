@@ -21,7 +21,10 @@
 - [Merged] fix inference_lib_dist deps：https://github.com/PaddlePaddle/Paddle/pull/10988 @tangjian 
 
 ### 高层API
-      
+@panxin
+- [merged, paddle inference interface implementation](https://github.com/PaddlePaddle/Paddle/pull/10956)
+- [merged, add tests and polish infer impl](https://github.com/PaddlePaddle/Paddle/pull/11009)  
+- [open, tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)    
 ### CPU核心模型优化
 - OCR: 使用mklml动态库会导致其他任务coredump
   - [已验证生效] 因为在使用MKLDNN和MKLML的时候会需要iomp.so，所以线上也必须要链接**iomp**。但是线上有很多服务已经使用了**gomp**，我们需要推荐用户直接使用**iomp**，链接方式是：`target_link_libraries(${TARGET_NAME} "-L${MKLML_LIB_DIR} -liomp5 -Wl,--as-needed")` @tangjian @yangjingyuan-OCR
