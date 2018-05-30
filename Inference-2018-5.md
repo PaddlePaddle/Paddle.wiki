@@ -5,6 +5,7 @@
 - 6148 机器
 - QA 人力不够
 - Train CPU with multi-thread
+- TODO Inference with multi-thread
 
 # 5-31 周报
 ## 整体进展：
