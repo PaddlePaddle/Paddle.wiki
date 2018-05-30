@@ -1,5 +1,6 @@
 # 5-31 Need discussion this week
 - ResNet50在6148上的训练和预测性能，与Intel Team对齐（QA）
+- inference示例加入repo并能在ci上验证 https://github.com/PaddlePaddle/Paddle/issues/10990#issuecomment-393034634
 
 # 5-31 周报
 ## 整体进展：
