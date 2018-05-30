@@ -24,6 +24,7 @@
 @panxin
 - [merged, paddle inference interface implementation](https://github.com/PaddlePaddle/Paddle/pull/10956)
 - [merged, add tests and polish infer impl](https://github.com/PaddlePaddle/Paddle/pull/11009)  
+
 @chunwei
 - [open, tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)    
 - [open, fc converter](https://github.com/PaddlePaddle/Paddle/pull/11043)
