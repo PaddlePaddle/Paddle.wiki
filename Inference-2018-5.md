@@ -7,6 +7,21 @@
 - Train CPU with multi-thread @luotao 参考parallel do
 - TODO Inference with multi-thread @tangjian
 
+# 5-31 会议纪要
+- 6148机器 ready
+- MKLDNN 7.5 的 milestone 可以设成与 V2 对齐
+- CPU 训练多线程尝试下 ParallelDo
+- Inference 7.5 目标
+  - 高层 API 及文档
+    - 原生实现
+    - Anakin 集成
+    - 子图初步集成 TensorRT
+  - CPU 两个模型达到上线标准
+  - 子图初步完成
+    - 目标为 MLP ，争取 resnet
+  - 图像 4个 inference demo
+
+
 # 5-31 周报
 ## 整体进展：
 
