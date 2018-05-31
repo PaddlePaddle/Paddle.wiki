@@ -23,7 +23,23 @@
 
 
 # 5-31 周报
-## 整体进展：
+Inference engine && op 整体优化
+## 整体进展
+
+- 高层API 60%
+  - DONE 确定高层接口
+  - DONE 原生实现
+  - DOING 阿拉金
+- 子图 30%
+  - DOING framework
+  - DOING TRT 支持
+- MKLDNN 30%
+- CPU核心模型优化 70%
+  - DOING OCR CPU
+  - DOING 情感分类 CPU
+- 文档 && CI 40%
+  - DONE 旧接口文档初步
+  - TODO 新接口文档
 
 ## 本周进展
   
@@ -33,29 +49,39 @@
 - [Doing] ResNet50 benchmark on fluid (MKLML version first) @intel-team
 - [Review] Withdraw MKLDNN Mul operator https://github.com/PaddlePaddle/Paddle/pull/10703 @intel-team
 - [Merged] speedup vInvSqrt vLogqp vTanh with mklml in V2：https://github.com/PaddlePaddle/Paddle/pull/10934 @tangjian
-- [Merged] fix inference_lib_dist deps：https://github.com/PaddlePaddle/Paddle/pull/10988 @tangjian 
+- [Merged] fix inference_lib_dist deps：https://github.com/PaddlePaddle/Paddle/pull/10988 @tangjian
 
 ### 高层API
 @panxin
 - [merged, paddle inference interface implementation](https://github.com/PaddlePaddle/Paddle/pull/10956)
-- [merged, add tests and polish infer impl](https://github.com/PaddlePaddle/Paddle/pull/11009)  
+- [merged, add tests and polish infer impl](https://github.com/PaddlePaddle/Paddle/pull/11009) 
+- 图像，PS正在接入
 
 @chunwei
-- [open, tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)    
+- doing, 新版高层接口接入阿拉金（阿拉金外网无 library，暂时手动拷贝验证）
+- doing, 新版高层接口fix + 文档
 - [open, fc converter](https://github.com/PaddlePaddle/Paddle/pull/11043)
+- [merged, tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)    
 - [merged, mul converter](https://github.com/Superjomn/Paddle/pull/3)
 ### CPU核心模型优化
-- OCR: 使用mklml动态库会导致其他任务coredump
+- OCR: 使用mklml动态库会导致其他任务coredump @luotao @visualization-team
   - [已验证生效] 因为在使用MKLDNN和MKLML的时候会需要iomp.so，所以线上也必须要链接**iomp**。但是线上有很多服务已经使用了**gomp**，我们需要推荐用户直接使用**iomp**，链接方式是：`target_link_libraries(${TARGET_NAME} "-L${MKLML_LIB_DIR} -liomp5 -Wl,--as-needed")` @tangjian @yangjingyuan-OCR
   - [正在进行中] 依然存在mklml动态库与其他任务的mkl静态库冲突的问题。尝试使用MKL大包中的`-lmkl_core -lmkl_intel_lp64 -lmkl_sequential`进行编译，尝试[v1版本](https://github.com/PaddlePaddle/Paddle/commit/5a5b729747bf093adea0782b80d607b1b59b653c )的情况。@luotao @yangjingyuan-OCR @lixuan-OCR
-  - [正在沟通中] 向Intel MKL组的 ying.hu@intel.com 寻求单线程和多线程版的静态MKLML库  
+  - [正在沟通中] 向Intel MKL组的 ying.hu@intel.com 寻求单线程和多线程版的静态MKLML库
+- 情感分类@tensor
+  - 正在出性能报告
 
 ### 文档 && CI版本
 - TeamCity上打印Git Commid Id @yanxu @luotao https://github.com/PaddlePaddle/Paddle/pull/10991  
 
 ## 下周计划
+- 高层API 正式发布（接口稳定，文档基本ready) @chunwei @panxin
+- 子图人工配置整体跑通 @chunwei
+- CPU核心模型出性能报告以及解决线上bug（联合 Intel团队）@luotao @tensor
 
 ## release-note
+- 下周提供高层API的release note @chunwei
+
 
 # 5-23 待讨论
 - how to sync the status, using Omniplan one by one?
