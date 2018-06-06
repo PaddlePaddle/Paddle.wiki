@@ -40,10 +40,15 @@
   
 
 ### 高层API
+- rewrite unittest of trt_activation_op: https://github.com/PaddlePaddle/Paddle/pull/11222 
 
 ### CPU核心模型优化
+- OCR: 
+  - Newest MKLML library hang with the old static MKL library: Intel @ying.hu@intel.com reproduce the issue, and report to MKL interenal team.
+  - provide cuda8+cudnn5+mkl version via paddlepaddle/paddle_manylinux_devel:cuda8.0_cudnn5 to @yangjingyuan
 
 ### 文档 && CI版本
+- [Merge] dd build and install document of fluid inference library: https://github.com/PaddlePaddle/Paddle/pull/11090
 
 ## 下周计划
 
