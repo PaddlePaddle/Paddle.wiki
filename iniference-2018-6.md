@@ -85,6 +85,7 @@
   - 6148机器上mkldnn/mklml/openblas在ResNet50/flowers数据集上的性能测试。
   - 增加全局`use_mkldnn`的环境变量
   - 和Intel Team合作完成MKLDNN layout的一系列代码。
+  - 沟通 7.5 的目标，发邮件通知 MKLDNN 团队
 - 高层 API 正式发布 @chunwei
   - 添加使用文档，并弃用旧接口文档，全力推高层 API
   - move contrib/inference to fluid/inference
