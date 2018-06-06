@@ -27,14 +27,14 @@
 ## 本周进展
   
 ### MKLDNN
-- [Merge] add ParallelDo CPU multi-thread training example for benchmark/fluid, fix test and flower dataset error and refine the codes: @luotao
+- [Merge] add ParallelDo CPU multi-thread training example for benchmark/fluid, fix test and flower dataset error and refine the codes 增加CPU多线程训练的benchmark脚本（使用ParallelDo）: @luotao
      - https://github.com/PaddlePaddle/Paddle/pull/11158
      - https://github.com/PaddlePaddle/Paddle/pull/11184
      - https://github.com/PaddlePaddle/Paddle/pull/11199
      - https://github.com/PaddlePaddle/Paddle/pull/11204 
-- [Merge] rename Mkldnn to MKLDNN: https://github.com/PaddlePaddle/Paddle/pull/11147 @tangjian 
+- [Merge] rename Mkldnn to MKLDNN，更新MKLDNN命名规则: https://github.com/PaddlePaddle/Paddle/pull/11147 @tangjian 
 - layout related PR: @intel-team
-  - [review] MKLDNN layout support: https://github.com/PaddlePaddle/Paddle/pull/11040
+  - [review] MKLDNN layout support，MKLDNN layer支持: https://github.com/PaddlePaddle/Paddle/pull/11040
   - Support for sum operator: https://github.com/PaddlePaddle/Paddle/pull/11102
   - Support for pool operator: https://github.com/PaddlePaddle/Paddle/pull/11101
   - Support for convolution operator: https://github.com/PaddlePaddle/Paddle/pull/11099
@@ -43,7 +43,7 @@
   
 
 ### 高层API
-- rewrite unittest of trt_activation_op: https://github.com/PaddlePaddle/Paddle/pull/11222 
+- rewrite unittest of trt_activation_op，重写了tensorrt activation op及其单侧: https://github.com/PaddlePaddle/Paddle/pull/11222 
 
 @chunwei
 - [merged, simplify inference api](https://github.com/PaddlePaddle/Paddle/pull/11104)
@@ -75,11 +75,14 @@
     - 验证高层API的正确性。
 
 ### 文档 && CI版本
-- [Merge] add build and install document of fluid inference library: https://github.com/PaddlePaddle/Paddle/pull/11090
+- [Merge] add build and install document of fluid inference library，增加自动下载和编译安装预测库的文档: https://github.com/PaddlePaddle/Paddle/pull/11090
 
 ## 下周计划
-- 6148机器上mklml/openblas在ResNet50/flowers数据集上的性能测试。
-- unique key: https://github.com/PaddlePaddle/Paddle/issues/10912
+- 在CI上自动部署使用MKL静态库的paddle预测库。
+- MKLDNN 
+  - 6148机器上mkldnn/mklml/openblas在ResNet50/flowers数据集上的性能测试。
+  - 增加全局`use_mkldnn`的环境变量
+  - 和Intel Team合作完成MKLDNN layout的一系列代码。
 
 ## release-note
 
