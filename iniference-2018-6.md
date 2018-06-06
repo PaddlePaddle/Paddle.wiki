@@ -44,13 +44,16 @@
 
 ### CPU核心模型优化
 - OCR: 
-  - Newest MKLML library hang with the old static MKL library: Intel @ying.hu@intel.com reproduce the issue, and report to MKL interenal team.
-  - provide cuda8+cudnn5+mkl version via paddlepaddle/paddle_manylinux_devel:cuda8.0_cudnn5 to @yangjingyuan
+  - 最新的MKLML库与老版本的MKL静态库的兼容问题（线上服务hang）: Intel @ying.hu@intel.com 已经复现了该问题，并汇报给了MKL组。
+  - 给@yangjingyuan提供，使用`paddlepaddle/paddle_manylinux_devel:cuda8.0_cudnn5`镜像+MKL静态库的编译版本。
 
 ### 文档 && CI版本
-- [Merge] dd build and install document of fluid inference library: https://github.com/PaddlePaddle/Paddle/pull/11090
+- [Merge] add build and install document of fluid inference library: https://github.com/PaddlePaddle/Paddle/pull/11090
 
 ## 下周计划
+- 6148机器上mklml/openblas在ResNet50/flowers数据集上的性能测试。
+- Problem about `use_mkldnn` flag：https://github.com/PaddlePaddle/Paddle/issues/10765
+- unique key: https://github.com/PaddlePaddle/Paddle/issues/10912
 
 ## release-note
 
