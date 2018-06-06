@@ -9,11 +9,11 @@
 
 ## 整体进展
 
-- 高层API 60%
+- 高层API 80%
   - DONE 确定高层接口
   - DONE 原生实现
   - DOING 阿拉金
-- 子图 30%
+- 子图 35%
   - DOING framework
   - DOING TRT 支持
 - MKLDNN 30%
@@ -40,33 +40,34 @@
   - Support for convolution operator: https://github.com/PaddlePaddle/Paddle/pull/11099
   - Support for batch norm operator: https://github.com/PaddlePaddle/Paddle/pull/11098
   - Support for activation operator: https://github.com/PaddlePaddle/Paddle/pull/11124
-  
 
 ### 高层API
-- rewrite unittest of trt_activation_op，重写了tensorrt activation op及其单侧: https://github.com/PaddlePaddle/Paddle/pull/11222 
+- rewrite unittest of `trt_activation_op` ，重写了tensorrt activation op及其单侧: https://github.com/PaddlePaddle/Paddle/pull/11222 @luotao
 
+- 高层 API 添加 demo 及稳定性增强，尚缺多线程 Clone 的demo(bug fixing)
 @chunwei
 - [merged, simplify inference api](https://github.com/PaddlePaddle/Paddle/pull/11104)
 - [merged, inference API little fix](https://github.com/PaddlePaddle/Paddle/pull/11069)
 - [merged, feature/simple inference demo](https://github.com/PaddlePaddle/Paddle/pull/11105)
 - [merged, Feature/anakin embed](https://github.com/PaddlePaddle/Paddle/pull/11135)
 
-- sub-graph related
-  - [open, feature/trt engine op test](https://github.com/PaddlePaddle/Paddle/pull/11182)
-  - [merged, Feature/fc converter](https://github.com/PaddlePaddle/Paddle/pull/11043)
-  - [merged, feature/tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)
-  - [add merged, dfg graphviz pass](https://github.com/PaddlePaddle/Paddle/pull/11211)
-
 @tangjian
   - [Merged, text_classification infer performance test](https://github.com/PaddlePaddle/Paddle/pull/11080)
   - [Merged, enable infer api with multi-threads](https://github.com/PaddlePaddle/Paddle/pull/11162)， UT，
   - [WIP] [fix abort multi-threads](https://github.com/PaddlePaddle/Paddle/pull/11233), 
 
+@chunwei
+- sub-graph related, `tensorrt_engine_op` ready, 手动子图可以跑通
+  - [open, feature/trt engine op test](https://github.com/PaddlePaddle/Paddle/pull/11182)
+  - [merged, Feature/fc converter](https://github.com/PaddlePaddle/Paddle/pull/11043)
+  - [merged, feature/tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)
+  - [add merged, dfg graphviz pass](https://github.com/PaddlePaddle/Paddle/pull/11211)
+
 ### CPU核心模型优化
-- OCR: 
+- OCR: @luotao
   - 最新的MKLML库与老版本的MKL静态库的兼容问题（线上服务hang）: Intel @ying.hu@intel.com 已经复现了该问题，并汇报给了MKL组。
   - 给@yangjingyuan提供，使用`paddlepaddle/paddle_manylinux_devel:cuda8.0_cudnn5`镜像+MKL静态库的编译版本。
-- NLP:
+- NLP: @tangjian
   - 内存初始很大问题 [large memory when infer issue](https://github.com/PaddlePaddle/Paddle/issues/11185)
   - 多线程随机abort的问题，[abort in multi-threads inference on CPU](https://github.com/PaddlePaddle/Paddle/issues/11231)
   - TODO:
@@ -75,14 +76,20 @@
     - 验证高层API的正确性。
 
 ### 文档 && CI版本
+@luotao
 - [Merge] add build and install document of fluid inference library，增加自动下载和编译安装预测库的文档: https://github.com/PaddlePaddle/Paddle/pull/11090
 
 ## 下周计划
-- 在CI上自动部署使用MKL静态库的paddle预测库。
-- MKLDNN 
+- 在CI上自动部署使用MKL静态库的paddle预测库。@luotao
+- MKLDNN @luotao @tangjian
   - 6148机器上mkldnn/mklml/openblas在ResNet50/flowers数据集上的性能测试。
   - 增加全局`use_mkldnn`的环境变量
   - 和Intel Team合作完成MKLDNN layout的一系列代码。
+- 高层 API 正式发布 @chunwei
+  - 添加使用文档，并弃用旧接口文档，全力推高层 API
+  - move contrib/inference to fluid/inference
+  - 子图 MLP benchmark
+  - 自动子图框架跑通
 
 ## release-note
 
