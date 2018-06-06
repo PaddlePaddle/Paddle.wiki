@@ -1,8 +1,10 @@
 # 6/6
 
 ## Need discussion this week
+- MKLDNN下次会议时间，周三下午2点以后？
 - inference lib自动部署时，选择MKL静态库进行编译。（Intel已经复现问题，但短期内mklml库修不好）
 - 多线程预测的示例，如何在线程间share全局model。目前的示例是[单测形式](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/fluid/inference/tests/test_multi_thread_helper.h)，还需要增强。@NLP-dongdaxiang etc咨询过。
+- Problem about `use_mkldnn` flag：https://github.com/PaddlePaddle/Paddle/issues/10765
 
 ## 整体进展
 
@@ -52,7 +54,6 @@
 
 ## 下周计划
 - 6148机器上mklml/openblas在ResNet50/flowers数据集上的性能测试。
-- Problem about `use_mkldnn` flag：https://github.com/PaddlePaddle/Paddle/issues/10765
 - unique key: https://github.com/PaddlePaddle/Paddle/issues/10912
 
 ## release-note
