@@ -1,1 +1,6 @@
-# Inference 2018/6
+# 6/6
+
+## Need discussion this week
+
+## Weekly report
+
