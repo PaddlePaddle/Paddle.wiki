@@ -1,12 +1,6 @@
 In this wiki, we will keep updating the latest works on Paddle Inference.
 
 # Plan
-## Inference Analysis
-## GPU acceleration
-### Support TensorRT by sub-graph engines
-### Support third-party engines like Anakin
-## CPU acceleration
-### MKLDNN
 
 # Milestones
 - [Inference Sub-graph Tester](https://github.com/PaddlePaddle/Paddle/milestone/10)
