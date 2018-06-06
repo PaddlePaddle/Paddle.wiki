@@ -57,11 +57,22 @@
   - [merged, feature/tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)
   - [add merged, dfg graphviz pass](https://github.com/PaddlePaddle/Paddle/pull/11211)
 
+@tangjian
+  - [Merged, text_classification infer performance test](https://github.com/PaddlePaddle/Paddle/pull/11080)
+  - [Merged, enable infer api with multi-threads](https://github.com/PaddlePaddle/Paddle/pull/11162)， UT，
+  - [WIP] [fix abort multi-threads](https://github.com/PaddlePaddle/Paddle/pull/11233), 
 
 ### CPU核心模型优化
 - OCR: 
   - 最新的MKLML库与老版本的MKL静态库的兼容问题（线上服务hang）: Intel @ying.hu@intel.com 已经复现了该问题，并汇报给了MKL组。
   - 给@yangjingyuan提供，使用`paddlepaddle/paddle_manylinux_devel:cuda8.0_cudnn5`镜像+MKL静态库的编译版本。
+- NLP:
+  - 内存初始很大问题 [large memory when infer issue](https://github.com/PaddlePaddle/Paddle/issues/11185)
+  - 多线程随机abort的问题，[abort in multi-threads inference on CPU](https://github.com/PaddlePaddle/Paddle/issues/11231)
+  - TODO:
+    - 用物理内存指定初始内存。
+    - 加多线程API的UT和Demo。
+    - 验证高层API的正确性。
 
 ### 文档 && CI版本
 - [Merge] add build and install document of fluid inference library: https://github.com/PaddlePaddle/Paddle/pull/11090
