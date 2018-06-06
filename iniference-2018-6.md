@@ -5,6 +5,7 @@
 - inference lib自动部署时，选择MKL静态库进行编译。（Intel已经复现问题，但短期内mklml库修不好）
 - 多线程预测的示例，如何在线程间share全局model。目前的示例是[单测形式](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/fluid/inference/tests/test_multi_thread_helper.h)，还需要增强。@NLP-dongdaxiang etc咨询过。
 - Problem about `use_mkldnn` flag：https://github.com/PaddlePaddle/Paddle/issues/10765
+- TODO 图像4个 demo
 
 ## 整体进展
 
@@ -43,6 +44,19 @@
 
 ### 高层API
 - rewrite unittest of trt_activation_op: https://github.com/PaddlePaddle/Paddle/pull/11222 
+
+@chunwei
+- [merged, simplify inference api](https://github.com/PaddlePaddle/Paddle/pull/11104)
+- [merged, inference API little fix](https://github.com/PaddlePaddle/Paddle/pull/11069)
+- [merged, feature/simple inference demo](https://github.com/PaddlePaddle/Paddle/pull/11105)
+- [merged, Feature/anakin embed](https://github.com/PaddlePaddle/Paddle/pull/11135)
+
+- sub-graph related
+  - [open, feature/trt engine op test](https://github.com/PaddlePaddle/Paddle/pull/11182)
+  - [merged, Feature/fc converter](https://github.com/PaddlePaddle/Paddle/pull/11043)
+  - [merged, feature/tensorrt engine op](https://github.com/PaddlePaddle/Paddle/pull/11001)
+  - [add merged, dfg graphviz pass](https://github.com/PaddlePaddle/Paddle/pull/11211)
+
 
 ### CPU核心模型优化
 - OCR: 
