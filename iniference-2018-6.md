@@ -1,6 +1,10 @@
 # 6/13
 
 ## Need discussion this week
+- MKL dynamic link @luotao @tangjian （有风险）
+- parallel_executor的性能 vs V2 性能 （有风险）
+- NLP文本预测，能push上线么？另外一个NLP任务需要拿过来测一下么？
+
 ## 整体进展
 
 - 高层API 80%
@@ -38,14 +42,18 @@
 - OCR：使用fluid mkl库后 @luotao @OCR-yangjingyuan
   - 车牌识别服务（从fluid的openblas版本换到fluid的mkl版本）精度正常，速度与线上持平。
   - 其他服务（如驾驶证/行驶证（使用其他预测库）精度有损失（某一个指标上差2个点）。@intel-huying，@intel-liubrain讨论：与之前hang的问题类似，由于MKL符号表没有被限制，导致影响其他预测库。解决方案：尝试使用dlopen，即dynamic_loader.
-- NLP
+- NLP：anakin开始复现我们的数据，线上用的v3,v4,5117等cpu，我们测的是V2的cpu。
+  - [WIP]  序列标注开源任务中，遇到的是预测速度比较慢的问题，正在看，接口@焦振宇
+  - [Merged] [add initial memory flag in MB for infer](https://github.com/PaddlePaddle/Paddle/pull/11392)
+  - [Merged] [Infer multi-threads API Demo and UT](https://github.com/PaddlePaddle/Paddle/pull/11247)
+  - [WIP] [scope thread safe](https://github.com/PaddlePaddle/Paddle/pull/11258)
 
 ### 文档 && CI版本
 - 增加了cuda9.0_cudnn7_avx_mkl的下载whl地址，so地址待更新：https://github.com/PaddlePaddle/Paddle/pull/11417
 
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
-- 使用dynamic_loader解决多个MKL库不兼容问题
+- 使用dynamic_loader解决多个MKL库不兼容问题 @luotao @tangjian @intel-huying @intel-liubrain
 - machine_translation unique key重名问题
 
 ## release-note
