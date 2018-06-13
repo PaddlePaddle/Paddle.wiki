@@ -5,6 +5,7 @@
 - parallel_executor的性能 vs V2 性能 （有风险）
 - NLP文本预测，能push上线么？另外一个NLP任务需要拿过来测一下么？
 - 需要实现JIT (just in time)版本的CPU么
+- Large Sparse Matrix support in MKLDNN
 
 ## 整体进展
 
