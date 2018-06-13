@@ -1,3 +1,25 @@
+# 6-13 Need discussion this week
+- MKL dynamic link @tangjian下周会开始看
+- parallelDo 的性能差于v2， 需要磨平吗
+- 需要push NLP上线了吗
+
+# 6-13 周报
+@tangjian
+## 性能
+  - 现在v2的性能可以跟以前磨平了，但是fluid没有跟之前磨平。
+## NLP
+  - anakin开始复现我们的数据，线上用的v3,v4,5117等cpu，我们测的是V2的cpu。
+  - [WIP]  序列标注开源任务中，遇到的是预测速度比较慢的问题，正在看，接口@焦振宇
+  - [Merged] [add initial memory flag in MB for infer](https://github.com/PaddlePaddle/Paddle/pull/11392)
+  - [Merged] [Infer multi-threads API Demo and UT](https://github.com/PaddlePaddle/Paddle/pull/11247)
+  - [WIP] [fix unknown use_mkldnn flag](https://github.com/PaddlePaddle/Paddle/pull/11395)
+  - [WIP] [scope thread safe](https://github.com/PaddlePaddle/Paddle/pull/11258)
+
+### MKLDNN
+- [Merged, MKLDNN layout: Support for pool operator](https://github.com/PaddlePaddle/Paddle/pull/11101#pullrequestreview-127487277)
+- [Merged, MKLDNN layout: Support for convolution operator](https://github.com/PaddlePaddle/Paddle/pull/11099)
+- [Merged, MKLDNN layout: Support for batch norm operator](https://github.com/PaddlePaddle/Paddle/pull/11098)
+
 # 5-31 Need discussion this week
 - ResNet50在6148上的训练和预测性能，与Intel Team对齐（QA）@chengsi 先拿一个短期的机器
 - inference示例加入repo并能在ci上验证 https://github.com/PaddlePaddle/Paddle/issues/10990#issuecomment-393034634
@@ -5,7 +27,7 @@
 - 6148 机器
 - QA 人力不够
 - Train CPU with multi-thread @luotao 参考parallel do
-- TODO Inference with multi-thread @tangjian
+- ~TODO Inference with multi-thread @tangjian~ done
 
 # 5-31 会议纪要
 - 6148机器 ready
