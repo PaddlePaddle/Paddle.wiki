@@ -35,13 +35,19 @@
 ### 高层API
 ### CPU核心模型优化
 - MKLML多线程的加速效果（使用ParallelDo）：16线程，加速比不到8。http://agroup.baidu.com/paddlepaddle/md/article/964808 @luotao @tangjian
-- OCR：使用fluid mkl库后
+- OCR：使用fluid mkl库后 @luotao @OCR-yangjingyuan
   - 车牌识别服务（从fluid的openblas版本换到fluid的mkl版本）精度正常，速度与线上持平。
-  - 其他服务（如驾驶证/行驶证（使用其他预测库）精度有损失。速度和线上基本持平
+  - 其他服务（如驾驶证/行驶证（使用其他预测库）精度有损失（某一个指标上差2个点）。@intel-huying，@intel-liubrain讨论：与之前hang的问题类似，由于MKL符号表没有被限制，导致影响其他预测库。解决方案：尝试使用dlopen，即dynamic_loader.
+- NLP
 
 ### 文档 && CI版本
+- 增加了cuda9.0_cudnn7_avx_mkl的下载whl地址，so地址待更新：https://github.com/PaddlePaddle/Paddle/pull/11417
 
 ## 下周计划
+- parallel_executor上mklml性能测试 @luotao @zhaochengduo
+- 使用dynamic_loader解决多个MKL库不兼容问题
+- machine_translation unique key重名问题
+
 ## release-note
 
 
