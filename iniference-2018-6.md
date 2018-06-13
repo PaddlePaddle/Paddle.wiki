@@ -30,9 +30,9 @@
 - [Merge] MKLDNN layout support，MKLDNN layer支持: https://github.com/PaddlePaddle/Paddle/pull/11040 @intel-team
   - [Merge] Support for pool operator: https://github.com/PaddlePaddle/Paddle/pull/11101
   - [Merge] Support for batch norm operator: https://github.com/PaddlePaddle/Paddle/pull/11098
+  - [Merge] Support for convolution operator: https://github.com/PaddlePaddle/Paddle/pull/11099
   - [Review] Support for activation operator: https://github.com/PaddlePaddle/Paddle/pull/11124
   - [Review] Support for sum operator: https://github.com/PaddlePaddle/Paddle/pull/11102
-  - [Review] Support for convolution operator: https://github.com/PaddlePaddle/Paddle/pull/11099
 - 增加全局控制use_mkldnn的flag：
   - [Merge] https://github.com/PaddlePaddle/Paddle/pull/11319 @luotao
   - [Doing] https://github.com/PaddlePaddle/Paddle/pull/11395 @tangjian
