@@ -21,8 +21,24 @@
 ## 本周进展
   
 ### MKLDNN
+- ResNet50，flowers数据集，batch_size=128，CPU8180上。与TensorFlow的数据对齐，每秒76张图片 http://agroup.baidu.com/paddlepaddle/view/office/975392。 @intel-team
+- [Merge] MKLDNN layout support，MKLDNN layer支持: https://github.com/PaddlePaddle/Paddle/pull/11040 @intel-team
+  - [Merge] Support for pool operator: https://github.com/PaddlePaddle/Paddle/pull/11101
+  - [Merge] Support for batch norm operator: https://github.com/PaddlePaddle/Paddle/pull/11098
+  - [Review] Support for activation operator: https://github.com/PaddlePaddle/Paddle/pull/11124
+  - [Review] Support for sum operator: https://github.com/PaddlePaddle/Paddle/pull/11102
+  - [Review] Support for convolution operator: https://github.com/PaddlePaddle/Paddle/pull/11099
+- 增加全局控制use_mkldnn的flag：
+  - [Merge] https://github.com/PaddlePaddle/Paddle/pull/11319 @luotao
+  - [Doing] https://github.com/PaddlePaddle/Paddle/pull/11395 @tangjian
+
 ### 高层API
 ### CPU核心模型优化
+- MKLML多线程的加速效果（使用ParallelDo）：16线程，加速比不到8。http://agroup.baidu.com/paddlepaddle/md/article/964808 @luotao @tangjian
+- OCR：使用fluid mkl库后
+  - 车牌识别服务（从fluid的openblas版本换到fluid的mkl版本）精度正常，速度与线上持平。
+  - 其他服务（如驾驶证/行驶证（使用其他预测库）精度有损失。速度和线上基本持平
+
 ### 文档 && CI版本
 
 ## 下周计划
