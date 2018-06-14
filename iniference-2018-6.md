@@ -7,6 +7,9 @@
 - 需要实现JIT (just in time)版本的CPU么
 - Large Sparse Matrix support in MKLDNN
 
+Paddle serving
+@luotao @tangjian @liuyiqun @yanchunwei 
+
 ## 整体进展
 
 - 高层API 90%
@@ -40,8 +43,6 @@
 
 ### 高层API
 @chunwei
-- OPEN  bugfix/add_inference_lib_to_release
-    - https://github.com/PaddlePaddle/Paddle/pull/11455
 - OPEN  Feature/pass manager
     - https://github.com/PaddlePaddle/Paddle/pull/11440
 - OPEN  bugfix/trt op with kernel
@@ -68,6 +69,9 @@
 ### 文档 && CI版本
 @luotao
 - 增加了cuda9.0_cudnn7_avx_mkl的下载whl地址，so地址待更新：https://github.com/PaddlePaddle/Paddle/pull/11417
+@chunwei
+- OPEN  bugfix/add_inference_lib_to_release
+    - https://github.com/PaddlePaddle/Paddle/pull/11455
 
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
