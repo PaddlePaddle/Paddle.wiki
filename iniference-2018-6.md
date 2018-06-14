@@ -40,15 +40,19 @@
 
 ### 高层API
 @chunwei
+- OPEN  bugfix/add_inference_lib_to_release
+    - https://github.com/PaddlePaddle/Paddle/pull/11455
 - OPEN  Feature/pass manager
-    - https://api.github.com/repos/PaddlePaddle/Paddle/issues/11440
-- OPEN  Feature/trt manul benchmark
-    - https://api.github.com/repos/PaddlePaddle/Paddle/issues/11408
+    - https://github.com/PaddlePaddle/Paddle/pull/11440
+- OPEN  bugfix/trt op with kernel
+    - https://github.com/PaddlePaddle/Paddle/pull/11408
 - OPEN  doc/inference api
-    - https://api.github.com/repos/PaddlePaddle/Paddle/issues/11332
-- OPEN  feature/anakin ci 
+    - https://github.com/PaddlePaddle/Paddle/pull/11332
+- OPEN  feature/anakin ci
     - 发现 Anakin 的 protobuf 版本无法匹配，目前 anakin lib 无法打包到预测库
-    - https://api.github.com/repos/PaddlePaddle/Paddle/issues/11330
+    - https://github.com/PaddlePaddle/Paddle/pull/11330
+- CLOSED  loose threshold of TRT for CI in different model
+    - https://github.com/PaddlePaddle/Paddle/pull/11305
 
 ### CPU核心模型优化
 - MKLML多线程的加速效果（使用ParallelDo）：16线程，加速比不到8。http://agroup.baidu.com/paddlepaddle/md/article/964808 @luotao @tangjian
