@@ -9,7 +9,7 @@
 
 ## 整体进展
 
-- 高层API 80%
+- 高层API 90%
   - DONE 确定高层接口
   - DONE 原生实现
   - DOING 阿拉金
@@ -66,12 +66,14 @@
   - [WIP] [scope thread safe](https://github.com/PaddlePaddle/Paddle/pull/11258)
 
 ### 文档 && CI版本
+@luotao
 - 增加了cuda9.0_cudnn7_avx_mkl的下载whl地址，so地址待更新：https://github.com/PaddlePaddle/Paddle/pull/11417
 
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
 - 使用dynamic_loader解决多个MKL库不兼容问题 @luotao @tangjian @intel-huying @intel-liubrain
 - machine_translation unique key重名问题
+- mnist 手动子图跑通 @chunwei
 
 ## release-note
 
