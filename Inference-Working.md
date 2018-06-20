@@ -1,7 +1,5 @@
 In this wiki, we will keep updating the latest works on Paddle Inference.
 
-# Plan
-
 # Milestones
 - [Inference Sub-graph Tester](https://github.com/PaddlePaddle/Paddle/milestone/10)
 - [Inference on Engine](https://github.com/PaddlePaddle/Paddle/milestone/9)
