@@ -7,6 +7,7 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 - [Inference on Engine](https://github.com/PaddlePaddle/Paddle/milestone/9)
 
 # Need discussion this week
+- [6-13](https://github.com/PaddlePaddle/Paddle/wiki/iniference-2018-6#need-discussion-this-week)
 - [6-6](https://github.com/PaddlePaddle/Paddle/wiki/iniference-2018-6#need-discussion-this-week)
 - [5-31](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5#5-31-need-discussion-this-week)
 
