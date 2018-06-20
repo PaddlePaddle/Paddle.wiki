@@ -23,10 +23,15 @@
   - 在openblas版本上改成batch预测，降低耗时，做为base版本：@OCR-yangjingyuan
 - Abacus:
   - 了解Abacus对CPU优化的需求，@qiaolongfei @intel-China 周五会议。
+- NLP:
+  - QA(hejiajia_91)测试遇到编译MKLDNN不过，@tangjian fixed https://github.com/PaddlePaddle/Paddle/pull/11571
      
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
 - 使用dynamic_loader解决多个MKL库不兼容问题 @tangjian @luotao @intel-huying @intel-liubrain
+- @tangjian 使用dynamic_loader解决 LD PATH问题，相关issue有 #11452 #9034，
+  - 除了mklml的so，还需要解决iomp.so和mkldnn.so
+  - 同时还需要兼顾 v2的版本，因为需要整个paddle都不添加LD。
 
 # 6/13
 
