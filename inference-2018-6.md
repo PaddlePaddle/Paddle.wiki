@@ -7,6 +7,8 @@
 - 增加 inference demo 的 ci
 - CPU原生op的持续优化
 - transpiler的优化，从python端到C++端
+- 已有code的清理优化（包括anakin的cmake等）
+- 单测的完善（重新测试注释掉的单测）
 
 # 6/20
 ## Need discussion this week
