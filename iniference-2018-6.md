@@ -1,3 +1,9 @@
+# 6/20
+## Need discussion this week
+- migrate some transpiler to data flow graph framework
+
+## 本周进展
+
 # 6/13
 
 ## Need discussion this week
