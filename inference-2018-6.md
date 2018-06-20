@@ -29,7 +29,25 @@
   - 了解Abacus对CPU优化的需求，@qiaolongfei @intel-China 周五会议。
 - NLP:
   - QA(hejiajia_91)测试遇到编译MKLDNN不过，@tangjian fixed https://github.com/PaddlePaddle/Paddle/pull/11571
-     
+
+## 高层 API
+- MERGED  inference/unify output buffer management
+    - https://github.com/PaddlePaddle/Paddle/pull/11569
+- OPEN  feature/analysis to support subgraph for TRT
+    - https://github.com/PaddlePaddle/Paddle/pull/11538
+- OPEN  feature/trt add softmax converter
+    - https://github.com/PaddlePaddle/Paddle/pull/11526
+- OPEN  WIP demo/mobilenet inference
+    - https://github.com/PaddlePaddle/Paddle/pull/11510
+- CLOSED  bugfix/trt-op
+    - https://github.com/PaddlePaddle/Paddle/pull/11487
+- CLOSED  bugfix/add_inference_lib_to_release
+    - https://github.com/PaddlePaddle/Paddle/pull/11482
+- CLOSED  bugfix/anakin-ci
+    - https://github.com/PaddlePaddle/Paddle/pull/11473
+- CLOSED  bugfix/add_inference_lib_to_release
+    - https://github.com/PaddlePaddle/Paddle/pull/11455     
+
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
 - 使用dynamic_loader解决多个MKL库不兼容问题 @tangjian @luotao @intel-huying @intel-liubrain
