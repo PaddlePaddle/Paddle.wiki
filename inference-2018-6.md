@@ -31,6 +31,7 @@
   - QA(hejiajia_91)测试遇到编译MKLDNN不过，@tangjian fixed https://github.com/PaddlePaddle/Paddle/pull/11571
 
 ## 高层 API
+@chunwei
 - MERGED  inference/unify output buffer management
     - https://github.com/PaddlePaddle/Paddle/pull/11569
 - OPEN  feature/analysis to support subgraph for TRT
@@ -39,13 +40,13 @@
     - https://github.com/PaddlePaddle/Paddle/pull/11526
 - OPEN  WIP demo/mobilenet inference
     - https://github.com/PaddlePaddle/Paddle/pull/11510
-- CLOSED  bugfix/trt-op
+- MERGED  bugfix/trt-op
     - https://github.com/PaddlePaddle/Paddle/pull/11487
-- CLOSED  bugfix/add_inference_lib_to_release
+- MERGED  bugfix/add_inference_lib_to_release
     - https://github.com/PaddlePaddle/Paddle/pull/11482
-- CLOSED  bugfix/anakin-ci
+- MERGED  bugfix/anakin-ci
     - https://github.com/PaddlePaddle/Paddle/pull/11473
-- CLOSED  bugfix/add_inference_lib_to_release
+- MERGED  bugfix/add_inference_lib_to_release
     - https://github.com/PaddlePaddle/Paddle/pull/11455     
 
 ## 下周计划
