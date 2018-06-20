@@ -46,8 +46,6 @@
     - https://github.com/PaddlePaddle/Paddle/pull/11482
 - MERGED  bugfix/anakin-ci
     - https://github.com/PaddlePaddle/Paddle/pull/11473
-- MERGED  bugfix/add_inference_lib_to_release
-    - https://github.com/PaddlePaddle/Paddle/pull/11455     
 
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
