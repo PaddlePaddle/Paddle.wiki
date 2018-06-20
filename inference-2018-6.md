@@ -2,7 +2,11 @@
 - TRT 子图加强，支持更多 layer
 - INT8 inference。
 - JIT 针对AVX2和AVX512的优化，以及未来VNNI指令集优化。
-
+- MKLDNN 按 Model RoadMap 持续优化
+- 统一 libpaddle_inference_api 和 libpaddle_fluid
+- 增加 inference demo 的 ci
+- CPU原生op的持续优化
+- transpiler的优化，从python端到C++端
 
 # 6/20
 ## Need discussion this week
