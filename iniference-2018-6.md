@@ -1,6 +1,7 @@
 # 6/20
 ## Need discussion this week
 - migrate some transpiler to data flow graph framework
+- MKLDNN & MKLML/Openblas性能对比
 - 7.2日intel会议准备。
   - 人员：对方6-8人，波兰经理marcin，ngraph对接人baojun，LiuBrain，Jason等
   - 时间：2小时
