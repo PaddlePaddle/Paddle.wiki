@@ -40,6 +40,8 @@
     - https://github.com/PaddlePaddle/Paddle/pull/11526
 - OPEN  WIP demo/mobilenet inference
     - https://github.com/PaddlePaddle/Paddle/pull/11510
+- MERGED  feature/pass manager
+    - https://github.com/PaddlePaddle/Paddle/pull/11440
 - MERGED  bugfix/trt-op
     - https://github.com/PaddlePaddle/Paddle/pull/11487
 - MERGED  bugfix/add_inference_lib_to_release
