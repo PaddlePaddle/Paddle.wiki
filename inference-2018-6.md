@@ -1,6 +1,7 @@
 # Long & Short Plans for Auguest
 - TRT 子图加强，支持更多 layer
-
+- INT8 inference。
+- JIT 针对AVX2和AVX512的优化，以及未来VNNI指令集优化。
 
 
 # 6/20
