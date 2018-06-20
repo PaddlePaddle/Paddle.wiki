@@ -15,7 +15,8 @@
   - [merge] MKLDNN layout: Gaussian random operator: https://github.com/PaddlePaddle/Paddle/pull/11523
   - [merge] MKLDNN layout: sum operator: https://github.com/PaddlePaddle/Paddle/pull/11102
 - [review] bnorm+relu fuse for mkldnn (inference): https://github.com/PaddlePaddle/Paddle/pull/11434
-- bug fix @tangjian
+- [review] MKLDNN elementwis_add with default broadcast operations: https://github.com/PaddlePaddle/Paddle/pull/11544
+@tangjian
   - 调整mkldnn初始化时的cpu内存大小: https://github.com/PaddlePaddle/Paddle/pull/11525
   - 修复use_mkldnn全局flag在纯CPU环境下的使用错误: https://github.com/PaddlePaddle/Paddle/pull/11395
 
