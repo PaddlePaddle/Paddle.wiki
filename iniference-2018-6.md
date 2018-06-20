@@ -1,8 +1,31 @@
 # 6/20
 ## Need discussion this week
 - migrate some transpiler to data flow graph framework
+- 7.2日intel会议准备。
+  - 人员：对方6-8人，波兰经理marcin，ngraph对接人baojun，LiuBrain，Jason等
+  - 时间：2小时
+  - 内容：下半年2个季度的规划
 
 ## 本周进展
+###  MKLDNN
+- layout support @intel-team
+  - [merge] MKLDNN layout: activation operator: https://github.com/PaddlePaddle/Paddle/pull/11124
+  - [merge] MKLDNN layout: Gaussian random operator: https://github.com/PaddlePaddle/Paddle/pull/11523
+  - [merge] MKLDNN layout: sum operator: https://github.com/PaddlePaddle/Paddle/pull/11102
+- bug fix @tangjian
+  - 调整mkldnn初始化时的cpu内存大小: https://github.com/PaddlePaddle/Paddle/pull/11525
+  - 修复use_mkldnn全局flag在纯CPU环境下的使用错误: https://github.com/PaddlePaddle/Paddle/pull/11395
+
+### CPU核心模型优化
+- OCR：
+  - 使用dynamic_loader加载MKL，与现有服务隔离（初版）：https://github.com/PaddlePaddle/Paddle/compare/develop...jianhang-liu:dynamic_load_mklml @intel-liubrain @tangjian @luotao
+  - 在openblas版本上改成batch预测，降低耗时，做为base版本：@OCR-yangjingyuan
+- Abacus:
+  - 了解Abacus对CPU优化的需求，@qiaolongfei @intel-China 周五会议。
+     
+## 下周计划
+- parallel_executor上mklml性能测试 @luotao @zhaochengduo
+- 使用dynamic_loader解决多个MKL库不兼容问题 @tangjian @luotao @intel-huying @intel-liubrain
 
 # 6/13
 
