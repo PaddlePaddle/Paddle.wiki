@@ -1,3 +1,8 @@
+# Long & Short Plans for Auguest
+- TRT 子图加强，支持更多 layer
+
+
+
 # 6/20
 ## Need discussion this week
 - migrate some transpiler to data flow graph framework
