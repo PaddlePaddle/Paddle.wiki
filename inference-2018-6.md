@@ -46,7 +46,6 @@
 @chunwei
 
 -  子图 for TensorRT 初步跑通，基于图的 analysis 优化框架基本成型
-
   - OPEN  feature/analysis to support subgraph for TRT
       - https://github.com/PaddlePaddle/Paddle/pull/11538
   - OPEN  feature/trt add softmax converter
@@ -55,15 +54,12 @@
       - https://github.com/PaddlePaddle/Paddle/pull/11487
   - MERGED  feature/pass manager
       - https://github.com/PaddlePaddle/Paddle/pull/11440
-
 - 高层 API output buffer 统一管理
   - MERGED  inference/unify output buffer management
       - https://github.com/PaddlePaddle/Paddle/pull/11569
-
 - 图像3个demo 完成一个，其他基本类似
   - OPEN  WIP demo/mobilenet inference
       - https://github.com/PaddlePaddle/Paddle/pull/11510
-
 - bugfix
   - MERGED  bugfix/add_inference_lib_to_release
       - https://github.com/PaddlePaddle/Paddle/pull/11482
