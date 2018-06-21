@@ -42,24 +42,32 @@
 - NLP:
   - QA(hejiajia_91)测试遇到编译MKLDNN不过，@tangjian fixed https://github.com/PaddlePaddle/Paddle/pull/11571
 
-## 高层 API
+### 高层 API
 @chunwei
-- MERGED  inference/unify output buffer management
-    - https://github.com/PaddlePaddle/Paddle/pull/11569
-- OPEN  feature/analysis to support subgraph for TRT
-    - https://github.com/PaddlePaddle/Paddle/pull/11538
-- OPEN  feature/trt add softmax converter
-    - https://github.com/PaddlePaddle/Paddle/pull/11526
-- OPEN  WIP demo/mobilenet inference
-    - https://github.com/PaddlePaddle/Paddle/pull/11510
-- MERGED  feature/pass manager
-    - https://github.com/PaddlePaddle/Paddle/pull/11440
-- MERGED  bugfix/trt-op
-    - https://github.com/PaddlePaddle/Paddle/pull/11487
-- MERGED  bugfix/add_inference_lib_to_release
-    - https://github.com/PaddlePaddle/Paddle/pull/11482
-- MERGED  bugfix/anakin-ci
-    - https://github.com/PaddlePaddle/Paddle/pull/11473
+-  子图 for TensorRT 初步跑通，基于图的 analysis 优化框架基本成型
+
+  - OPEN  feature/analysis to support subgraph for TRT
+      - https://github.com/PaddlePaddle/Paddle/pull/11538
+  - OPEN  feature/trt add softmax converter
+      - https://github.com/PaddlePaddle/Paddle/pull/11526
+  - MERGED  bugfix/trt-op
+      - https://github.com/PaddlePaddle/Paddle/pull/11487
+  - MERGED  feature/pass manager
+      - https://github.com/PaddlePaddle/Paddle/pull/11440
+
+- 高层 API output buffer 统一管理
+  - MERGED  inference/unify output buffer management
+      - https://github.com/PaddlePaddle/Paddle/pull/11569
+
+- 图像3个demo 完成一个，其他基本类似
+  - OPEN  WIP demo/mobilenet inference
+      - https://github.com/PaddlePaddle/Paddle/pull/11510
+
+- bugfix
+  - MERGED  bugfix/add_inference_lib_to_release
+      - https://github.com/PaddlePaddle/Paddle/pull/11482
+  - MERGED  bugfix/anakin-ci
+      - https://github.com/PaddlePaddle/Paddle/pull/11473
 
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
@@ -67,6 +75,10 @@
 - @tangjian 使用dynamic_loader解决 LD PATH问题，相关issue有 #11452 #9034，
   - 除了mklml的so，还需要解决iomp.so和mkldnn.so
   - 同时还需要兼顾 v2的版本，因为需要整个paddle都不添加LD。
+@chunwei
+- 合入高层 API 文档
+- TRT 子图增加更多测试，analysis 框架加强稳定性
+- 整体代码整理
 
 # 6/13
 
