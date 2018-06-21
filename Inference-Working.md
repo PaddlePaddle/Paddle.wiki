@@ -11,7 +11,7 @@ In this wiki, we will keep updating the latest works on Paddle Inference.
 - [5-31](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5#5-31-need-discussion-this-week)
 
 # Weekly status
-- [2018-6](https://github.com/PaddlePaddle/Paddle/wiki/iniference-2018-6)
+- [2018-6](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-6)
 - [2018-5](https://github.com/PaddlePaddle/Paddle/wiki/Inference-2018-5)
 
 # Projects
