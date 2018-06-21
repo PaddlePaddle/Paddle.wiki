@@ -66,6 +66,11 @@
   - MERGED  bugfix/anakin-ci
       - https://github.com/PaddlePaddle/Paddle/pull/11473
 
+## release-note
+- 重要更新
+  - 预测库高层 API 统一和简化 output buffer memory 管理
+      - https://github.com/PaddlePaddle/Paddle/pull/11569
+
 ## 下周计划
 - parallel_executor上mklml性能测试 @luotao @zhaochengduo
 - 使用dynamic_loader解决多个MKL库不兼容问题 @tangjian @luotao @intel-huying @intel-liubrain
