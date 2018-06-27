@@ -49,7 +49,18 @@
 - [WIP] 尝试使用`-Wl,-rpath`解决用户报的 "libmklml_intel.so couldn't be found" issues: https://github.com/PaddlePaddle/Paddle/issues/11002
 
 ### 高层 API
+- MERGED  demo/vis inference @tangjian @chunwei @luotao
+    - https://github.com/PaddlePaddle/Paddle/pull/11708
+@chunwei
+- OPEN  feature/analysis to support sub-graph for TRT engine
+    - https://github.com/PaddlePaddle/Paddle/pull/11538
+- MERGED  bugfix/add_inference_lib_to_release
+    - https://github.com/PaddlePaddle/Paddle/pull/11455
+- MERGED  inference high level api fix grammer 
+    - https://github.com/PaddlePaddle/Paddle/pull/11718
+
 ## release-note
+
 ## 下周计划
 
 # 6/20
