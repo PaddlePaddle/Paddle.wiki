@@ -29,7 +29,7 @@
 @intel-team
 - [merge] added cycling the cifar and flowers datasets: https://github.com/PaddlePaddle/Paddle/pull/11640
 - [merge] MKLDNN elementwis_add with default broadcast operations: https://github.com/PaddlePaddle/Paddle/pull/11544#pullrequestreview-131558634
-- [review] bnorm+relu fuse for mkldnn (inference) : https://github.com/PaddlePaddle/Paddle/pull/11434
+- [merge] bnorm+relu fuse for mkldnn (inference) : https://github.com/PaddlePaddle/Paddle/pull/11434
 
 @luotao
 - 测试Parallel Executor的CPU多线程效果 (with @zhaochengduo)，和V2已经对齐了：https://github.com/PaddlePaddle/Paddle/issues/11620 
