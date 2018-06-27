@@ -21,6 +21,7 @@
   - 与 MKLDNN 团队分工明确，后续希望能有更多人力聚焦到原生 inference 的框架和优化上
   - MKLDNN 按 Model RoadMap 持续优化
   - ngraph和openvino的支持态度
+  - 5117 性能差问题
 
 # 6/27
 ## Need discussion this week
