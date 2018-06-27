@@ -22,6 +22,35 @@
   - MKLDNN 按 Model RoadMap 持续优化
   - ngraph和openvino的支持态度
 
+# 6/27
+## Need discussion this week
+## 本周进展
+###  MKLDNN
+@intel-team
+- [merge] added cycling the cifar and flowers datasets: https://github.com/PaddlePaddle/Paddle/pull/11640
+- [merge] MKLDNN elementwis_add with default broadcast operations: https://github.com/PaddlePaddle/Paddle/pull/11544#pullrequestreview-131558634
+- [review] bnorm+relu fuse for mkldnn (inference) : https://github.com/PaddlePaddle/Paddle/pull/11434
+
+@luotao
+- 测试Parallel Executor的CPU多线程效果 (with @zhaochengduo)，和V2已经对齐了：https://github.com/PaddlePaddle/Paddle/issues/11620 
+  - 训练: Fluid 和 V2(0.11.0) 持平，预测: Fluid 比 V2(0.11.0) 快 
+  - 增加clone（for_test）的使用示例: https://github.com/PaddlePaddle/Paddle/pull/11661
+
+@tangjian
+  - [merge] enable dynamic load mklml lib on fluid: https://github.com/PaddlePaddle/Paddle/pull/11596 
+
+### CPU核心模型优化
+- OCR
+  - openblas版本的batch预测，已经和线上持平（稍微略慢，不超过4%） @yangjingyuan 已提测。
+  - 使用dlopen方式的mkl版本， @yangjingyuan 这周四测。
+- Abacus：
+  - 收集了Abacus对MKL的需求，@intel-huying @intel-brain
+  - 评测：升级CPU机器从5117到6148后，能带来将近一倍的提速http://agroup.baidu.com/share/office/852ea4ea08a14dcca47f1b8cb19952e2
+- [WIP] 尝试使用`-Wl,-rpath`解决用户报的 "libmklml_intel.so couldn't be found" issues: https://github.com/PaddlePaddle/Paddle/issues/11002
+
+### 高层 API
+## release-note
+## 下周计划
 
 # 6/20
 ## Need discussion this week
