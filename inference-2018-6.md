@@ -37,7 +37,7 @@
   - 增加clone（for_test）的使用示例: https://github.com/PaddlePaddle/Paddle/pull/11661
 
 @tangjian
-  - [merge] enable dynamic load mklml lib on fluid: https://github.com/PaddlePaddle/Paddle/pull/11596 
+  - [merged] enable dynamic load mklml lib on fluid: https://github.com/PaddlePaddle/Paddle/pull/11596 
 
 ### CPU核心模型优化
 - OCR
@@ -46,7 +46,7 @@
 - Abacus：
   - 收集了Abacus对MKL的需求，@intel-huying @intel-brain
   - 评测：升级CPU机器从5117到6148后，能带来将近一倍的提速http://agroup.baidu.com/share/office/852ea4ea08a14dcca47f1b8cb19952e2
-- [WIP] 尝试使用`-Wl,-rpath`解决用户报的 "libmklml_intel.so couldn't be found" issues: https://github.com/PaddlePaddle/Paddle/issues/11002
+- [WIP] 尝试使用`-Wl,-rpath,$ORIGIN` 解决用户报的 "libmklml_intel.so couldn't be found" issues: https://github.com/PaddlePaddle/Paddle/issues/11002
 
 ### 高层 API
 - MERGED  demo/vis inference @tangjian @chunwei @luotao
