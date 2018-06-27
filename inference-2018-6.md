@@ -17,6 +17,7 @@
   - 通过 batch 提升/中和性能
   - INT8 inference。
   - JIT 针对AVX2和AVX512的优化，以及未来VNNI指令集优化。
+  - lookup table + sequence pool fusion
 - intel合作：
   - 与 MKLDNN 团队分工明确，后续希望能有更多人力聚焦到原生 inference 的框架和优化上
   - MKLDNN 按 Model RoadMap 持续优化
