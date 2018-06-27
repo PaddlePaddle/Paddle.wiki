@@ -1,20 +1,22 @@
 # Long & Short Plans for Auguest
 - TRT 子图加强，支持更多 layer
-- INT8 inference。
-- JIT 针对AVX2和AVX512的优化，以及未来VNNI指令集优化。
-- 统一 libpaddle_inference_api 和 libpaddle_fluid
-- 增加 inference demo 的 ci
-- transpiler的优化，从python端到C++端
-- 已有code的清理优化（包括anakin的cmake等）
-- 单测的完善（重新测试注释掉的单测）
+- 已有代码整理与完善
+  - 统一 libpaddle_inference_api 和 libpaddle_fluid
+  - 增加 inference demo 的 ci
+  - transpiler的优化，从python端到C++端
+  - 已有code的清理优化（包括anakin的cmake等）
+  - 单测的完善（重新测试注释掉的单测）
 - 原生性能优化：
   - 模型性能优化最佳实践，后续会陆续有各种业务模型要求上线优化， CPU/GPU，需要一些总结，提升一个模型可以优化多个 op
      - 提升预测方便程度，模型训完可以直接预测
      - 系统性优化原生op
   - 核心模型性能差距比Anakin的性能少于50%，扩大模型优化覆盖率，总体上做一些性能优化
-- 面向目标编程，现有的机器环境也需要完整的性能优化方案，有一个从近到远的聚焦
-- tf serving 类似框架，一劳永逸解决编译问题，提升上线效率
+- 较长期目标：
+  - 面向目标编程，现有的机器环境也需要完整的性能优化方案，有一个从近到远的聚焦
+  - tf serving 类似框架，一劳永逸解决编译问题，提升上线效率
   - 通过 batch 提升/中和性能
+  - INT8 inference。
+  - JIT 针对AVX2和AVX512的优化，以及未来VNNI指令集优化。
 - intel合作：
   - 与 MKLDNN 团队分工明确，后续希望能有更多人力聚焦到原生 inference 的框架和优化上
   - MKLDNN 按 Model RoadMap 持续优化
