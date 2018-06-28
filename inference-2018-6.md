@@ -26,6 +26,8 @@
 ## Need discussion this week
 ## 本周进展
 ###  MKLDNN
+Merge 一些 op
+
 @intel-team
 - [merge] added cycling the cifar and flowers datasets: https://github.com/PaddlePaddle/Paddle/pull/11640
 - [merge] MKLDNN elementwis_add with default broadcast operations: https://github.com/PaddlePaddle/Paddle/pull/11544#pullrequestreview-131558634
@@ -52,17 +54,30 @@
 - MERGED  demo/vis inference @tangjian @chunwei @luotao
     - https://github.com/PaddlePaddle/Paddle/pull/11708
 @chunwei
-- OPEN  feature/analysis to support sub-graph for TRT engine
+- MERGED  feature/analysis to support sub-graph for TRT engine
     - https://github.com/PaddlePaddle/Paddle/pull/11538
 - MERGED  bugfix/add_inference_lib_to_release
     - https://github.com/PaddlePaddle/Paddle/pull/11455
 - MERGED  inference high level api fix grammer 
     - https://github.com/PaddlePaddle/Paddle/pull/11718
+- MERGED  add anakin release 
+    - https://github.com/PaddlePaddle/Paddle/pull/11747
 
 ## release-note
+- Inference 高层 API 增加中英文文档
+  - https://github.com/PaddlePaddle/Paddle/pull/11718
+  - https://github.com/PaddlePaddle/Paddle/pull/11731
+- Inference lib 打包 Anakin lib
+  - https://github.com/PaddlePaddle/Paddle/pull/11747
 
 ## 下周计划
+- 文档添加 F&Q，方便用户查阅
+- TRT engine 添加 demo
+- Intel 沟通 openvolue, ngraph 等在不同机器上的性能指标 @chengsi @intel
+- Paddle serving 与凤巢沟通
 
+
+- 发邮件
 # 6/20
 ## Need discussion this week
 - migrate some transpiler to data flow graph framework
