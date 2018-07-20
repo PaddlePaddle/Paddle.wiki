@@ -37,6 +37,7 @@ Multiple ring formations for high bus utilization
  - use CUDA8 or above
  - only support Ubuntu 14.04/Ubuntu 16.04/agnostic Operating system.
  - does not support auto scaling
+ - does not support customized communication group
 
  
 ## Usage
@@ -82,11 +83,12 @@ int main(int argc, char* argv[])
 
 ### Pytorch
 
-Pytorch use nccl 1, wrap it as Python API
+Pytorch distributes with nccl 1, wrap it as Python API
 
 https://github.com/pytorch/pytorch/blob/master/torch/csrc/cuda/Module.cpp#L420
 https://github.com/pytorch/pytorch/blob/master/torch/cuda/nccl.py
 
+However it can compile with NCCL2 without any modifications.
 for distribute training, pytorch write a module named [`THD`](https://github.com/pytorch/pytorch/issues/241)
 
 ### Tensorflow
