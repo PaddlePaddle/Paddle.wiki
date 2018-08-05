@@ -114,8 +114,8 @@ Note, you will need to login as admin to change some settings. In login window, 
 Teamcity has a script for database maintenance. We are going to utilize it to do daily data backup. Create a script as below and put it in teamcity container's `opt/teamcity/bin/daily_backup.sh`
 
 ```bash
-rm -f /data/teamcity_server/datadir/backup/daily_backup.zi*
 /opt/teamcity/bin/maintainDB.sh backup --all -F /data/teamcity_server/datadir/backup/daily_backup
+cd /data/teamcity_server/datadir/backup/; find .  -type f -mtime +30 -exec rm {} \;
 ```
 
 Then add the following command in master server's crontab
