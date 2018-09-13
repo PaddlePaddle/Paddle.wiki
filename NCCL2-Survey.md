@@ -83,12 +83,12 @@ int main(int argc, char* argv[])
 
 ### Pytorch
 
-Pytorch distributes with nccl 1, wrap it as Python API
+Pytorch distributes with nccl 2, wrap it as Python API
 
 https://github.com/pytorch/pytorch/blob/master/torch/csrc/cuda/Module.cpp#L420
 https://github.com/pytorch/pytorch/blob/master/torch/cuda/nccl.py
 
-However it can compile with NCCL2 without any modifications.
+It can also compile with NCCL2 without any modifications.
 for distribute training, pytorch write a module named [`THD`](https://github.com/pytorch/pytorch/issues/241)
 
 ### Tensorflow
