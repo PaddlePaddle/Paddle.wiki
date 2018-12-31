@@ -1,3 +1,2 @@
-``$\beta$
-$\infty$
+\int_{\Omega} x dx = 
 
