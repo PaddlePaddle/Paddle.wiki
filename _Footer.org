@@ -1,2 +1,2 @@
-\int_{\Omega} x dx = s_t
+\int_{\Omega} x dx = 
 
