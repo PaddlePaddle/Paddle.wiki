@@ -1,2 +1,2 @@
-\int_{\Omega} x dx = 
+E = mc^2
 
