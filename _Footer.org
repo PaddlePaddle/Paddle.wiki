@@ -1,6 +1,1 @@
-$E = mc^2$
-
-
-$$
-\mu = \frac{\sum_{i=1}^{n}{x}}{n}
-$$
+PaddlePaddle
