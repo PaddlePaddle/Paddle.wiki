@@ -1,0 +1,2 @@
+- [Release Notes](https://github.com/PaddlePaddle/Paddle/releases)
+- [Design Docs](https://github.com/PaddlePaddle/FluidDoc/tree/develop/doc/fluid/design)
