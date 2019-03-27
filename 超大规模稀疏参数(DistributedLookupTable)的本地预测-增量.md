@@ -16,9 +16,9 @@
 6. 加入输入数据的FEED和FETCH(参考save_inference_model)，调用lookup_table_utils.get_inference_model(inference_program, feeds, fetch_targets)保存一个用于本地预测的网络
 7. 调用lookup_table_utils.load_persistables_for_inference(executor=exe, dirname=model_dir, program=inference_program, lookup_table_var_name='dis_emb')，进行本地的模型和参数加载，需要显示的指定超大规模稀疏参数的参数名
 
-# #多机预测
+## 多机预测
 略
-##增量训练
+## 增量训练
 略
 
 
