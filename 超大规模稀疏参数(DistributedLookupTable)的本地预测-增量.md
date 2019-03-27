@@ -3,7 +3,7 @@
 涉及到的相关代码位于：
 ```https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/contrib/utils/lookup_table_utils.py```
 
-1. 本地预测
+## 本地预测
 本地预测说明：
     本地预测是指，将带有超大规模稀疏参数的多机训练的参数在本地做合并，用一个节点来做预测的方式。如果拥有大内存(能够存放得下超大规模稀疏参数)的服务器，用本地预测的方式能够快速的对训练效果进行验证。
 
@@ -16,9 +16,9 @@
 6. 加入输入数据的FEED和FETCH(参考save_inference_model)，调用lookup_table_utils.get_inference_model(inference_program, feeds, fetch_targets)保存一个用于本地预测的网络
 7. 调用lookup_table_utils.load_persistables_for_inference(executor=exe, dirname=model_dir, program=inference_program, lookup_table_var_name='dis_emb')，进行本地的模型和参数加载，需要显示的指定超大规模稀疏参数的参数名
 
-2. 多机预测
+# #多机预测
 略
-3. 多机增量训练
+##增量训练
 略
 
 
