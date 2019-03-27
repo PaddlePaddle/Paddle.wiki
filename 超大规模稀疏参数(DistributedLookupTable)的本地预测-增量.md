@@ -22,7 +22,7 @@
 略
 
 
-DEMO:
+## DEMO:
 ```
 def dis_infer(use_cuda, model_dir, batch_size, is_local, use_parallel_executor, is_distribute):
     place = fluid.CUDAPlace(0) if use_cuda else fluid.CPUPlace()
