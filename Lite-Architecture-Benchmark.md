@@ -1,5 +1,7 @@
 # Benchmark v0.1
 
+ARM v8
+
 |   mobile net V1   |            |            |            |
 | :---------------: | :--------: | :--------: | :--------: |
 |                   |  1 thread  |  2 thread  |  4 thread  |
