@@ -2,17 +2,17 @@
 
 > 规范概要：
 > 
-> - 第1节，报错文案书写模板，属于推荐参考的形式，根据情景不同，如果有更易于用户理解的写法，可以灵活使用
+> - 第1节，报错文案书写模板，属于推荐参考的形式，根据情景不同，如果有简洁并且更易于用户理解的写法，可以灵活使用
 > - 第2节，强制性规范条目，为必须遵守的报错信息书写规则，前三条已加入CI监控
 > - 第3节，报错信息规范示例库，是从Paddle中抽取的一些已有的PADDLE_ENFORCE，将其改写为合规的示例，便于参考
 > - 附录，后续对规范完善时，首先在附录中阐明依据以及要修改的内容，作为备案，再对规范的正文内容进行修改
 > 
 > 补充说明：
 > 
-> 1. 规范在执行过程中，可能会发现现有规范未考虑到的方面，需要在实施过程中不断补充与完善
+> 1. 规范在执行过程中，可能会发现现有规范未考虑到的方面，需要在实施过程中不断补充与完善，也请大家积极反馈意见
 > 2. 当前版本的规范中有12种错误类型，如果发现未能覆盖的错误类型，可以申请补充
 > 3. 报错信息规范示例库，示例越丰富，越有参考价值，非常鼓励大家补充新的示例
-> 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(chenweihang) approve
+> 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(陈威行) approve
 
 ## 1. 报错文案书写模板
 
@@ -24,38 +24,40 @@ PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
 
 **第一段：指明错误（必写）**
 
-- 直接陈述错误的：
-	- 推荐的描述：
-		- A出错，B没有初始化，C不存在，D的值不正确，E不匹配等
-			- 示例：`Mismatched label shape.`
-	- 不推荐的描述：A应该怎么样，B不应该怎么样
-		- 出错了，首先直接告诉用户出错即可，以应该不应该的语气略有不妥
-		- 应该或者不应该如何，属于第二段的阐述期望结果的内容
+- 直接陈述错误：
+  - 推荐的描述：
+    - A出错，B没有初始化，C不存在，D的值不正确，E不匹配等
+      - 示例：`Mismatched label shape.`
+  - 不推荐的描述：A应该怎么样，B不应该怎么样
+    - 出错了，首先直接告诉用户出错即可
+    - 除非必要，不建议以应该/不应该的语气指出错误
+    - 应该或者不应该如何，属于第二段的阐述期望结果的内容
 		
 - 本段注意事项：
-	1. 属性变量要指明错误的主体，例如Op输入输出要写明是哪个Op的输入输出错误，区分前反向Op
-	2. 指明错误是告诉用户一个事实，一般不允许出现magic number，用英语句子陈述即可
+  1. 属性变量要指明错误的主体，例如Op输入输出要写明是哪个Op的输入输出错误，区分前反向Op
+  2. 指明错误是告诉用户一个事实，一般不允许出现magic number（意义不明的数字），用英语句子陈述即可
 
 **第二段：期望值与实际值对比（尽可能提供）**
 
 - 写明此处期望的输入是什么，而实际的输入是什么
-	- 示例：`Expected labels dimension=1. Received 4.`
+  - 示例：`Expected labels dimension=1. Received 4.`
 	
 - 本段注意事项：
-	1. 将必要信息提供完整，比如Shape出错，需要将具体的Shape输出进行对比
-	2. 如果第一段的错误是单值描述，本段可以省略。例如A为空指针，B不存在，没必要在此处谢明期望A不为空，B应该存在
+  1. 将必要信息提供完整，比如Shape出错，需要将具体的Shape输出进行对比，并指明出错的维度
+  2. 如果第一段的错误是单值描述，本段可以省略。例如A为空指针，B不存在，没必要在此处写明期望A不为空，B应该存在等
 
 **第三段：修改建议（尽可能提供）**
 
 - 写明此处的错误可能是由什么导致的，应该如何修改
-	- 示例：`Suggested Fix:If your classifier expects one-hot encoding label,check your n_classes argument to the estimatorand/or the shape of your label.Otherwise, check the shape of your label.`
+  - 示例：`Suggested Fix: If your classifier expects one-hot encoding label,check your n_classes argument to the estimatorand/or the shape of your label.Otherwise, check the shape of your label.`
 
 - 本段注意事项：
-	- 提供修改建议适用于一些共性问题，例如
-		- startup_program没有执行
-		- 某个参数没有设置
+  - 可以写明修改建议的情况一般适用于一些共性问题，例如
+    - startup_program没有执行
+    - 某个重要参数没有设置
+    - 某个环境配置可能有问题
 
-## 1. 强制性规范条目
+## 2. 强制性规范条目
 
 PADDLE_ENFORCE_*与PADDLE_THROW的提示信息书写必须遵循以下条目：
 
@@ -78,18 +80,18 @@ PADDLE_ENFORCE(i != nullptr, "I must be set");
 **3. 必须指明错误类型（CI有监控）**
 
 - 当前声明了12种错误类型（具体见第三节中的详细示例）
-	- InvalidArgument：参数错误
-	- NotFound：目标未找到
-	- OutOfRange：越界错误
-	- AlreadyExists：目标已存在，目标重复
-	- ResourceExhausted：资源耗尽
-	- PreconditionNotMet：前提条件不满足
-	- PermissionDenied：操作不允许
-	- ExecutionTimeout：执行超时
-	- Unimplemented：功能未实现
-	- Unavailable：服务不可用
-	- Fatal：严重错误
-	- External：外部错误，第三方库错误
+  - InvalidArgument：参数错误
+  - NotFound：目标未找到
+  - OutOfRange：越界错误
+  - AlreadyExists：目标已存在，目标重复
+  - ResourceExhausted：资源耗尽
+  - PreconditionNotMet：前提条件不满足
+  - PermissionDenied：操作不允许
+  - ExecutionTimeout：执行超时
+  - Unimplemented：功能未实现
+  - Unavailable：服务不可用
+  - Fatal：严重错误
+  - External：外部错误，第三方库错误
 
 正确示例：
 ```
@@ -109,7 +111,8 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       y_dims.size(), y_dims, y_num_col_dims);
 ```
 
-**4. 不允许在提示中使用C++端开发人员定义的变量缩写**
+**4. 不允许在提示中使用C++端开发人员定义的变量缩写，应展开为完整英语单词**
+
 错误示例：
 ```
 PADDLE_ENFORCE(forward_pd != nullptr,
@@ -126,7 +129,7 @@ PADDLE_ENFORCE(context->HasInput("X"),
 
 ## 3. 报错信息规范示例库
 
-考虑到开发者对于前述标准理解存在差异，此处尽可能地提供各类错误提示的模板参考写法，请开发者在优化报错信息的时候，主动参考此处的规范示例。
+考虑到开发者对于前述标准理解存在差异，对于错误的归类也可能存在疑惑，所以此处尽可能地提供了各类错误的示例，以及相关提示的参考写法，请开发者在优化报错信息的时候，主动参考此处的规范示例。
 
 #### 1. InvaliArgument - 参数有误
 
@@ -135,124 +138,155 @@ PADDLE_ENFORCE(context->HasInput("X"),
 1.1 ShapeError
 
 ```
-PADDLE_ENFORCE_EQ(output_shape[unk_dim_idx] * capacity, -in_size,
-                    "ShapeError: The 'shape' in ReshapeOp is invalid. "
-                    "The input tensor X'size must be divisible by known "
-                    "capacity of 'shape'. "
-                    "But received X's shape = [%s], X's size = %d, "
-                    "'shape' is [%s], known "
-                    "capacity of 'shape' is %d.",
-                    in_dims, in_size, framework::make_ddim(shape),
-                    capacity);
+PADDLE_ENFORCE_EQ(
+    output_shape[unk_dim_idx] * capacity, -in_size,
+    platform::errors::InvalidArgument(
+        "The 'shape' attribute in ReshapeOp is invalid. "
+        "The input tensor X'size must be divisible by known "
+        "capacity of 'shape'. "
+        "But received X's shape = [%s], X's size = %d, "
+        "'shape' is [%s], known "
+        "capacity of 'shape' is %d.",
+        in_dims, in_size, framework::make_ddim(shape), capacity));
 ```
 
 1.2 参数为空（列表为空，空指针等）
 
 ```
-PADDLE_ENFORCE(!vars.empty(), "Var names cannot be empty");
+PADDLE_ENFORCE_NE(vars.empty(), true, platform::errors::InvalidArgument(
+                                          "Variable names are empty."));
 ```
 
 1.3 参数有误，与预期值不想等
 
 ```
-PADDLE_ENFORCE(batch_size > 0, "Illegal batch size: %d.", batch_size);
+PADDLE_ENFORCE_GT(batch_size, 0, platform::errors::InvalidArgument(
+                                    "Batch size %d is illegal.", batch_size));
 
-PADDLE_ENFORCE(
-          num,
-          "The number of ids can not be zero, you need padding "
-          "it in data generator; or if there is something wrong with "
-          "the data, please check if the data contains unresolvable "
-          "characters.\nplease check this error line: %s",
-          str);
+PADDLE_ENFORCE_NE(
+    num, 0,
+    platform::errors::InvalidArgument(
+        "The number of ids can not be zero, you need padding "
+        "it in data generator, or if there is something wrong with "
+        "the data, please check if the data contains unresolvable "
+        "characters.\nplease check this error line: %s.",
+        str));
 ```
 
 1.4 参数格式错误
 
 ```
 PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
-                    "Input tensor should have specified memory format");
+          platform::errors::InvalidArgument(
+              "Input tensor format is invalid. Input tensor should "
+              "have specified memory format."));
 ```
 
 1.5 参数未初始化
 
 ```
-PADDLE_ENFORCE(proto_->IsInitialized(),
-                   "Operator's Proto must be initialized in op info");
+PADDLE_ENFORCE_EQ(proto_->IsInitialized(), true,
+                  platform::errors::InvalidArgument(
+                      "Operator's Proto in op info is not initialized."));
+
+PADDLE_ENFORCE_EQ(
+    t->IsInitialized(), true,
+    platform::errors::InvalidArgument(
+        "The Tensor in the %s Op's Input Variable %s(%s) is "
+        "not initialized.",
+        Type(), name, ctx.Inputs(name).at(i)));
 ```
 
 1.6 参数类型错误
 
 ```
-PADDLE_ENFORCE(tmp == *data_type || *data_type == dafault_data_type,
-                       "The DataType of %s Op's duplicable Variable %s must be "
-                       "consistent. The current variable type is (%s), but the "
-                       "previous variable type is (%s).",
-                       Type(), name, DataTypeToString(tmp),
-                       DataTypeToString(*data_type));
-
 PADDLE_ENFORCE(
-      valid, "Tensor holds the wrong type, it holds %s, but desires to be %s",
-      DataTypeToString(type_), DataTypeToString(DataTypeTrait<T>::DataType()));
+    tmp == *data_type || *data_type == dafault_data_type,
+    platform::errors::InvalidArgument(
+        "The DataType of %s Op's duplicable Variable %s must be "
+        "consistent. The current variable type is (%s), but the "
+        "previous variable type is (%s).",
+        Type(), name, DataTypeToString(tmp),
+        DataTypeToString(*data_type)));
+
+PADDLE_ENFORCE_EQ(
+    valid, true,
+    platform::errors::InvalidArgument(
+        "Tensor holds the wrong type, it holds %s, but desires to be %s.",
+        DataTypeToString(type_),
+        DataTypeToString(DataTypeTrait<T>::DataType())));
 ```
 
 1.7 参数解析错误
 
 ```
-PADDLE_ENFORCE(success, "Fail to parse DataFeedDesc from string:\n%s",
-               data_feed_desc_str.c_str());
+PADDLE_ENFORCE_EQ(success, true,
+                  platform::errors::InvalidArgument(
+                      "Fail to parse DataFeedDesc from string: %s.",
+                      data_feed_desc_str.c_str()));
 ```
 
 1.8 LoD错误
 
 ```
-PADDLE_ENFORCE_GT(
-        lod_level, 0,
-        "Input(X) Tensor of SequencePoolOp does not contain LoD information.");
+PADDLE_ENFORCE_GT(lod_level, 0, platform::errors::InvalidArgument(
+                                    "Input(X) Tensor of SequencePoolOp "
+                                    "does not contain LoD information."));
 ```
 
 #### 2. NotFound - 未找到目标
 
 申请的实体找不到，要找的变量为空，输入输出不存在等
 
-- 和空指针区分开，招不到变量和变量没有被正确赋值，是两个层面的概念2.1 Op输入输出未找到
+- 和空指针区分开，找不到变量和变量没有被正确赋值，是两个层面的概念
+
+2.1 Op输入输出未找到
 
 ```
-PADDLE_ENFORCE_EQ(ctx->HasInput("X"), true,
-                   "Input(X) of MulOp should not be null.");
-PADDLE_ENFORCE_EQ(ctx->HasInput("Y"), true,
-                  "Input(Y) of MulOp should not be null.");
-PADDLE_ENFORCE_EQ(ctx->HasOutput("Out"), true,
-                  "Output(Out) of MulOp should not be null.");
+PADDLE_ENFORCE_EQ(
+    ctx->HasInput("X"), true,
+    platform::errors::NotFound("Input(X) of MulOp is not found."));
+PADDLE_ENFORCE_EQ(
+    ctx->HasInput("Y"), true,
+    platform::errors::NotFound("Input(Y) of MulOp is not found."));
+PADDLE_ENFORCE_EQ(
+    ctx->HasOutput("Out"), true,
+    platform::errors::NotFound("Output(Out) of MulOp is not found."));
 ```
 
 2.2 缺少节点
 
 ```
-PADDLE_ENFORCE_NOT_NULL(p, "subgraph has no node %s", name.c_str());
+PADDLE_ENFORCE_NOT_NULL(
+    p, platform::errors::NotFound("subgraph has no node %s.", name.c_str()));
 ```
 
 2.3 文件未找到
 
 ```
-PADDLE_ENFORCE(file_cnt > 0, "File list cannot be empty");
+PADDLE_ENFORCE_GT(file_cnt, 0,
+                  platform::errors::NotFound("Input file list is empty."));
 ```
 
 2.4 其他
 
 ```
-PADDLE_ENFORCE_NOT_NULL(var_desc, "%s is not found.", var_name);
+PADDLE_ENFORCE_NOT_NULL(
+    var_desc, platform::errors::NotFound("%s is not found.", var_name));
 
-PADDLE_ENFORCE(var, "No variable [%s] in the scope");
-
-PADDLE_ENFORCE_NOT_NULL(proto_, "Operator's Proto has not been registered");
+PADDLE_ENFORCE_NOT_NULL(
+    proto_,
+    platform::errors::NotFound("Operator's Proto has not been registered."));
 ```
 
 #### 3. OutOfRange - 越界错误
 
 ```
-PADDLE_ENFORCE_LT(i, N, "Array index out of bounds");
+PADDLE_ENFORCE_LT(
+    i, N, platform::errors::OutOfRange("Array index out of bounds."));
 
-PADDLE_ENFORCE(value > lower_bound_, "larger_than check fails.");
+PADDLE_ENFORCE_GT(value, lower_bound_,
+                  platform::errors::OutOfRange("Attribute GreaterThan check failed."));
 ```
 
 #### 4. AlreadyExists - 目标已存在 / 目标重复
@@ -260,19 +294,23 @@ PADDLE_ENFORCE(value > lower_bound_, "larger_than check fails.");
 查找的实体已存在，或者某些仅允许存在单个实例的个体，却找到了多个
 
 ```
-PADDLE_ENFORCE_EQ(attrs_.count(attr_name), 0, "%s already set in the graph",
-                      attr_name);
+PADDLE_ENFORCE_EQ(
+    attrs_.count(attr_name), 0,
+    platform::errors::AlreadyExists(
+        "The attribute %s has been set in the graph.", attr_name));
 
-PADDLE_ENFORCE(!Has(pass_type), "Pass %s has been registered", pass_type);
-
-PADDLE_ENFORCE(!names.count(name), "[%s] is duplicated", name);
+PADDLE_ENFORCE_NE(Has(pass_type), true, 
+    platform::errors::AlreadyExists(
+        "Pass %s has been registered.", pass_type));
 
 PADDLE_ENFORCE_LE(ins.size(), 1UL,
-                    "Operator %s's input %s should contain only one variable.",
-                    type_, name);
+    platfrom::errors::AlreadyExists(
+        "Operator %s's input %s should contain only one variable.", type_, name));
                     
-PADDLE_ENFORCE_EQ(fused_var_set.count(fused_var_name), 0,
-                      "The fused variable already existed.");
+PADDLE_ENFORCE_EQ(
+    fused_var_set.count(fused_var_name), 0,
+    platfrom::errors::AlreadyExists(
+         "The fused variable already exists."));
 ``` 
 
 #### 5. PermissionDenied - 操作不允许
