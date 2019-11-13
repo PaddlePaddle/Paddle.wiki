@@ -318,13 +318,14 @@ PADDLE_ENFORCE_EQ(
 当前操作不允许被执行。
 
 ```
-PADDLE_ENFORCE(a != b, "can't connect to the same nodes.");
+PADDLE_ENFORCE_NE(a, b, platform::errors::PermissionDenied(
+                            "Cannot connect the same node in the graph."));
 ```
 
 #### 6. ResourceExhausted - 资源耗尽
 
 ```
-PADDLE_THROW_BAD_ALLOC(
+PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
     "\n\nOut of memory error on GPU %d. "
     "Cannot allocate %s memory on GPU %d, "
     "available memory is only %s.\n\n"
@@ -332,9 +333,9 @@ PADDLE_THROW_BAD_ALLOC(
     "1. If yes, please stop them, or start PaddlePaddle on another GPU.\n"
     "2. If no, please decrease the batch size of your model.\n",
     place_.device, string::HumanReadableSize(size), place_.device,
-    string::HumanReadableSize(avail), place_.device);
+    string::HumanReadableSize(avail), place_.device));
 
-PADDLE_THROW_BAD_ALLOC(
+PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
      "\n\nOut of memory error on GPU %d. "
      "Cannot allocate %s memory on GPU %d, "
      "available memory is only %s.\n\n"
@@ -348,7 +349,7 @@ PADDLE_THROW_BAD_ALLOC(
      "`export FLAGS_fraction_of_gpu_memory_to_use=xxx`.\n\n",
      gpu_id_, string::HumanReadableSize(size), gpu_id_,
      string::HumanReadableSize(avail), gpu_id_,
-     FLAGS_fraction_of_gpu_memory_to_use);
+     FLAGS_fraction_of_gpu_memory_to_use));
 ```
 
 #### 7. PreconditionNotMet - 前提条件有误
@@ -356,28 +357,38 @@ PADDLE_THROW_BAD_ALLOC(
 当前执行的操作，需要一定的前提条件满足才能够执行
 
 ```
-PADDLE_ENFORCE(file_idx_ != nullptr,
-                 "should call SetFileListIndex before PickOneFile");
+PADDLE_ENFORCE_NOT_NULL(
+    mutex_for_pick_file_,
+    platform::errors::PreconditionNotMet(
+        "You should call SetFileListMutex before PickOneFile"));
 
 PADDLE_ENFORCE_NOT_NULL(
-      root_scope_, "root_scope should be set before creating thread scope");
+    root_scope_,
+    platform::errors::PreconditionNotMet(
+        "root_scope should be set before creating thread scope."));
 
-PADDLE_ENFORCE(fetched_var_it != fetched_vars.end(),
-                   "Cannot find fetched variable(%s).(Perhaps the main_program "
-                   "is not set to ParallelExecutor)",
-                   var_name);
+PADDLE_ENFORCE_NE(
+    fetched_var_it, fetched_vars->end(),
+    platform::errors::PreconditionNotMet(
+        "Cannot find fetched variable(%s). Perhaps the main_program "
+        "is not set to ParallelExecutor.",
+        var_name));
 
-PADDLE_ENFORCE(finish_start_, "Datafeed has not started running yet.");
+PADDLE_ENFORCE_EQ(finish_start_, true,
+                  platform::errors::PreconditionNotMet(
+                      "Datafeed has not started running yet."));
 
 PADDLE_ENFORCE_NE(framework::product(y_dims), 0,
-                      "Maybe the Input variable Y(%s) has not "
+                  platform::errors::PreconditionNotMet(
+                      "The Input variable Y(%s) has not "
                       "been initialized. You may need to confirm "
                       "if you put exe.run(startup_program) "
                       "after optimizer.minimize function.",
                       ctx->Inputs("Y").front());
 
 PADDLE_ENFORCE_NE(FLAGS_use_ngraph, true,
-                   "Please compile with NGRAPH first to use NGRAPH");
+                  platform::errors::PreconditionNotMet(
+                      "Please compile with NGRAPH first to use NGRAPH."));
 ```
 
 ####  8. ExecutionTimeout - 执行超时
@@ -388,18 +399,19 @@ PADDLE_ENFORCE_NE(FLAGS_use_ngraph, true,
 
 #### 9. Unimplemented - 功能尚未实现
 
-尚未实现或支持，但之后有可能会实现。
+尚未实现或支持，但之后有可能会实现
 
 ```
-PADDLE_THROW("TensorRT unsupported pooling type!");
-
 PADDLE_ENFORCE_NE(iter, operations_.end(),
-                  "Operation %s is not supported yet.", op_type);
+                  platform::errors::Unimplemented(
+                      "Operation %s is not supported yet.", op_type));
 
-PADDLE_ENFORCE_EQ(all_reduce_ops.size(), grads.size(),
-                      "The number of all_reduce OpHandle is not equal to the "
-                      "number of grads. Maybe some gradients are sparse type, "
-                      "it is not supported currently.");
+PADDLE_ENFORCE_EQ(
+    all_reduce_ops.size(), grads.size(),
+    platform::errors::Unimplemented(
+        "The number of all_reduce OpHandle is not equal to the "
+        "number of grads. Maybe some gradients are sparse type, "
+        "it is not supported currently."));
 ```
 
 #### 10. Unavailable - 服务不可用
@@ -409,25 +421,30 @@ PADDLE_ENFORCE_EQ(all_reduce_ops.size(), grads.size(),
 10.1 IO错误
 
 ```
-PADDLE_ENFORCE(file_descriptor != -1, "Can not open %s.", filename);
+PADDLE_ENFORCE_NE(file_descriptor, -1, platform::errors::Unavaliable(
+                                            "Cannot open file %s.", filename));
 
-PADDLE_ENFORCE(fin.good(), "Can not open %s.", filename);
+PADDLE_ENFORCE_EQ(fin.good(), true, platform::errors::Unavaliable(
+                                        "Cannot open file %s.", filename));
 
-PADDLE_ENFORCE(file.is_open(), "Can not open %s to add benchmark", path);
+PADDLE_ENFORCE_EQ(
+    file.is_open(), true,
+    platform::errors::Unavailable("Can not open %s to add benchmark.", path));
 ```
 
 #### 11. Fatal - 严重错误
 
 未预料到的，严重的错误，例如段错误。
 
-> 用于后期增加try-catch处理非预期的异常，开发者暂时不会用到。
+> 用于后期增加 try-catch 处理非预期的异常，开发者暂时不会用到。
 
 #### 12. External - 外部 / 第三方库错误
 
 ```
 PADDLE_ENFORCE_CUDA_SUCCESS(
-        cudaEventCreate(&event_, cudaEventDisableTiming),
-        "Create event failed in CUDADeviceContextAllocator");
+    cudaEventCreate(&event_, cudaEventDisableTiming),
+    platform::errors::External(
+        "Create event failed in CUDADeviceContextAllocator"));
 ```
 
 ## 附录
