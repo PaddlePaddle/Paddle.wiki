@@ -304,12 +304,12 @@ PADDLE_ENFORCE_NE(Has(pass_type), true,
         "Pass %s has been registered.", pass_type));
 
 PADDLE_ENFORCE_LE(ins.size(), 1UL,
-    platfrom::errors::AlreadyExists(
+    platform::errors::AlreadyExists(
         "Operator %s's input %s should contain only one variable.", type_, name));
                     
 PADDLE_ENFORCE_EQ(
     fused_var_set.count(fused_var_name), 0,
-    platfrom::errors::AlreadyExists(
+    platform::errors::AlreadyExists(
          "The fused variable already exists."));
 ``` 
 
