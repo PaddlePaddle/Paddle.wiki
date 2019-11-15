@@ -1,5 +1,12 @@
 # Paddle报错信息文案书写规范
 
+***
+
+[**Paddle Error Message Writing Specification (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification-(English-Verison))
+
+***
+
+
 > 规范概要：
 > 
 > - 第1节，报错文案书写模板，属于推荐参考的形式，根据情景不同，如果有简洁并且更易于用户理解的写法，可以灵活使用
