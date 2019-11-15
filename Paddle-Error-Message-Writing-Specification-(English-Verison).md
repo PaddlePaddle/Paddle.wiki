@@ -1,106 +1,106 @@
-# Paddle报错信息文案书写规范
+# Paddle Error Message Writing Specification
 
-> 规范概要：
+> Specification summary：
 > 
-> - 第1节，报错文案书写模板，属于推荐参考的形式，根据情景不同，如果有简洁并且更易于用户理解的写法，可以灵活使用
-> - 第2节，强制性规范条目，为必须遵守的报错信息书写规则，前三条已加入CI监控
-> - 第3节，报错信息规范示例库，是从Paddle中抽取的一些已有的PADDLE_ENFORCE，将其改写为合规的示例，便于参考
-> - 附录，后续对规范完善时，首先在附录中阐明依据以及要修改的内容，作为备案，再对规范的正文内容进行修改
+> - Section 1, the error document writing template, is a form of recommendation reference, depending on the situation, if you have a simple and more user-friendly way of writing, you can use it flexibly.
+> - Section 2, mandatory specification entries, write rules for error messages that must be observed, the first three have been added to CI monitoring
+> - Section 3, the error information specification sample library, is some existing PADDLE_ENFORCE extracted from Paddle, rewrite it as valid examples, easy to refer to
+> - Appendix, when the specification is perfected in the follow-up, firstly clarify the basis and the content to be modified in the appendix, as the filing, then modify the content of the specification.
 > 
-> 补充说明：
+> Additional instructions:
 > 
-> 1. 规范在执行过程中，可能会发现现有规范未考虑到的方面，需要在实施过程中不断补充与完善，也请大家积极反馈意见
-> 2. 当前版本的规范中有12种错误类型，如果发现未能覆盖的错误类型，可以申请补充
-> 3. 报错信息规范示例库，示例越丰富，越有参考价值，非常鼓励大家补充新的示例
-> 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(陈威行) approve
+> 1. During the implementation process, the specifications may find aspects that are not considered by the existing specifications, and need to be supplemented and improved in the implementation process. Please also give positive feedback.
+> 2. There are 12 types of errors in the current version of the specification. If you find a type of error that cannot be covered, you can apply for a supplement.
+> 3. The error information specification sample library, the richer the examples, the more reference value, I encourage you to add new examples.
+> 4. The specification matching situation is more complicated, and the writing method that conforms to the specification may be matched to be non-compliant. At that time, please look for chenwhql (Chen Weihang).
 
-## 1. 报错文案书写模板
+## 1. Error message writing template
 
-PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
+The prompt information of PADDLE_ENFORCE_* and PADDLE_THROW is recommended to be written according to the following structure:
 
-> 注：文案的关键是要将错误描述清楚，模板仅供参考
+> 注：Note: The key to the error message is to describe the error clearly. The template is for reference only.
 
-#### 三段式报错文案书写（错误 - 预期 - 建议）
+#### Three-stage error document writing (error - expected - suggestion)
 
-**第一段：指明错误（必写）**
+**The first paragraph: indicate the error (must write)**
 
-- 直接陈述错误：
-  - 推荐的描述：
-    - A出错，B没有初始化，C不存在，D的值不正确，E不匹配等
-      - 示例：`Mismatched label shape.`
-  - 不推荐的描述：A应该怎么样，B不应该怎么样
-    - 出错了，首先直接告诉用户出错即可
-    - 除非必要，不建议以应该/不应该的语气指出错误
-    - 应该或者不应该如何，属于第二段的阐述期望结果的内容
+- Direct statement error:
+  - Recommended description:
+    - A is error, B is not initialized, C does not exist, D value is incorrect, E does not match, etc.
+      - example: `Mismatched label shape.`
+  - Deprecated description: What should A be, B should not be how
+    - Something went wrong, first tell the user directly the error
+    - Unless necessary, it is not recommended to point out the error in a tone that should/should not be
+    - What should or should not be, the content of the second paragraph that explains the desired outcome
 		
-- 本段注意事项：
-  1. 属性变量要指明错误的主体，例如Op输入输出要写明是哪个Op的输入输出错误，区分前反向Op
-  2. 指明错误是告诉用户一个事实，一般不允许出现magic number（意义不明的数字），用英语句子陈述即可
+- Note in this paragraph:
+  1. The attribute variable should indicate the wrong body. For example, the Op input and output should indicate which Op input and output error is wrong, and distinguish the front reverse Op.
+  2. Specifying the error is telling the user a fact. Generally, the magic number (a number with unknown meaning) is not allowed to be expressed in English sentences.
 
-**第二段：期望值与实际值对比（尽可能提供）**
+**Second paragraph: Comparison of expected and actual values (provided as much as possible)**
 
-- 写明此处期望的输入是什么，而实际的输入是什么
-  - 示例：`Expected labels dimension=1. Received 4.`
+- Write out what the input is expected here, and what the actual input is.
+  - example: `Expected labels dimension=1. Received 4.`
 	
-- 本段注意事项：
-  1. 将必要信息提供完整，比如Shape出错，需要将具体的Shape输出进行对比，并指明出错的维度
-  2. 如果第一段的错误是单值描述，本段可以省略。例如A为空指针，B不存在，没必要在此处写明期望A不为空，B应该存在等
+- Note in this paragraph:
+  1. Provide the necessary information to complete, such as Shape error, need to compare the specific Shape output, and indicate the dimension of the error
+  2. This paragraph can be omitted if the error in the first paragraph is a single value description. For example, A is a null pointer, B does not exist, there is no need to indicate here that expectation A is not empty, B should exist, etc.
 
-**第三段：修改建议（尽可能提供）**
+**Third paragraphs: Suggestions for revision (as far as possible)**
 
-- 写明此处的错误可能是由什么导致的，应该如何修改
-  - 示例：`Suggested Fix: If your classifier expects one-hot encoding label,check your n_classes argument to the estimatorand/or the shape of your label.Otherwise, check the shape of your label.`
+- Explain what caused the error here and how it should be modified
+  - example: `Suggested Fix: If your classifier expects one-hot encoding label,check your n_classes argument to the estimatorand/or the shape of your label.Otherwise, check the shape of your label.`
 
-- 本段注意事项：
-  - 可以写明修改建议的情况一般适用于一些共性问题，例如
-    - startup_program没有执行
-    - 某个重要参数没有设置
-    - 某个环境配置可能有问题
+- Note in this paragraph:
+  - It can be written that the modification proposal is generally applicable to some common problems, such as
+    - Startup_program is not executed
+    - An important parameter is not set
+    - There may be a problem with an environment configuration
 
-## 2. 强制性规范条目
+## 2. Mandatory specification entries
 
-PADDLE_ENFORCE_*与PADDLE_THROW的提示信息书写必须遵循以下条目：
+The PADDLE_ENFORCE_* and PADDLE_THROW tips must be written in the following entries:
 
-**1. 不允许省略或为空字符串（CI有监控）**
+**1. Omitted or empty strings are not allowed (CI has monitoring)**
 
-- 错误示例：
+- The error examples:
 ```
 PADDLE_ENFORCE(ctx->HasInput("X"));
 
 PADDLE_ENFORCE(ctx->HasInput("X"), "");
 ```
 
-**2. 不允许提示过短，至少长于20个字符（CI有监控）**
+**2. Do not allow prompts to be too short, at least 20 characters longer (CI has monitoring)**
 
-- 错误示例：
+- The error examples:
 ```
 PADDLE_ENFORCE(i != nullptr, "I must be set");
 ```
 
-**3. 必须指明错误类型（CI有监控）**
+**3. Must indicate the type of error (CI has monitoring)**
 
-- 当前声明了12种错误类型（具体见第三节中的详细示例）
-  - InvalidArgument：参数错误
-  - NotFound：目标未找到
-  - OutOfRange：越界错误
-  - AlreadyExists：目标已存在，目标重复
-  - ResourceExhausted：资源耗尽
-  - PreconditionNotMet：前提条件不满足
-  - PermissionDenied：操作不允许
-  - ExecutionTimeout：执行超时
-  - Unimplemented：功能未实现
-  - Unavailable：服务不可用
-  - Fatal：严重错误
-  - External：外部错误，第三方库错误
+- There are currently 12 types of errors declared (see the detailed example in Section 3 for details).
+  - InvalidArgument
+  - NotFound
+  - OutOfRange
+  - AlreadyExists
+  - ResourceExhausted
+  - PreconditionNotMet
+  - PermissionDenied
+  - ExecutionTimeout
+  - Unimplemented
+  - Unavailable
+  - Fatal
+  - External
 
-> 用法概要：
-> 在整个错误提示字符串（包含变长参数列表）的外面包裹`platform::errors::ErrorType()`
+> Usage summary:
+> Wrap `platform::errors::ErrorType() outside the entire error prompt string (containing a list of variable length parameters)
 > 
-> 简要示例（注意后面括号的位置）：
-> - 旧: `PADDLE_ENFORCE(true, "example: %s", str);`
-> - 新: `PADDLE_ENFORCE(true, platform::errors::InvalidArgument("example: %s", str));`
+> A brief example (note the position of the parentheses):
+> - Old: `PADDLE_ENFORCE(true, "example: %s", str);`
+> - New: `PADDLE_ENFORCE(true, platform::errors::InvalidArgument("example: %s", str));`
 
-正确示例：
+The correct example:
 ```
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       platfrom::errors::ArgumentInvalid("The input tensor Y's dimensions of MulOp "
@@ -109,7 +109,7 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       y_dims.size(), y_dims, y_num_col_dims));
 ```
 
-错误示例：
+The error examples:
 ```
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       "The input tensor Y's dimensions of MulOp "
@@ -118,29 +118,29 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       y_dims.size(), y_dims, y_num_col_dims);
 ```
 
-**4. 不允许在提示中使用C++端开发人员定义的变量缩写，应展开为完整英语单词**
+**4. Variable abbreviations defined by C++ developers are not allowed in prompts and should be expanded into full English words.**
 
-错误示例：
+The error examples:
 ```
 PADDLE_ENFORCE(forward_pd != nullptr,
                "Fail to find eltwise_fwd_pd in device context");
 ```
 
-**5. 确保提示不存在语法错误**
+**5. Make sure there are no syntax errors in the prompt**
 
-错误示例：
+The error examples:
 ```
 PADDLE_ENFORCE(context->HasInput("X"),
                "ArrayToLoDTensorOp must has input X."); //must has?
 ```
 
-## 3. 报错信息规范示例库
+## 3. Error message valid sample library
 
-考虑到开发者对于前述标准理解存在差异，对于错误的归类也可能存在疑惑，所以此处尽可能地提供了各类错误的示例，以及相关提示的参考写法，请开发者在优化报错信息的时候，主动参考此处的规范示例。
+Considering that developers have different understandings of the aforementioned standards, there may be doubts about the wrong classification. Therefore, as far as possible, examples of various types of errors are provided, as well as reference writing methods for related prompts. Developers are encouraged to optimize the error information. At this time, take the initiative to refer to the specification example here.
 
-#### 1. InvaliArgument - 参数有误
+#### 1. InvaliArgument
 
-用户传入了非法的参数，包含各种参数类型错误，应该是最为普遍的错误类型
+The user passed in an illegal parameter, including various parameter type errors, which should be the most common type of error.
 
 1.1 ShapeError
 
@@ -157,14 +157,14 @@ PADDLE_ENFORCE_EQ(
         in_dims, in_size, framework::make_ddim(shape), capacity));
 ```
 
-1.2 参数为空（列表为空，空指针等）
+1.2 The parameter is empty (list is empty, null pointer, etc.)
 
 ```
 PADDLE_ENFORCE_NE(vars.empty(), true, platform::errors::InvalidArgument(
                                           "Variable names are empty."));
 ```
 
-1.3 参数有误，与预期值不想等
+1.3 The parameter is incorrect and is not equal to the expected value.
 
 ```
 PADDLE_ENFORCE_GT(batch_size, 0, platform::errors::InvalidArgument(
@@ -180,7 +180,7 @@ PADDLE_ENFORCE_NE(
         str));
 ```
 
-1.4 参数格式错误
+1.4 Incorrect parameter format
 
 ```
 PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
@@ -189,7 +189,7 @@ PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
               "have specified memory format."));
 ```
 
-1.5 参数未初始化
+1.5 Parameter not initialized
 
 ```
 PADDLE_ENFORCE_EQ(proto_->IsInitialized(), true,
@@ -204,7 +204,7 @@ PADDLE_ENFORCE_EQ(
         Type(), name, ctx.Inputs(name).at(i)));
 ```
 
-1.6 参数类型错误
+1.6 Incorrect parameter type
 
 ```
 PADDLE_ENFORCE(
@@ -224,7 +224,7 @@ PADDLE_ENFORCE_EQ(
         DataTypeToString(DataTypeTrait<T>::DataType())));
 ```
 
-1.7 参数解析错误
+1.7 Parameter parsing error
 
 ```
 PADDLE_ENFORCE_EQ(success, true,
@@ -233,7 +233,7 @@ PADDLE_ENFORCE_EQ(success, true,
                       data_feed_desc_str.c_str()));
 ```
 
-1.8 LoD错误
+1.8 LoD error
 
 ```
 PADDLE_ENFORCE_GT(lod_level, 0, platform::errors::InvalidArgument(
@@ -241,13 +241,13 @@ PADDLE_ENFORCE_GT(lod_level, 0, platform::errors::InvalidArgument(
                                     "does not contain LoD information."));
 ```
 
-#### 2. NotFound - 未找到目标
+#### 2. NotFound
 
-申请的实体找不到，要找的变量为空，输入输出不存在等
+The entity of the application cannot be found, the variable to be found is empty, the input and output do not exist, etc.
 
-- 和空指针区分开，找不到变量和变量没有被正确赋值，是两个层面的概念
+- Separated from null pointers, variables not found and variables not correctly assigned, are two levels of concept
 
-2.1 Op输入输出未找到
+2.1 Op input and output not found
 
 ```
 PADDLE_ENFORCE_EQ(
@@ -261,21 +261,21 @@ PADDLE_ENFORCE_EQ(
     platform::errors::NotFound("Output(Out) of MulOp is not found."));
 ```
 
-2.2 缺少节点
+2.2 Missing node
 
 ```
 PADDLE_ENFORCE_NOT_NULL(
     p, platform::errors::NotFound("subgraph has no node %s.", name.c_str()));
 ```
 
-2.3 文件未找到
+2.3 file not found
 
 ```
 PADDLE_ENFORCE_GT(file_cnt, 0,
                   platform::errors::NotFound("Input file list is empty."));
 ```
 
-2.4 其他
+2.4 other
 
 ```
 PADDLE_ENFORCE_NOT_NULL(
@@ -286,7 +286,7 @@ PADDLE_ENFORCE_NOT_NULL(
     platform::errors::NotFound("Operator's Proto has not been registered."));
 ```
 
-#### 3. OutOfRange - 越界错误
+#### 3. OutOfRange
 
 ```
 PADDLE_ENFORCE_LT(
@@ -296,9 +296,9 @@ PADDLE_ENFORCE_GT(value, lower_bound_,
                   platform::errors::OutOfRange("Attribute GreaterThan check failed."));
 ```
 
-#### 4. AlreadyExists - 目标已存在 / 目标重复
+#### 4. AlreadyExists
 
-查找的实体已存在，或者某些仅允许存在单个实例的个体，却找到了多个
+The entity being found already exists, or some individuals that only allow a single instance are found, but multiple
 
 ```
 PADDLE_ENFORCE_EQ(
@@ -320,16 +320,16 @@ PADDLE_ENFORCE_EQ(
          "The fused variable already exists."));
 ``` 
 
-#### 5. PermissionDenied - 操作不允许
+#### 5. PermissionDenied
 
-当前操作不允许被执行。
+The current operation is not allowed to be executed.
 
 ```
 PADDLE_ENFORCE_NE(a, b, platform::errors::PermissionDenied(
                             "Cannot connect the same node in the graph."));
 ```
 
-#### 6. ResourceExhausted - 资源耗尽
+#### 6. ResourceExhausted
 
 ```
 PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
@@ -359,9 +359,9 @@ PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
      FLAGS_fraction_of_gpu_memory_to_use));
 ```
 
-#### 7. PreconditionNotMet - 前提条件有误
+#### 7. PreconditionNotMet
 
-当前执行的操作，需要一定的前提条件满足才能够执行
+The currently executed operation requires certain prerequisites to be met before it can be executed.
 
 ```
 PADDLE_ENFORCE_NOT_NULL(
@@ -398,15 +398,15 @@ PADDLE_ENFORCE_NE(FLAGS_use_ngraph, true,
                       "Please compile with NGRAPH first to use NGRAPH."));
 ```
 
-####  8. ExecutionTimeout - 执行超时
+####  8. ExecutionTimeout
 
-执行响应时间过长，或者通信超时。
+The execution response time is too long, or the communication timed out.
 
-> 示例暂时未找到，有待后续添加。
+> The sample is not found yet and is pending addition.
 
-#### 9. Unimplemented - 功能尚未实现
+#### 9. Unimplemented
 
-尚未实现或支持，但之后有可能会实现
+Not yet implemented or supported, but may be implemented later
 
 ```
 PADDLE_ENFORCE_NE(iter, operations_.end(),
@@ -421,11 +421,11 @@ PADDLE_ENFORCE_EQ(
         "it is not supported currently."));
 ```
 
-#### 10. Unavailable - 服务不可用
+#### 10. Unavailable
 
-当前服务不可用，或当前操作不能执行。
+The current service is not available or the current operation cannot be performed.
 
-10.1 IO错误
+10.1 IO error
 
 ```
 PADDLE_ENFORCE_NE(file_descriptor, -1, platform::errors::Unavaliable(
@@ -439,13 +439,13 @@ PADDLE_ENFORCE_EQ(
     platform::errors::Unavailable("Can not open %s to add benchmark.", path));
 ```
 
-#### 11. Fatal - 严重错误
+#### 11. Fatal
 
-未预料到的，严重的错误，例如段错误。
+Unexpected, serious errors, such as segmentation errors.
 
-> 用于后期增加 try-catch 处理非预期的异常，开发者暂时不会用到。
+> Used to add try-catch to handle unexpected exceptions, which developers won't use for the time being.
 
-#### 12. External - 外部 / 第三方库错误
+#### 12. External 
 
 ```
 PADDLE_ENFORCE_CUDA_SUCCESS(
@@ -454,41 +454,41 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
         "Create event failed in CUDADeviceContextAllocator"));
 ```
 
-## 附录
+## Appendix
 
-用于备案规范的更新内容
+Updates for the filing specification
 
-### 错误类型新增方法
+### Error type new method
 
-以错误类型`UNKNOWN`为例介绍：
+Take the error type `UNKNOWN` as an example:
 
-第一步：在paddle/fluid/platform/error_codes.proto中添加新增的错误代码
+Step 1: Add a new error code in paddle/fluid/platform/error_codes.proto
 ```
 UNKNOWN = 13;
 ```
-第二步： 在paddle/fluid/platform/s.h中注册新增的错误类型
+Step 2: Register the new error type in paddle/fluid/platform/s.h
 ```
 REGISTER_ERROR(Unknown, UNKNOWN)
 ```
-第三步：在paddle/fluid/platform/errors.cc中添加新增的错误字符串
+Step 3: Add a new error string to paddle/fluid/platform/errors.cc
 ```
-case paddle::platform::error::UNKNOWN:
-      return "UnknownError";
-      break;
+Case paddle::platform::error::UNKNOWN:
+       Return "UnknownError";
+       Break;
 ```
-第四步：在代码中使用
+Step 4: Use in the code
 ```
 PADDLE_ENFORCE_EQ(flag, true, platform::errors::Unknown("example"));
 ```
 
-### 错误类型扩展记录
+### Error type extension record
 
-如果现有的12种错误类型无法覆盖实际场景中遇到的错误，可以申请新增错误类型，在此处阐明
+If the existing 12 error types cannot cover the errors encountered in the actual scene, you can apply for a new error type, which is clarified here.
 
-- 新增错误类型名
-- 新增错误类型应用场景描述
-- 新增错误类型PADDLE_ENFORCE示例（不少于3个）
+- Added error type name
+- Added error type application scenario description
+- Added error type PADDLE_ENFORCE example (not less than 3)
 
-### 其他更新记录
+### Other update records
 
-备案其他方面规则的更新记录
+Record the update record of other aspects of the rules
