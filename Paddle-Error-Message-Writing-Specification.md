@@ -164,7 +164,7 @@ PADDLE_ENFORCE_NE(vars.empty(), true, platform::errors::InvalidArgument(
                                           "Variable names are empty."));
 ```
 
-1.3 参数有误，与预期值不想等
+1.3 参数有误，与预期值不相等
 
 ```
 PADDLE_ENFORCE_GT(batch_size, 0, platform::errors::InvalidArgument(
