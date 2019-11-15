@@ -464,6 +464,16 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
 
 Updates for the filing specification
 
+### Recent Paddle error message optimization changes
+
+Original Paddle error message example:
+
+![Original Paddle error message example](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/error-orig.png)
+
+Example of Paddle error message after optimization:
+
+![Example of Paddle error message after optimization](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/error-new.png)
+
 ### Error type new method
 
 Take the error type `UNKNOWN` as an example:
