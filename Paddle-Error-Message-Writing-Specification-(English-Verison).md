@@ -1,5 +1,11 @@
 # Paddle Error Message Writing Specification
 
+***
+
+[**Paddle报错信息文案书写规范 (中文版)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification-(English-Verison))
+
+***
+
 > Specification summary：
 > 
 > - Section 1, the error document writing template, is a form of recommendation reference, depending on the situation, if you have a simple and more user-friendly way of writing, you can use it flexibly.
