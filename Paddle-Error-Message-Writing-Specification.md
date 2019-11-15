@@ -93,6 +93,13 @@ PADDLE_ENFORCE(i != nullptr, "I must be set");
   - Fatal：严重错误
   - External：外部错误，第三方库错误
 
+> 用法概要：
+> 在整个错误提示字符串（包含变长参数列表）的外面包裹`platform::errors::ErrorType()`
+> 
+> 简要示例（注意后面括号的位置）：
+> - 旧: `PADDLE_ENFORCE(true, "example: %s", str);`
+> - 新: `PADDLE_ENFORCE(true, platform::errors::InvalidArgument("example: %s", str));`
+
 正确示例：
 ```
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
