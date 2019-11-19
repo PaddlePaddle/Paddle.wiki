@@ -110,7 +110,7 @@ PADDLE_ENFORCE(i != nullptr, "I must be set");
 正确示例：
 ```
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
-                      platfrom::errors::ArgumentInvalid("The input tensor Y's dimensions of MulOp "
+                      platfrom::errors::InvalidArgument("The input tensor Y's dimensions of MulOp "
                       "should be larger than y_num_col_dims. But received Y's "
                       "dimensions = %d, Y's shape = [%s], y_num_col_dims = %d.",
                       y_dims.size(), y_dims, y_num_col_dims));
