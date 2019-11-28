@@ -30,3 +30,21 @@
 * 设置`FLAGS_enable_unused_var_check`控制该检查的开启和关闭，目前只在PR_CI_Coverage中开启，因为该CI运行的单测较全。
 
 ## 未通过检查的修改建议
+目前已在PR_CI_Coverage中开启检查，存量问题OP已经修复或加入白名单。
+若新增OP或修改OP导致该检查不过，build_log中会出现类似如下记录：
+
+```Error Message Summary:```
+```----------------------```
+```PermissionDeniedError: Unused input variables check failed: Operator op_with_unused_var has input(s) not uesed: X, please make sure it(them) is(are) needed. If not, remove it(them) from inputs; if yes, register NoNeedBufferVars or add the operator to white list in unused_var_check.h.```
+  ```[Hint: Expected unsed_input_var_names.size() == 0, but received unsed_input_var_names.size():1 != 0:0.] at (/Paddle/Paddle/paddle/fluid/framework/unused_var_check.cc:82)```
+出现问题的原因可以分为三种情况，相应解决方法如下：
+
+该input的dims和tensor在任意情况下都不需要参与计算。
+解决方法：从OpMaker中删除该input。
+该input的dims需要在InferShape或计算时使用，而tensor不需要参与计算。
+解决方法：可以注册NoNeedBufferVarsInference。
+该input的tensor在某些条件下需要参与计算（在if语句中/或CUDA与CPU计算逻辑不同）。
+解决方法：可以加入unused_var_check.cc文件中的白名单。
+白名单的修改需要approval（请联系@秋良、@锦乐、@骆涛）。
+
+若遇到其他问题，请联系@秋良。
