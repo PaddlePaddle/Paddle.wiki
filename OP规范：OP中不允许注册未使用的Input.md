@@ -47,6 +47,6 @@
   * 解决方法：可以注册NoNeedBufferVarsInference。
 * 该input的tensor在某些条件下需要参与计算（在if语句中/或CUDA与CPU计算逻辑不同）。
   * 解决方法：可以加入unused_var_check.cc文件中的白名单。
-  * 白名单的修改需要approval（请联系@秋良、@锦乐、@骆涛）。
+  * 白名单的修改需要approval（CI中会提示相应审批人）。
 
-若遇到其他问题，请联系@秋良。
+若遇到其他问题，请联系 @zhiqiu。
