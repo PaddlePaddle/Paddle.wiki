@@ -49,4 +49,4 @@
   * 解决方法：可以加入unused_var_check.cc文件中的白名单。
   * 白名单的修改需要approval（CI中会提示相应审批人）。
 
-若遇到其他问题，请联系 @zhiqiu。
+若遇到其他问题，请联系 @[zhiqiu](https://github.com/zhiqiu)。
