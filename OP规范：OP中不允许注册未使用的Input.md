@@ -33,10 +33,11 @@
 目前已在PR_CI_Coverage中开启检查，存量问题OP已经修复或加入白名单。
 若新增OP或修改OP导致该检查不过，build_log中会出现类似如下记录：
 
-```Error Message Summary:```
-```----------------------```
-```PermissionDeniedError: Unused input variables check failed: Operator op_with_unused_var has input(s) not uesed: X, please make sure it(them) is(are) needed. If not, remove it(them) from inputs; if yes, register NoNeedBufferVars or add the operator to white list in unused_var_check.h.```
-  ```[Hint: Expected unsed_input_var_names.size() == 0, but received unsed_input_var_names.size():1 != 0:0.] at (/Paddle/Paddle/paddle/fluid/framework/unused_var_check.cc:82)```
+> Error Message Summary:
+> ----------------------
+> PermissionDeniedError: Unused input variables check failed: Operator op_with_unused_var has input(s) not uesed: X, please make sure it(them) is(are) needed. If not, remove it(them) from inputs; if yes, register NoNeedBufferVars or add the operator to white list in unused_var_check.h.
+>   [Hint: Expected unsed_input_var_names.size() == 0, but received unsed_input_var_names.size():1 != 0:0.] at (/Paddle/Paddle/paddle/fluid/framework/unused_var_check.cc:82)
+
 出现问题的原因可以分为三种情况，相应解决方法如下：
 
 该input的dims和tensor在任意情况下都不需要参与计算。
