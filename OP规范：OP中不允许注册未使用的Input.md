@@ -27,10 +27,11 @@
   * 跳过使用`mkldnn`的OP，因为`mkldnn`使用特殊的内存复用方法且运行在CPU，不影响显存。
   * 跳过注册过`NoNeedBufferVarsInference`的input，因为这些input不占用显存。
   * 跳过未初始化tensor的input，因为这些input不占用显存。
-* 设置`FLAGS_enable_unused_var_check`控制该检查的开启和关闭，目前只在PR_CI_Coverage中开启，因为该CI运行的单测较全。
+* 设置`FLAGS_enable_unused_var_check`控制该检查的开启和关闭，目前只在`PR_CI_Coverage`中开启，因为该CI运行的单测较全。
+* 设置一个白名单，记录部分存量问题OP，白名单详见[unused_var_check.cc](https://github.com/PaddlePaddle/Paddle/tree/develop/paddle/fluid/framework/unused_var_check.cc)。
 
 ## 未通过检查的修改建议
-目前已在PR_CI_Coverage中开启检查，存量问题OP已经修复或加入白名单。
+目前已在`PR_CI_Coverage`中开启本规范的检查，存量问题OP已经修复或加入白名单。
 若新增OP或修改OP导致该检查不过，build_log中会出现类似如下记录：
 
 > Error Message Summary:
@@ -40,12 +41,12 @@
 
 出现问题的原因可以分为三种情况，相应解决方法如下：
 
-该input的dims和tensor在任意情况下都不需要参与计算。
-解决方法：从OpMaker中删除该input。
-该input的dims需要在InferShape或计算时使用，而tensor不需要参与计算。
-解决方法：可以注册NoNeedBufferVarsInference。
-该input的tensor在某些条件下需要参与计算（在if语句中/或CUDA与CPU计算逻辑不同）。
-解决方法：可以加入unused_var_check.cc文件中的白名单。
-白名单的修改需要approval（请联系@秋良、@锦乐、@骆涛）。
+* 该input的dims和tensor在任意情况下都不需要参与计算。
+  * 解决方法：从OpMaker中删除该input。
+* 该input的dims需要在InferShape或计算时使用，而tensor不需要参与计算。
+  * 解决方法：可以注册NoNeedBufferVarsInference。
+* 该input的tensor在某些条件下需要参与计算（在if语句中/或CUDA与CPU计算逻辑不同）。
+  * 解决方法：可以加入unused_var_check.cc文件中的白名单。
+  * 白名单的修改需要approval（请联系@秋良、@锦乐、@骆涛）。
 
 若遇到其他问题，请联系@秋良。
