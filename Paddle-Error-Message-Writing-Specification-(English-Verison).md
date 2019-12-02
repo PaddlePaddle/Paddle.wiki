@@ -124,6 +124,8 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       y_dims.size(), y_dims, y_num_col_dims);
 ```
 
+> Note: PADDLE_ENFORCE under __CUDA_ARCH__ does not yet support the declaration error type. If you encounter it, you can find the approver approve
+
 **4. Variable abbreviations defined by C++ developers are not allowed in prompts and should be expanded into full English words.**
 
 The error examples:
