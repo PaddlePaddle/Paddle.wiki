@@ -125,6 +125,9 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       y_dims.size(), y_dims, y_num_col_dims);
 ```
 
+> 注意：__CUDA_ARCH__下的PADDLE_ENFORCE尚不支持声明错误类型，如果遇到，找审核人员approve即可
+
+
 **4. 不允许在提示中使用C++端开发人员定义的变量缩写，应展开为完整英语单词**
 
 错误示例：
