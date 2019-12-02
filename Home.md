@@ -14,6 +14,7 @@ Welcome to PaddlePaddle wiki!
 * [Webpage Deploy](https://github.com/PaddlePaddle/Paddle/wiki/Homepage-and-other-documents-deploy)
 
 ## Fluid
+* [Operator Development Manual](operator_development_manual/Index.md)
 * [fluid design doc summary](https://github.com/PaddlePaddle/Paddle/wiki/fluid-design-doc-summary)
 * [How to Add Operators for new Library or Device](https://github.com/PaddlePaddle/Paddle/wiki/How-to-Add-Operators-for-new-Library-or-Device)
 
