@@ -10,7 +10,7 @@
 > 规范概要：
 > 
 > - 第1节，报错文案书写模板，属于推荐参考的形式，根据情景不同，如果有简洁并且更易于用户理解的写法，可以灵活使用
-> - 第2节，强制性规范条目，为必须遵守的报错信息书写规则，前三条已加入CI监控
+> - 第2节，强制性规范条目，为必须遵守的报错信息书写规则，前四条已加入CI监控
 > - 第3节，报错信息规范示例库，是从Paddle中抽取的一些已有的PADDLE_ENFORCE，将其改写为合规的示例，便于参考
 > - 附录，后续对规范完善时，首先在附录中阐明依据以及要修改的内容，作为备案，再对规范的正文内容进行修改
 > 
@@ -68,7 +68,11 @@ PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
 
 PADDLE_ENFORCE_*与PADDLE_THROW的提示信息书写必须遵循以下条目：
 
-**1. 不允许省略或为空字符串（CI有监控）**
+**1. 原则上不允许使用`PADDLE_ENFORCE`表达式（CI有监控）**
+
+详细内容请参考[PADDLE_ENFORCE 改写规范](https://github.com/PaddlePaddle/Paddle/wiki/PADDLE_ENFORCE-Rewriting-Specification)
+
+**2. 不允许省略或为空字符串（CI有监控）**
 
 - 错误示例：
 ```
@@ -77,14 +81,14 @@ PADDLE_ENFORCE(ctx->HasInput("X"));
 PADDLE_ENFORCE(ctx->HasInput("X"), "");
 ```
 
-**2. 不允许提示过短，至少长于20个字符（CI有监控）**
+**3. 不允许提示过短，至少长于20个字符（CI有监控）**
 
 - 错误示例：
 ```
 PADDLE_ENFORCE(i != nullptr, "I must be set");
 ```
 
-**3. 必须指明错误类型（CI有监控）**
+**4. 必须指明错误类型（CI有监控）**
 
 - 当前声明了12种错误类型（具体见第三节中的详细示例）
   - InvalidArgument：参数错误
