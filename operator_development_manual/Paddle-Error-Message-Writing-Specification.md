@@ -75,7 +75,7 @@ PADDLE_ENFORCE_*与PADDLE_THROW的提示信息书写必须遵循以下条目：
 **2. 不允许省略或为空字符串（CI有监控）**
 
 - 错误示例：
-```
+```C
 PADDLE_ENFORCE(ctx->HasInput("X"));
 
 PADDLE_ENFORCE(ctx->HasInput("X"), "");
@@ -84,7 +84,7 @@ PADDLE_ENFORCE(ctx->HasInput("X"), "");
 **3. 不允许提示过短，至少长于20个字符（CI有监控）**
 
 - 错误示例：
-```
+```C
 PADDLE_ENFORCE(i != nullptr, "I must be set");
 ```
 
@@ -112,7 +112,7 @@ PADDLE_ENFORCE(i != nullptr, "I must be set");
 > - 新: `PADDLE_ENFORCE(true, platform::errors::InvalidArgument("example: %s", str));`
 
 正确示例：
-```
+```C
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       platform::errors::InvalidArgument("The input tensor Y's dimensions of MulOp "
                       "should be larger than y_num_col_dims. But received Y's "
@@ -121,7 +121,7 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
 ```
 
 错误示例：
-```
+```C
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       "The input tensor Y's dimensions of MulOp "
                       "should be larger than y_num_col_dims. But received Y's "
@@ -135,7 +135,7 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
 **4. 不允许在提示中使用C++端开发人员定义的变量缩写，应展开为完整英语单词**
 
 错误示例：
-```
+```C
 PADDLE_ENFORCE(forward_pd != nullptr,
                "Fail to find eltwise_fwd_pd in device context");
 ```
@@ -143,7 +143,7 @@ PADDLE_ENFORCE(forward_pd != nullptr,
 **5. 确保提示不存在语法错误**
 
 错误示例：
-```
+```C
 PADDLE_ENFORCE(context->HasInput("X"),
                "ArrayToLoDTensorOp must has input X."); //must has?
 ```
@@ -158,7 +158,7 @@ PADDLE_ENFORCE(context->HasInput("X"),
 
 1.1 ShapeError
 
-```
+```C
 PADDLE_ENFORCE_EQ(
     output_shape[unk_dim_idx] * capacity, -in_size,
     platform::errors::InvalidArgument(
@@ -173,14 +173,14 @@ PADDLE_ENFORCE_EQ(
 
 1.2 参数为空（列表为空，空指针等）
 
-```
+```C
 PADDLE_ENFORCE_NE(vars.empty(), true, platform::errors::InvalidArgument(
                                           "Variable names are empty."));
 ```
 
 1.3 参数有误，与预期值不相等
 
-```
+```C
 PADDLE_ENFORCE_GT(batch_size, 0, platform::errors::InvalidArgument(
                                     "Batch size %d is illegal.", batch_size));
 
@@ -196,7 +196,7 @@ PADDLE_ENFORCE_NE(
 
 1.4 参数格式错误
 
-```
+```C
 PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
           platform::errors::InvalidArgument(
               "Input tensor format is invalid. Input tensor should "
@@ -205,7 +205,7 @@ PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
 
 1.5 参数未初始化
 
-```
+```C
 PADDLE_ENFORCE_EQ(proto_->IsInitialized(), true,
                   platform::errors::InvalidArgument(
                       "Operator's Proto in op info is not initialized."));
@@ -220,7 +220,7 @@ PADDLE_ENFORCE_EQ(
 
 1.6 参数类型错误
 
-```
+```C
 PADDLE_ENFORCE(
     tmp == *data_type || *data_type == dafault_data_type,
     platform::errors::InvalidArgument(
@@ -240,7 +240,7 @@ PADDLE_ENFORCE_EQ(
 
 1.7 参数解析错误
 
-```
+```C
 PADDLE_ENFORCE_EQ(success, true,
                   platform::errors::InvalidArgument(
                       "Fail to parse DataFeedDesc from string: %s.",
@@ -249,7 +249,7 @@ PADDLE_ENFORCE_EQ(success, true,
 
 1.8 LoD错误
 
-```
+```C
 PADDLE_ENFORCE_GT(lod_level, 0, platform::errors::InvalidArgument(
                                     "Input(X) Tensor of SequencePoolOp "
                                     "does not contain LoD information."));
@@ -263,7 +263,7 @@ PADDLE_ENFORCE_GT(lod_level, 0, platform::errors::InvalidArgument(
 
 2.1 Op输入输出未找到
 
-```
+```C
 PADDLE_ENFORCE_EQ(
     ctx->HasInput("X"), true,
     platform::errors::NotFound("Input(X) of MulOp is not found."));
@@ -277,21 +277,21 @@ PADDLE_ENFORCE_EQ(
 
 2.2 缺少节点
 
-```
+```C
 PADDLE_ENFORCE_NOT_NULL(
     p, platform::errors::NotFound("subgraph has no node %s.", name.c_str()));
 ```
 
 2.3 文件未找到
 
-```
+```C
 PADDLE_ENFORCE_GT(file_cnt, 0,
                   platform::errors::NotFound("Input file list is empty."));
 ```
 
 2.4 其他
 
-```
+```C
 PADDLE_ENFORCE_NOT_NULL(
     var_desc, platform::errors::NotFound("%s is not found.", var_name));
 
@@ -302,7 +302,7 @@ PADDLE_ENFORCE_NOT_NULL(
 
 #### 3. OutOfRange - 越界错误
 
-```
+```C
 PADDLE_ENFORCE_LT(
     i, N, platform::errors::OutOfRange("Array index out of bounds."));
 
@@ -314,7 +314,7 @@ PADDLE_ENFORCE_GT(value, lower_bound_,
 
 查找的实体已存在，或者某些仅允许存在单个实例的个体，却找到了多个
 
-```
+```C
 PADDLE_ENFORCE_EQ(
     attrs_.count(attr_name), 0,
     platform::errors::AlreadyExists(
@@ -338,14 +338,14 @@ PADDLE_ENFORCE_EQ(
 
 当前操作不允许被执行。
 
-```
+```C
 PADDLE_ENFORCE_NE(a, b, platform::errors::PermissionDenied(
                             "Cannot connect the same node in the graph."));
 ```
 
 #### 6. ResourceExhausted - 资源耗尽
 
-```
+```C
 PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
     "\n\nOut of memory error on GPU %d. "
     "Cannot allocate %s memory on GPU %d, "
@@ -377,7 +377,7 @@ PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
 
 当前执行的操作，需要一定的前提条件满足才能够执行
 
-```
+```C
 PADDLE_ENFORCE_NOT_NULL(
     mutex_for_pick_file_,
     platform::errors::PreconditionNotMet(
@@ -422,7 +422,7 @@ PADDLE_ENFORCE_NE(FLAGS_use_ngraph, true,
 
 尚未实现或支持，但之后有可能会实现
 
-```
+```C
 PADDLE_ENFORCE_NE(iter, operations_.end(),
                   platform::errors::Unimplemented(
                       "Operation %s is not supported yet.", op_type));
@@ -441,7 +441,7 @@ PADDLE_ENFORCE_EQ(
 
 10.1 IO错误
 
-```
+```C
 PADDLE_ENFORCE_NE(file_descriptor, -1, platform::errors::Unavaliable(
                                             "Cannot open file %s.", filename));
 
@@ -461,7 +461,7 @@ PADDLE_ENFORCE_EQ(
 
 #### 12. External - 外部 / 第三方库错误
 
-```
+```C
 PADDLE_ENFORCE_CUDA_SUCCESS(
     cudaEventCreate(&event_, cudaEventDisableTiming),
     platform::errors::External(
