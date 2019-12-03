@@ -70,7 +70,7 @@ The PADDLE_ENFORCE_* and PADDLE_THROW tips must be written in the following entr
 **1. Omitted or empty strings are not allowed (CI has monitoring)**
 
 - The error examples:
-```
+```C
 PADDLE_ENFORCE(ctx->HasInput("X"));
 
 PADDLE_ENFORCE(ctx->HasInput("X"), "");
@@ -79,7 +79,7 @@ PADDLE_ENFORCE(ctx->HasInput("X"), "");
 **2. Do not allow prompts to be too short, at least 20 characters longer (CI has monitoring)**
 
 - The error examples:
-```
+```C
 PADDLE_ENFORCE(i != nullptr, "I must be set");
 ```
 
@@ -107,7 +107,7 @@ PADDLE_ENFORCE(i != nullptr, "I must be set");
 > - New: `PADDLE_ENFORCE(true, platform::errors::InvalidArgument("example: %s", str));`
 
 The correct example:
-```
+```C
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       platfrom::errors::InvalidArgument("The input tensor Y's dimensions of MulOp "
                       "should be larger than y_num_col_dims. But received Y's "
@@ -116,7 +116,7 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
 ```
 
 The error examples:
-```
+```C
 PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
                       "The input tensor Y's dimensions of MulOp "
                       "should be larger than y_num_col_dims. But received Y's "
@@ -129,7 +129,7 @@ PADDLE_ENFORCE_GT(y_dims.size(), y_num_col_dims,
 **4. Variable abbreviations defined by C++ developers are not allowed in prompts and should be expanded into full English words.**
 
 The error examples:
-```
+```C
 PADDLE_ENFORCE(forward_pd != nullptr,
                "Fail to find eltwise_fwd_pd in device context");
 ```
@@ -137,7 +137,7 @@ PADDLE_ENFORCE(forward_pd != nullptr,
 **5. Make sure there are no syntax errors in the prompt**
 
 The error examples:
-```
+```C
 PADDLE_ENFORCE(context->HasInput("X"),
                "ArrayToLoDTensorOp must has input X."); //must has?
 ```
@@ -152,7 +152,7 @@ The user passed in an illegal parameter, including various parameter type errors
 
 1.1 ShapeError
 
-```
+```C
 PADDLE_ENFORCE_EQ(
     output_shape[unk_dim_idx] * capacity, -in_size,
     platform::errors::InvalidArgument(
@@ -167,14 +167,14 @@ PADDLE_ENFORCE_EQ(
 
 1.2 The parameter is empty (list is empty, null pointer, etc.)
 
-```
+```C
 PADDLE_ENFORCE_NE(vars.empty(), true, platform::errors::InvalidArgument(
                                           "Variable names are empty."));
 ```
 
 1.3 The parameter is incorrect and is not equal to the expected value.
 
-```
+```C
 PADDLE_ENFORCE_GT(batch_size, 0, platform::errors::InvalidArgument(
                                     "Batch size %d is illegal.", batch_size));
 
@@ -190,7 +190,7 @@ PADDLE_ENFORCE_NE(
 
 1.4 Incorrect parameter format
 
-```
+```C
 PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
           platform::errors::InvalidArgument(
               "Input tensor format is invalid. Input tensor should "
@@ -199,7 +199,7 @@ PADDLE_ENFORCE_NE(in.format(), MKLDNNMemoryFormat::format_undef,
 
 1.5 Parameter not initialized
 
-```
+```C
 PADDLE_ENFORCE_EQ(proto_->IsInitialized(), true,
                   platform::errors::InvalidArgument(
                       "Operator's Proto in op info is not initialized."));
@@ -214,7 +214,7 @@ PADDLE_ENFORCE_EQ(
 
 1.6 Incorrect parameter type
 
-```
+```C
 PADDLE_ENFORCE(
     tmp == *data_type || *data_type == dafault_data_type,
     platform::errors::InvalidArgument(
@@ -234,7 +234,7 @@ PADDLE_ENFORCE_EQ(
 
 1.7 Parameter parsing error
 
-```
+```C
 PADDLE_ENFORCE_EQ(success, true,
                   platform::errors::InvalidArgument(
                       "Fail to parse DataFeedDesc from string: %s.",
@@ -243,7 +243,7 @@ PADDLE_ENFORCE_EQ(success, true,
 
 1.8 LoD error
 
-```
+```C
 PADDLE_ENFORCE_GT(lod_level, 0, platform::errors::InvalidArgument(
                                     "Input(X) Tensor of SequencePoolOp "
                                     "does not contain LoD information."));
@@ -257,7 +257,7 @@ The entity of the application cannot be found, the variable to be found is empty
 
 2.1 Op input and output not found
 
-```
+```C
 PADDLE_ENFORCE_EQ(
     ctx->HasInput("X"), true,
     platform::errors::NotFound("Input(X) of MulOp is not found."));
@@ -271,21 +271,21 @@ PADDLE_ENFORCE_EQ(
 
 2.2 Missing node
 
-```
+```C
 PADDLE_ENFORCE_NOT_NULL(
     p, platform::errors::NotFound("subgraph has no node %s.", name.c_str()));
 ```
 
 2.3 file not found
 
-```
+```C
 PADDLE_ENFORCE_GT(file_cnt, 0,
                   platform::errors::NotFound("Input file list is empty."));
 ```
 
 2.4 other
 
-```
+```C
 PADDLE_ENFORCE_NOT_NULL(
     var_desc, platform::errors::NotFound("%s is not found.", var_name));
 
@@ -296,7 +296,7 @@ PADDLE_ENFORCE_NOT_NULL(
 
 #### 3. OutOfRange
 
-```
+```C
 PADDLE_ENFORCE_LT(
     i, N, platform::errors::OutOfRange("Array index out of bounds."));
 
@@ -308,7 +308,7 @@ PADDLE_ENFORCE_GT(value, lower_bound_,
 
 The entity being found already exists, or some individuals that only allow a single instance are found, but multiple
 
-```
+```C
 PADDLE_ENFORCE_EQ(
     attrs_.count(attr_name), 0,
     platform::errors::AlreadyExists(
@@ -332,14 +332,14 @@ PADDLE_ENFORCE_EQ(
 
 The current operation is not allowed to be executed.
 
-```
+```C
 PADDLE_ENFORCE_NE(a, b, platform::errors::PermissionDenied(
                             "Cannot connect the same node in the graph."));
 ```
 
 #### 6. ResourceExhausted
 
-```
+```C
 PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
     "\n\nOut of memory error on GPU %d. "
     "Cannot allocate %s memory on GPU %d, "
@@ -371,7 +371,7 @@ PADDLE_THROW_BAD_ALLOC(platform::errors::ResourceExhausted(
 
 The currently executed operation requires certain prerequisites to be met before it can be executed.
 
-```
+```C
 PADDLE_ENFORCE_NOT_NULL(
     mutex_for_pick_file_,
     platform::errors::PreconditionNotMet(
@@ -416,7 +416,7 @@ The execution response time is too long, or the communication timed out.
 
 Not yet implemented or supported, but may be implemented later
 
-```
+```C
 PADDLE_ENFORCE_NE(iter, operations_.end(),
                   platform::errors::Unimplemented(
                       "Operation %s is not supported yet.", op_type));
@@ -435,7 +435,7 @@ The current service is not available or the current operation cannot be performe
 
 10.1 IO error
 
-```
+```C
 PADDLE_ENFORCE_NE(file_descriptor, -1, platform::errors::Unavaliable(
                                             "Cannot open file %s.", filename));
 
@@ -455,7 +455,7 @@ Unexpected, serious errors, such as segmentation errors.
 
 #### 12. External 
 
-```
+```C
 PADDLE_ENFORCE_CUDA_SUCCESS(
     cudaEventCreate(&event_, cudaEventDisableTiming),
     platform::errors::External(
