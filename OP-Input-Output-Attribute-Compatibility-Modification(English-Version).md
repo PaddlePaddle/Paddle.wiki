@@ -75,4 +75,17 @@ For OP 'slice':
 
 Please modify your codes according to the error message to achieve the purpose of compatibility upgrade. If it is confirmed that the upgrade cannot be compatible, please find the relevant approvers(there is a list of approvers in CI Build Log) to review the code and at least one approval is required.
 
+If you want to repeat the process of CI, please follow these steps:  
+1. Compile and install paddle from develop branch
+2. Print op desc from develop branch, run:   
+`python tools/print_op_desc.py  > OP_DESC_DEV.spec`
+3. Compile and install paddle from PR branch
+4. Print op desc from PR branch, run:   
+`python tools/print_op_desc.py  > OP_DESC_PR.spec`
+5. Compare the two op desc, run:  
+`python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec`
+
+
+
+
 If you have problems, please contact @ [liym27](https://github.com/liym27).
