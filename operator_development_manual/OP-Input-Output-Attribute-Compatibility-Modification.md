@@ -74,10 +74,13 @@ For OP 'slice':
 如果想本地复现该CI检测过程，请根据以下步骤：  
 
 1. 拉取develop分支代码，编译并安装Paddle  
-2. 打印develop分支的op desc：执行 `python tools/print_op_desc.py  > OP_DESC_DEV.spec` 
+2. 打印develop分支的op desc，执行   
+`python tools/print_op_desc.py  > OP_DESC_DEV.spec` 
 3. 拉取PR分支代码，编译并安装Paddle
-4. 打印develop分支的op desc：执行 `python tools/print_op_desc.py  > OP_DESC_PR.spec` 
-5. 对比两个分支的op desc：执行 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec` 
+4. 打印develop分支的op desc：执行   
+`python tools/print_op_desc.py  > OP_DESC_PR.spec` 
+5. 对比两个op desc（两个文件的顺序不能交换）：执行   
+`python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec` 
 
 
 若遇到问题，请联系 @[liym27](https://github.com/liym27)。
