@@ -1,4 +1,3 @@
-OP Input Output Attribute compatibility modification
 # OP修改规范：Input/Output/Attribute只能做兼容修改
 > 规范概要：
 > 
@@ -10,14 +9,14 @@ OP Input Output Attribute compatibility modification
 > 规范在执行过程中，可能会发现现有规范未考虑到的方面，需要在实施过程中不断补充与完善，也请大家积极反馈意见。
 
 ## 1.背景
-&emsp; 目前，可能有用户使用新版本的Paddle预测库加载旧版本训练出的模型。  
-&emsp; 为了保证模型被顺利加载，开发者在OP新增、删除或者修改Input、Output、Attribute时须保证新旧版本兼容。  
-&emsp; 这意味着，需要保证OP的Input、Output、Attribute不能够被修改（文档除外）或删除，可以新增Input、Output和Attribute，但是新增的Input，Output必须设置AsDispensable，新增的Attribute必须设置默认值。
+目前，存在用户使用新版本的Paddle预测库加载旧版本训练的模型的情况。  
+为了保证模型被顺利加载，开发者在OP新增、删除或者修改Input、Output、Attribute时须保证新旧版本兼容。  
+这意味着，需要保证OP的Input、Output、Attribute不能够被修改（文档除外）或删除，可以新增Input、Output和Attribute，但是新增的Input，Output必须设置AsDispensable，新增的Attribute必须设置默认值。
 
 ## 2.Input/Output/Attribute兼容性修改
 OP的Input、Output、Attribute的增删改通常是在OpMaker类中的Make()函数里，如`slice`OP（仅展示SliceOpMaker的部分代码）：
 
-```
+```C
 class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
  public:
   void Make() override {
