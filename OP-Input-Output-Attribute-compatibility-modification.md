@@ -13,7 +13,7 @@
 &emsp; 为了保证模型被顺利加载，开发者在OP新增、删除或者修改Input、Output、Attribute时须保证新旧版本兼容。  
 &emsp; 这意味着，需要保证OP的Input、Output、Attribute不能够被修改（文档除外）或删除，可以新增Input、Output和Attribute，但是新增的Input，Output必须设置AsDispensable，新增的Attribute必须设置默认值。
 
-## 2.Input/Output/Attr兼容性修改
+## 2.Input/Output/Attribute兼容性修改
 OP的Input、Output、Attribute的增删改通常是在OpMaker类中的Make()函数里，如`slice`OP（仅展示SliceOpMaker的部分代码）：
 
 ```
@@ -28,7 +28,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
 }
 ```
 
-涉及的内容如下：
+#### 涉及内容如下：
 - Input/Output:
     - duplicable (bool)：默认false，通过`.AsDuplicable()`设置为true
     - intermediate (bool)：默认false，通过`.AsIntermediate()`设置为true
@@ -38,7 +38,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
     - generated (bool)：函数AddAttr<T>()的第3个参数，默认false
     - default value：通过函数`.SetDefault()`设置默认值，如`.SetDefault({})`表示该参数默认值是空vector;
 	
-OP的兼容性修改的要求如下：  
+#### 修改要求细节：  
 
 | | 新增 | 删除 | 修改 | 
 |---|---|---|---|
