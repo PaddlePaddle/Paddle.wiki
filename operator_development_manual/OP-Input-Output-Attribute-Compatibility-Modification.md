@@ -71,11 +71,12 @@ For OP 'slice':
 
 请根据报错信息修改代码，以达到兼容性升级的目的。如果确认无法兼容性升级，请找相关审批人（CI Build Log中有审批人名单）审核并需要至少一个approval。
 
-如果想本地复现该CI检测过程，请根据以下步骤：  
-- 1. 拉取develop分支代码，编译并安装Paddle  
-- 2. 打印develop分支的op desc，执行 `python tools/print_op_desc.py  > OP_DESC_DEV.spec` 
-- 3. 拉取PR分支的代码，编译并安装Paddle
-- 4. 打印develop分支的op desc，执行 `python tools/print_op_desc.py  > OP_DESC_PR.spec` 
-- 5. 对比两个分支的op desc，执行 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec` 
-
+如果想本地复现该CI检测过程，请根据以下步骤：
+```  
+Step 1. 拉取develop分支代码，编译并安装Paddle  
+Step 2. 打印develop分支的op desc：执行 `python tools/print_op_desc.py  > OP_DESC_DEV.spec` 
+Step 3. 拉取PR分支代码，编译并安装Paddle
+Step 4. 打印develop分支的op desc：执行 `python tools/print_op_desc.py  > OP_DESC_PR.spec` 
+Step 5. 对比两个分支的op desc，执行 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec` 
+```
 若遇到问题，请联系 @[liym27](https://github.com/liym27)。
