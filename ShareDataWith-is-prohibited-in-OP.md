@@ -55,4 +55,5 @@ These are 1 approval errors.
 ```
 请跟据报错信息中修改相关代码，以达到Op内部禁止调用`Tensor::ShareDataWith`和`Tensor::ShareBufferWith`方法的规范。如果确认需在Op内部调用该方法，请找相关审批人（CI BuildLog中有审批人名单）审核并需要最少一个approval。
 
-若用到问题，请联系@[guofei](https://github.com/gfwm2013)。
+## 意见反馈
+若遇到问题，请联系@[guofei](https://github.com/gfwm2013)。
