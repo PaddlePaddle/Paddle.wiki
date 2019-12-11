@@ -1,5 +1,5 @@
 # OP单测规范：单测精度中atol, rtol, eps, max_relative_error, 不允许自行放大阈值
-
+[OP test accuracy requirements(English)](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements-(English))
 > 规范概要：
 > 
 > - 第1节，本规范说明
