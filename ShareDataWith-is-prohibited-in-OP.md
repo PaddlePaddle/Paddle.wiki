@@ -48,10 +48,10 @@ class LoDResetGradKernel : public framework::OpKernel<T> {
 ## CI检查相关说明
 目前已在`PR_CI_CPU_Py2` 中开启了本规范的检查，若修改的Op中调用了`ShareDataWith` 或`ShareBufferWith` 方法会导致该项检查无法通过，BuildLog中会出现类似下面的报错信息：
 ```
-**********************
-Using ShareDataWith or ShareBufferWith in xxxxxx is not recommended. You must have one RD's (zhhsplendid (Recommend), sneaxiy or luotao1 or lanxianghit) approval to use these methods.
-These are 1 approval errors.
-**********************
+****************
+Using ShareDataWith or ShareBufferWith in xxxxxx is (are) not recommended. You must have one RD's (zhhsplendid (Recommend), sneaxiy or luotao1 or lanxianghit) approval to use these methods. For more information, please refer to https://github.com/PaddlePaddle/Paddle/wiki/ShareDataWith-is-prohibited-in-OP.
+There are 1 approved errors.
+****************
 ```
 请跟据报错信息中修改相关代码，以达到Op内部禁止调用`Tensor::ShareDataWith`和`Tensor::ShareBufferWith`方法的规范。如果确认需在Op内部调用该方法，请找相关审批人（CI BuildLog中有审批人名单）审核并需要最少一个approval。
 
