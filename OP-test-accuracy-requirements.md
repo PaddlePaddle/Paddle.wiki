@@ -19,12 +19,12 @@
 ## 2. CI检查内容
 2.1 前向输出检查
 * 函数`check_output`,`check_output_with_place`: 参数`atol`
-* atol的值不允许修改，由于float16或者int8的精度问题，需要特定人员审核。
+* `atol`的默认值不允许修改，由于float16或者int8的精度问题，需要特定人员审核。
 
 2.2反向梯度检查 Grad check 必须使用double:
 * 函数`check_grad`,`check_grad_with_place`: 参数`max_relative_error` 
 * 函数`grad_check`,`double_grad_check`: 参数`eps`, `atol`, `rtol`
-* 默认值不允许修改，由于float32，float16或者int8的精度问题，需要特定人员审核。
+* `max_relative_error`, `eps`, `atol`, `rtol`默认值不允许修改，由于float32，float16或者int8的精度问题，需要特定人员审核。
 
 ## 2. 本规范的检查方法
 * OP单测文件的增加内容中，只要扫描到参数关键字或修改默认值，即会报错。
