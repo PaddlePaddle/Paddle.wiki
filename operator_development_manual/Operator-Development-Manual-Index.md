@@ -3,3 +3,4 @@
 * [PADDLE_ENFORCE 改写规范（PADDLE_ENFORCE Rewriting Specification）](https://github.com/PaddlePaddle/Paddle/wiki/PADDLE_ENFORCE-Rewriting-Specification)
 * [不允许注册未使用的输入（OP Should Not Have Unused Input）](https://github.com/PaddlePaddle/Paddle/wiki/OP-Should-Not-Have-Unused-Input)
 * [Input/Output/Attribute只能做兼容修改 (OP Input/Output/Attribute Compatibility Modification)](https://github.com/PaddlePaddle/Paddle/wiki/OP-Input-Output-Attribute-Compatibility-Modification)
+* [OP单测中精度不容许自行放大阈值 (Default Threshold Value Of Accuracy Test Should Not Modified)](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements)
