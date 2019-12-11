@@ -18,19 +18,12 @@
 
 ## 2. CI检查内容
 2.1 前向输出检查
-| 函数 | 参数 | 
-|---|---|
-| `check_output` | `atol` | 
-|`check_output_with_place` | `atol` | 
+函数`check_output`,`check_output_with_place`: 参数`atol`
 * atol的值不允许修改，由于float16或者int8的精度问题，需要特定人员审核。
 
 2.2反向梯度检查 Grad check 必须使用double:
-| 函数 | 参数 |
-|---|---|
-| `check_grad` | `max_relative_error` | 
-| `check_grad_with_place` |`max_relative_error`  |
-| `grad_check` |  `eps`, `atol`, `rtol`| 
-| `double_grad_check` |  `eps`, `atol`, `rtol`|
+* 函数`check_grad`,`check_grad_with_place`: 参数`max_relative_error` 
+* 函数`grad_check`,`double_grad_check`: 参数`eps`, `atol`, `rtol`
 * 默认值不允许修改，由于float32，float16或者int8的精度问题，需要特定人员审核。
 
 ## 2. 本规范的检查方法
