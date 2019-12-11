@@ -476,11 +476,11 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
 
 原Paddle报错信息示例：
 
-![原Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/error-orig.png)
+![原Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-orig.png)
 
 优化后Paddle报错信息示例：
 
-![优化后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/error-new.png)
+![优化后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-new.png)
 
 ### 错误类型新增方法
 
