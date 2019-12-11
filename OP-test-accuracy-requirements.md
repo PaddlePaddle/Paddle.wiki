@@ -13,7 +13,8 @@
 * check_grad, check_grad_with_place 函数: 'max_relative_error'.
 * grad_check, double_grad_check 函数: 'ato, rtol, eps'.
 
-#The default value of atol, rtol, eps, max_relative_error is not allowed to be modified.
+
+# The default value of atol, rtol, eps, max_relative_error is not allowed to be modified.
 ## For forward check, float and double can be used: 
 * Float: atol = 0.0, rtol = 1e-5.
 * Double, atol = 0.0, rtol = 10e-16.
