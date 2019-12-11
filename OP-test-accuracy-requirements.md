@@ -1,19 +1,44 @@
-# 单测精度中atol, rtol, eps, max_relative_error, 不允许自行放大阈值
- 
-[OP test accuracy requirements (English)](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements-(English))
+# OP单测规范：单测精度中atol, rtol, eps, max_relative_error, 不允许自行放大阈值
 
-1.1 前向的检查的时候，可以使用float和double:
-* float时 atol=0.0, rtol=1e-5
-* double时，atol=0.0， rtol=10e-16 
-* atol, rtol的值不允许修改，由于float16或者int8的精度问题，需要Xreki (Recommend), luotao1, lanxianghit or phlrain review；
+> 规范概要：
+> 
+> - 第1节，本规范说明
+> - 第2节，本规范的检查方法
+> - 第3节，未通过检查的修改建议
+> 
+> 补充说明：
+> 
+> 1. 规范在执行过程中，可能会发现现有规范未考虑到的方面，需要在实施过程中不断补充与完善，也请大家积极反馈意见。
 
-1.2 Grad check 必须使用double:
-* eps = 1e-6， atol=0.0, rtol=1e-6，max_relative_error=0, 
-* 默认值不允许修改，由于float32，float16或者int8的精度问题，需要Xreki (Recommend), luotao1, lanxianghit or phlrain review;
+## 1. 本规范说明
+目前，OP单测中前向输出检查和反向梯度检查的参数并不统一，导致模型精度没有对齐。
+因此在确定OP单测函数默认值的基础上，不允许各个OP单测中自行修改默认值，通过放大阈值通过单测测试。
 
-1.3 涉及的函数及参数：
-* check_output, check_output_with_place 函数: 'atol'.
-* check_grad, check_grad_with_place 函数: 'max_relative_error'.
-* grad_check, double_grad_check 函数: 'ato, rtol, eps'.
+因此，为了保证OP单测的精度统一 ，提出了本条规范，并在CI中添加了相应的检查方法。
+
+## 2. CI检查内容
+2.1 前向输出检查
+| 函数 | 参数 | 
+|---|---|
+ `check_output` | `atol` | 
+ `check_output_with_place` | `atol` | 
+* atol的值不允许修改，由于float16或者int8的精度问题，需要特定人员审核。
+
+2.2反向梯度检查 Grad check 必须使用double:
+| 函数 | 参数 |
+|---|---|
+| `check_grad` | `max_relative_error` | 
+| `check_grad_with_place` |`max_relative_error`  |
+| `grad_check` |  `eps`, `atol`, `rtol`| 
+| `double_grad_check` |  `eps`, `atol`, `rtol`|
+* 默认值不允许修改，由于float32，float16或者int8的精度问题，需要特定人员审核。
+
+## 2. 本规范的检查方法
+* OP单测文件的增加内容，扫描到参数关键字，即会报错。
+
+## 3. 未通过检查的修改建议
+建议使用函数默认值，如有特殊特殊需求，需要特定人员审核。
 
 
+
+若遇到其他问题，请联系 @[GaoWei8](https://github.com/GaoWei8)。
