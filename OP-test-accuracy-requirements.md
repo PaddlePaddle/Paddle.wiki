@@ -1,5 +1,7 @@
 # 单测精度中atol, rtol, eps, max_relative_error, 不允许自行放大阈值
  
+[OP test accuracy requirements (English)](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements-(English))
+
 1.1 前向的检查的时候，可以使用float和double:
 * float时 atol=0.0, rtol=1e-5
 * double时，atol=0.0， rtol=10e-16 
