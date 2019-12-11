@@ -1,4 +1,4 @@
-# Op内部禁止调用`ShareDataWith`和`ShareBufferWith`方法
+# Op禁止调用`ShareDataWith`和`ShareBufferWith`方法
 
 > 规范概要
 > 
