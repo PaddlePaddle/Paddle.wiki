@@ -1,4 +1,4 @@
-# The default value of atol, rtol, eps, max_relative_error is not allowed to be modified.
+# The default value (atol, rtol, eps, max_relative_error) of accuracy test is not allowed to be modified.
 1.1 For forward check, float and double can be used: 
 * Float: atol = 0.0, rtol = 1e-5.
 * Double, atol = 0.0, rtol = 10e-16.
