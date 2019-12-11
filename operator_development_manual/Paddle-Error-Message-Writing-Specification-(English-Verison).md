@@ -470,11 +470,11 @@ Updates for the filing specification
 
 Original Paddle error message example:
 
-![Original Paddle error message example](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/error-orig.png)
+![Original Paddle error message example](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-orig.png)
 
 Example of Paddle error message after optimization:
 
-![Example of Paddle error message after optimization](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/error-new.png)
+![Example of Paddle error message after optimization](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-new.png)
 
 ### Error type new method
 
