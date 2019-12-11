@@ -5,7 +5,7 @@
 * double时，atol=0.0， rtol=10e-16 
 * atol, rtol的值不允许修改，由于float16或者int8的精度问题，需要特定的同学review；
 
-* Grad check 必须使用double:
+## Grad check 必须使用double:
 * eps = 1e-6， atol=0.0, rtol=1e-6，max_relative_error=0, 
 * 默认值不允许修改，由于float32，float16或者int8的精度问题，需要特定的同学review;
 
@@ -15,11 +15,11 @@
 * Double, atol = 0.0, rtol = 10e-16.
 * Because of float16 or Int8 accuracy issues require specific review of Xreki (Recommend), luotao1, lanxianghit or phlrain;
 
-* Grad check must use double:
+## Grad check must use double:
 * eps = 1e-6, atol = 0.0, rtol = 1e-6, max_relative_error = 0.
 * The default value is not allowed to be modified. 
 * Due to the accuracy of float32, float16 or int8, specific classmate review is required;
 
-Use the default precision parameters of 'atol' in the check_output or check_output_with_place functions.
-Use the default precision parameters of 'max_relative_error' in the check_grad or check_grad_with_place functions.
-Use the default precision parameters of 'ato, rtol, eps' in the grad_check or double_grad_check functions.
+check_output or check_output_with_place functions: 'atol'.
+check_grad or check_grad_with_place functions: 'max_relative_error'.
+grad_check or double_grad_check functions: 'ato, rtol, eps'.
