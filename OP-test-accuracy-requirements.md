@@ -16,12 +16,12 @@
 
 要求：在设置OP单测检查输出函数的参数默认值后，不允许各个OP单测中自行修改默认值，放大阈值通过单测测试。
 
-## 2. 本规范检查内容
+## 2. 本规范检查以下参数的默认值，原则上不允许修改
 - 前向输出检查
-  * 单测接口函数`check_output`，`check_output_with_place`中: 参数`atol`的默认值不允许修改
+  * 单测接口函数`check_output`，`check_output_with_place`中: 参数`atol`
 - 反向梯度检查
-  * 单测接口函数`check_grad`，`check_grad_with_place`中: 参数`max_relative_error`的默认值不允许修改 
-  * 单测接口函数`grad_check`,`double_grad_check`: 参数`eps`，`atol`，`rtol`的默认值不允许修改
+  * 单测接口函数`check_grad`，`check_grad_with_place`中: 参数`max_relative_error`
+  * 单测接口函数`grad_check`，`double_grad_check`: 参数`eps`，`atol`，`rtol`
 
 ## 3. CI检查方法
 * OP单测文件的增加内容中，只要扫描到如上参数关键字修改了默认值，即会报错。
