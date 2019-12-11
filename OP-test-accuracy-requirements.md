@@ -24,16 +24,8 @@
   * 单测接口函数`grad_check`，`double_grad_check`: 参数`eps`，`atol`，`rtol`
 
 ## 3. CI检查方法
-* OP单测文件的增加内容中，只要扫描到如上参数关键字修改了默认值，即会报错。
-* 报错内容：
-```
-[Step 1/1] ****************
-[09:25:32]	[Step 1/1] 0. Please use the default precision parameters of 'atol, rtol, eps, max_relative_error'. If you don't use the default value, you must have one RD (Xreki (Recommend), luotao1, lanxianghit or phlrain) approval for the usage of other values. The detailed information is in the link: https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements. The error line is
-[09:25:32]	[Step 1/1] +        self.check_output(atol=1).
-[09:25:32]	[Step 1/1] 
-[09:25:32]	[Step 1/1] There are 1 approved errors.
-[09:25:32]	[Step 1/1] ****************
-```
+* OP单测文件的增加/修改内容中，只要扫描到如上参数关键字修改了默认值，即会报错。
+
 ## 4. 未通过检查的修改建议
 建议使用函数默认值，如有特殊需求，需要特定人员审核。
 
