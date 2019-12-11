@@ -18,7 +18,7 @@
 
 ## 2. CI检查内容
 2.1 前向输出检查
-函数`check_output`,`check_output_with_place`: 参数`atol`
+* 函数`check_output`,`check_output_with_place`: 参数`atol`
 * atol的值不允许修改，由于float16或者int8的精度问题，需要特定人员审核。
 
 2.2反向梯度检查 Grad check 必须使用double:
