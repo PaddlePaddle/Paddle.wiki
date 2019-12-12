@@ -1,10 +1,10 @@
 # OP Test Specification：The default accuracy value (atol, rtol, eps or max_relative_error) in op test is not allowed to be modified.
 > Specification summary：
 > 
-> - Section 1, Explanations of this specification
-> - Section 2, Inspections of this Code
-> - Section 3, CI Inspection Methods
-> - Section 4, Proposed amendments that failed inspection
+> - Section 1, Explanations Of This Specification
+> - Section 2, This specification checks the default values ​​of the following parameters, which cannot be modified in principle.
+> - Section 3, CI Method
+> - Section 4, Suggestions Of Check Failure
 > 
 > Supplementary note：
 > 
@@ -30,7 +30,7 @@ parameters `eps`，`atol`，`rtol`
 ## 3. CI Method
 * In the addition / modification content of the OP single test files, as long as the above parameter keywords are scanned to modify the default values, errors will be reported.
 
-## 4. Suggestions Of Check Failure.
+## 4. Suggestions Of Check Failure
 It is recommended to use the default value of the function. If there are special requirements, it needs to be reviewed by specific personnel.
 
 If you encounter other problems, please contact @[GaoWei8](https://github.com/GaoWei8)。
