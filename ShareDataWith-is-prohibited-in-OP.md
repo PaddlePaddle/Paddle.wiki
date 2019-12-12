@@ -15,7 +15,7 @@
 * 该操作相当于在operator图中创建一条隐藏边，其连接了Input和Output，这条边无法在图分析中表达，会引发基于图优化的错误；
 * 该操作也相当于在Op内部进行了`inplace`操作，可能会导致显存释放存在问题。（详情可参考[官网说明](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_usage/development/new_op/op_notes.html#sharedatawith)）
 
-会自动检查哪些Op可以进行`inplace` 操作，哪些不可以。所以在Op内部禁止对Output/Input调用`Tensor::ShareDataWith`和`Tensor::ShareBufferWith`方法。
+框架会自动检查哪些Op可以进行`inplace` 操作，哪些不可以。所以在Op内部禁止对Output/Input调用`Tensor::ShareDataWith`和`Tensor::ShareBufferWith`方法。
 
 ## ShareDataWith或ShareBufferWith方法修改
 Op文件存在调用`ShareDataWith` 的情况，如lod_reset_op.h文件，此处仅展示`ShareDataWith` 方法相关的代码内容。
