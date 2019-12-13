@@ -2,7 +2,7 @@
 
 ***
 
-[Data types of generic Op must be fully registered(English Version)]())
+[Data types of generic Op must be fully registered(English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Data-types-of-generic-Op-must-be-fully-registered(English-Version)))
 
 ***
 
