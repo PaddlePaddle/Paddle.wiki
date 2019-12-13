@@ -1,5 +1,10 @@
 # Op禁止调用`ShareDataWith`和`ShareBufferWith`方法
 
+***
+
+[ShareDataWith is prohibited in OP(English Version)](https://github.com/PaddlePaddle/Paddle/wiki/ShareDataWith-is-prohibited-in-OP(English-Version))
+
+***
 > 规范概要
 > 
 > - 第一节 背景
