@@ -1,4 +1,4 @@
-# ShareDataWith is prohibited in OP(English Version)
+# ShareDataWith/ShareBufferWith is prohibited in OP(English Version)
 
 > Contents
 > - Section 1 Background
