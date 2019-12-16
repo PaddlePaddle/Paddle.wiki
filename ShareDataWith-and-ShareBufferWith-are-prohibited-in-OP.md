@@ -2,7 +2,7 @@
 
 ***
 
-[ShareDataWith is prohibited in OP(English Version)](https://github.com/PaddlePaddle/Paddle/wiki/ShareDataWith-and-ShareBufferWith-are-prohibited-in-OP(English-Version))
+[ShareDataWith and ShareBufferWith are prohibited in OP(English Version)](https://github.com/PaddlePaddle/Paddle/wiki/ShareDataWith-and-ShareBufferWith-are-prohibited-in-OP(English-Version))
 
 ***
 > 规范概要
