@@ -2,7 +2,7 @@
 
 ***
 
-[**OP Specification: Disabeling unit test is forbidden (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification-(English-Verison))
+[**OP Specification: Disabeling unit test is forbidden (中文版本)**](https://github.com/PaddlePaddle/Paddle/wiki/OP%E8%A7%84%E8%8C%83%EF%BC%9A%E4%B8%8D%E5%85%81%E8%AE%B8%E5%87%8F%E5%B0%91%E5%8D%95%E6%B5%8B%EF%BC%88OP-Specification:-Disabeling-unit-test-is-forbidden%EF%BC%89)
 
 ***
 
