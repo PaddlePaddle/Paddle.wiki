@@ -1,8 +1,8 @@
-# OP Specification: Disabeling unit test is forbidden (including but not limited to deletion and comment unit test)
+# OP Specification: Disabeling unit test is forbidden (English Version)
 
 ***
 
-[**OP Specification: Disabeling unit test is forbidden (including but not limited to deletion and comment unit test) (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification-(English-Verison))
+[**OP Specification: Disabeling unit test is forbidden (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification-(English-Verison))
 
 ***
 
