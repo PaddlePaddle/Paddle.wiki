@@ -20,7 +20,7 @@
 
 ### 本规范检查方法
 
-1. `PR_CI_Coverage` `MAC_PR_CI_python35`先检查当前的approval情况，如果有指定人员（CI中会提示相应审批人）的approve，则自动豁免本次检查，一般适用于第二次加入单测白名单时的触发；
+1. `PR_CI_Coverage` `MAC_PR_CI_python35`先检查当前的approval情况，如果有指定人员（CI中会提示相应审批人）的approve，则自动豁免本次检查（一般适用于第二次加入单测白名单时的触发）；
 
 2. 如果没有approve，则CI开始进行检查当前PR，会依次进行cmake、编译构建、运行单测；
 
@@ -53,9 +53,9 @@ test_n
 ```
 
 * 出现问题的原因为删除或者注释了单测，相应解决方法如下：
-** 自行修改单测直至通过，请勿禁用单测
-** 需要进入白名单的，需要特定人员的approval（CI中会提示相应审批人）
-** approve后请勿重新提交，直接re-run，CI会根据approve情况进行豁免
+**自行修改单测直至通过，请勿禁用单测
+**需要进入白名单的，需要特定人员的approval（CI中会提示相应审批人）
+**approve后请勿重新提交，直接re-run，CI会根据approve情况进行豁免
 
 * approve后，CI会自动豁免检查，build_log中会出现类似如下记录：
 
