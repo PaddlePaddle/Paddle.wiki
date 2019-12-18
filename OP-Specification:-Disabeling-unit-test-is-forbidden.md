@@ -1,4 +1,4 @@
-# OP规范：不允许减少单测（OP Specification: Disabeling unit test is forbidden）
+# OP规范：不允许禁用单测（OP Specification: Disabeling unit test is forbidden）
 
 ***
 
