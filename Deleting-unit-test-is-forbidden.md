@@ -1,8 +1,8 @@
-# OP规范：不允许禁用单测（OP Specification: Disabeling unit test is forbidden）
+# 不允许禁用单测（Deleting unit test is forbidden）
 
 ***
 
-[**OP Specification: Disabeling unit test is forbidden(English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Specification:-Disabeling-unit-test-is-forbidden-(English-Version))
+[**Deleting unit test is forbidden(English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Specification:-Disabeling-unit-test-is-forbidden-(English-Version))
 
 ***
 
@@ -18,9 +18,9 @@
 
 ## 本规范说明
 
-* 有些op中存在bug，很容易在单测时失败。由于各种原因，这个bug还没有被修复，只是禁用了单测，这是不允许的。
+* 有些op中存在bug，很容易在单测时失败。由于各种原因，这个bug还没有被修复，只是禁用或删除了单测，这是不允许的。
 
-* 要求:单测的数量不允许减少，只允许增加。.
+* 要求:单测的数量不允许减少，只允许增加。
 
 * 因此，为了保护现有的单测，逐步提高单测的覆盖率，提出了该规范，并在CI上设置了相应的检测机制.
 
