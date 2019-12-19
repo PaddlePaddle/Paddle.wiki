@@ -2,7 +2,7 @@
 
 ***
 
-[**OP规范：不允许禁用单测 (中文版本)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Specification:-Disabeling-unit-test-is-forbidden)
+[**不允许禁用单测（中文版本）**](https://github.com/PaddlePaddle/Paddle/wiki/Deleting-unit-test-is-forbidden)
 
 ***
 
