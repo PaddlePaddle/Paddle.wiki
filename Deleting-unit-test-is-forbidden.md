@@ -2,7 +2,7 @@
 
 ***
 
-[**Deleting unit test is forbidden(English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Specification:-Disabeling-unit-test-is-forbidden-(English-Version))
+[**Deleting unit test is forbidden(English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/Deleting-unit-test-is-forbidden-(English-Version))
 
 ***
 
