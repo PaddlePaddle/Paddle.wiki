@@ -14,7 +14,7 @@
 >
 > 补充说明：
 > 
-> 当前[临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/Temporarily-disabled-Unit-Test)中的单测需要进一步确认无法运行的原因。如果可以通过修改OP代码来解决问题，需要进行相应的修改。
+> 当前[单测被临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/Temporarily-disabled-Unit-Test)中的单测需要进一步确认无法运行的原因。如果可以通过修改OP代码来解决问题，需要进行相应的修改。
 
 ## 本规范说明
 
@@ -36,7 +36,7 @@
 
 5. 比较这两个版本的单测名称，如果单测的数量减少，则会进行拦截;
 
-6. 只有运行失败的单测（参见步骤2）才可能允许添加到[临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/Temporarily-disabled-Unit-Test)中，并且您应该给出充分的理由;
+6. 只有运行失败的单测（参见步骤2）才可能允许添加到[单测被临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/Temporarily-disabled-Unit-Test)中，并且您应该给出充分的理由;
 
 7. 如果已经获得指定人员的approve，请勿重新提交代码，直接重新运行CI以触发豁免检查。
 
