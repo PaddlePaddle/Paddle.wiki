@@ -32,5 +32,10 @@
 |understand_sentiment|||||Linux Inference|
 |test_analyzer_rnn1|||||Linux Inference|
 |test_analyzer_seq_pool1|||||Linux Inference|
+|||||||
+|||||||
+|||||||
+|||||||
+|||||||
 
 ### 注：所有单测原则上都应该被修复，仅用于临时禁用！
