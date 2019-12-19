@@ -1,4 +1,4 @@
-# OP Specification: Disabeling unit test is forbidden (English Version)
+# Deleting unit test is forbidden (English Version)
 
 ***
 
