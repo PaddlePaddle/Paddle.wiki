@@ -47,13 +47,13 @@
 
 ```
 ************************************
-There are one approved errors.
+It is forbidden to disable or delete the unit-tests.
+If you must delete it temporarily, please add it [https://github.com/PaddlePaddle/Paddle/wiki/unit-test-that-has-been-disabled-temporarily]
+Then you must have one RD (kolinwei(recommended) or zhouwei25 or luotao1) approval for the deletion of unit tests. 
 
-You must have one RD (zhouwei25 (recommended) or luotao1 or XiaoguangHu01 or phlrain or lanxianghit) approval for the deletion of unit tests.
+If you have any problems about deleting unit test, please read the specification [https://github.com/PaddlePaddle/Paddle/wiki/OP-Specification:-Disabeling-unit-test-is-forbidden]. 
 
-If you have any problems about deleting unit test, please read the specification [https://github.com/PaddlePaddle/Paddle/wiki/OP-Should-Not-Have-Unused-Input].
-
-You have deleted these unit tests :
+Following unit-tests are deleted in this PR:
 test_1
 test_2
 test_3
