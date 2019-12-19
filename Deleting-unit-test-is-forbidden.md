@@ -70,7 +70,7 @@ test_n
   4. 获得approval后请勿重新提交代码，直接重新运行CI即可，CI将会豁免单测检查；
   5. 请尽快修复单测，并从[临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/unit-test-that-has-been-disabled-temporarily)中移除。
 
-获得approval后以下信息将会出现在build_log中:
+- 获得approval后以下信息将会出现在build_log中:
 
 ```
 ===================================
