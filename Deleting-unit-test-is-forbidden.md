@@ -63,7 +63,7 @@ test_n
 ************************************
 ```
 
-- 相应的解决方案如下：
+- **相应的解决方案如下：**
 
  1. 原则上不允许禁用单测，请自行修改OP代码，直到单测通过；
 
@@ -75,7 +75,7 @@ test_n
 
  5. 请尽快修复单测，并从[临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/unit-test-that-has-been-disabled-temporarily)中移除。
 
-- 获得approval后以下信息将会出现在build_log中:
+- **获得approval后以下信息将会出现在build_log中：**
 
 ```
 ===================================
