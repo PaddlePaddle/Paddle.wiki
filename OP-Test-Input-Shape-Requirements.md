@@ -1,5 +1,5 @@
 # OP单测规范：OP单测必须含有大尺寸输入的测试用例
-
+[OP Test Input Shape Requirements (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/OP-Test-Input-Shape-Requirements-(English-Version))
 > 规范概要：
 > 
 > - 第1节，本规范说明
