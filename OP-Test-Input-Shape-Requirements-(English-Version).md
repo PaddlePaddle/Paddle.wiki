@@ -17,7 +17,7 @@
 - Op tests shape rule: the product of the input dimension of at least one test case must be greater than or equal to 100.
 
 ## 3. Check Of CI
-- The white list of this specification wil skip Specific OPs with limited input shape and OPs to be repaired. White list path: python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py
+- The white list of this specification wil skip specific OPs with limited input shape and OPs to be repaired. White list path: python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py
 - The whitelist will be checked in CI. If you need to modify it, please contact one of specific people for approval.
 
 ## 4. Suggestions for Check Failure
