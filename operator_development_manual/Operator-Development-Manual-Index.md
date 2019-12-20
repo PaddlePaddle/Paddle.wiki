@@ -8,3 +8,4 @@
 * [通用类Op数据类型须注册完整（Data types of generic Op must be fully registered）](https://github.com/PaddlePaddle/Paddle/wiki/Data-types-of-generic-Op-must-be-fully-registered)
 * [不允许禁用单测（Deleting-unit-test-is-forbidden）](https://github.com/PaddlePaddle/Paddle/wiki/Deleting-unit-test-is-forbidden)
 * [OP单测必须含有大尺寸输入的测试用例 （OP test must include the test case with large size input）](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-input-shape-requirements)
+* [Op单测必须调用check_grad （Grad checking is required for Op test）](https://github.com/PaddlePaddle/Paddle/wiki/Grad-checking-is-required-for-Op-test)
