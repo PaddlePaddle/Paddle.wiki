@@ -49,10 +49,10 @@
 ************************************
 It is forbidden to disable or delete the unit-test.
 
-If you must delete it temporarily, please add it [https://github.com/PaddlePaddle/Paddle/wiki/unit-test-that-has-been-disabled-temporarily]
+If you must delete it temporarily, please add it [https://github.com/PaddlePaddle/Paddle/wiki/Temporarily-disabled-Unit-Test]
 Then you must have one RD (kolinwei(recommended) or zhouwei25 or luotao1) approval for the deletion of unit-test. 
 
-If you have any problems about deleting unit-test, please read the specification [https://github.com/PaddlePaddle/Paddle/wiki/OP-Specification:-Disabeling-unit-test-is-forbidden]. 
+If you have any problems about deleting unit-test, please read the specification [https://github.com/PaddlePaddle/Paddle/wiki/Deleting-unit-test-is-forbidden]. 
 
 Following unit-tests are deleted in this PR:
 test_1
