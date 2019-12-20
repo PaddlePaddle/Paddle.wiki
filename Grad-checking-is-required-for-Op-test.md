@@ -1,4 +1,11 @@
 # 单测规范：反向Op必须调用check_grad
+
+***
+
+[Grad checking is required for Op test (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Grad-checking-is-required-for-Op-test-(English))
+
+***
+
 > 规范概要：
 >
 > - 第1节，背景
