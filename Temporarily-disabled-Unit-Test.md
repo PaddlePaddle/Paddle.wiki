@@ -2,7 +2,7 @@
 
 ### 负责人请填写GithubID，切勿直接填写姓名！
 
-|单测 (Unit-test)|负责人|禁用理由 (Disable Reason)|修复PR (Repair PR)|日期 (Date)|备注 (Notes)|
+|单测 (Unit-test)|负责人 (GithubID)|禁用理由 (Disable Reason)|修复PR (Repair PR)|日期 (Date)|备注 (Notes)|
 |---|---|---|---|---|---|
 |reduce_op_handle_test| | | |2018.3.24 [PR10744](https://github.com/PaddlePaddle/Paddle/pull/10744)|Linux/Mac/Win|
 |test_sync_batch_norm_pass|党青青|sync_batch是多卡运行，Windows不支持nccl|无需修复|2019.3.16 [PR16230](https://github.com/PaddlePaddle/Paddle/pull/16230)|Win|
