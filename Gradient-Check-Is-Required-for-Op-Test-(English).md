@@ -29,26 +29,27 @@ In Op's unit test, all cases that inherit OpTest need to call the check_grad met
 
 |number|case| reason | 
 |---|---|---|
-|1|Grad Op is not registered |grad check is meaningless| 
-|2|Python API test | grad checking is not required | 
-|3|other cases|grad check required for specific reasons|
+|1|Grad Op is not registered |Grad check is meaningless| 
+|2|Python API test | Grad check is not required | 
+|3|other cases|Grad check is not necessary for some reasons|
 
-- 对于情况1：监控机制会通过白名单EMPTY_GRAD_OP_LIST将其豁免
-- 对于情况2：单测需继承unittest.TestCase
-- 对于情况3：使用skip_check_grad_ci装饰器，描述需跳过check_grad监控的原因。
+- For case 1：Exempt it by whitelist `EMPTY_GRAD_OP_LIST`
+- For case 2：Test cases need to inherit `unittest.TestCase`
+- For case 3：use `@skip_check_grad_ci` and describe the reason for skipping check_grad CI.
 
-除特殊情况外，其他的单测均被要求进行梯度检查。
+## 3. Instructions of CI
+- When the unit test is decorated by `skip_check_grad_ci`, the `no_need_check_grad` attribute is added to the test case. 
+- When the unit test calls the `check_grad` or `check_grad_with_place` method, the attribute `exist_check_grad` is added to the test case. 
 
-## 3. CI检查方法
-当单测被skip_check_grad_ci装饰时，会为测试样例增加no_need_check_grad成员变量。当单测调用check_grad或check_grad_with_place方法时，会为测试样例增加成员变量exist_check_grad。在单测执行结束后，以下情况，check_grad的监控会被豁免：
+After the execution of the unit test, if the `check_grad` or `check_grad_with_place` method is not called, the AssertionError will be raised. Except for following cases:
 
-- 如果单测有成员变量no_need_check_grad，或者op_type在EMPTY_GRAD_OP_LIST白名单中
-- 输入为int8、bool类型时
+- If the test case has the attribute `no_need_check_grad`, or op_type is in the EMPTY_GRAD_OP_LIST whitelist
+- The data type of input is int8 or bool
 
-## 4. 未通过检查的修改建议
-当单测未通过check_grad的监控，可以参考以下建议进行修改：
+## 4. Suggestions Of Check Failure
+When the check fails, you can modify unit test by referring to the following suggestions:
 
-- 如果是非Op单测，例如：Python API测试，相应单测需继承unittest.TestCase
-- 如果有特殊原因不需要进行梯度检查，需使用skip_check_grad_ci装饰器，并描述原因。使用该装饰器需要特定人员审核。
+- If it is not Op test，for example, Python API test，the test case needs to inherit unittest.TestCase
+- If test case do not need to check grad for some reason, please use @skip_check_grad_ci and describe the reason. The use of this decorator requires the approval of specific reviewers.
 
-若遇到其他问题，请联系 @[zhangting2020](https://github.com/zhangting2020)
+If you encounter other problems, please contact @[zhangting2020](https://github.com/zhangting2020)
