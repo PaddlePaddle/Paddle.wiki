@@ -2,7 +2,7 @@
 
 ***
 
-[Grad checking is required for Op test (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Grad-checking-is-required-for-Op-test-(English))
+[Gradient Checking Is Required for Op Test (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Gradient-Check-Is-Required-for-Op-Test-(English))
 
 ***
 
