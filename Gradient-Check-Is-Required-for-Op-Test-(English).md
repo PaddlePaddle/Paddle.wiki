@@ -2,7 +2,7 @@
 
 ***
 
-[单测规范：反向Op必须调用check_grad (中文版)]())
+[单测规范：反向Op必须调用check_grad (中文版)](https://github.com/PaddlePaddle/Paddle/wiki/Gradient-Check-Is-Required-for-Op-Test))
 
 ***
 
