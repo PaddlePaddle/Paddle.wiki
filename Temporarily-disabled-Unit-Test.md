@@ -31,7 +31,7 @@
 |rnn_encoder_decoder|reyoung|||2018.2.12[PR8377](https://github.com/PaddlePaddle/Paddle/pull/8377)|Linux Inference|
 |understand_sentiment|chengduoZH（离职）|||2018.3.8[PR10480](https://github.com/PaddlePaddle/Paddle/pull/10480)|Linux Inference|
 |test_analyzer_dam|luotao01 Superjom|禁用DAM，临时修复issue https://github.com/PaddlePaddle/Paddle/issues/15032#issuecomment-455990914 等预测框架重构后修复单测||2019.5.21[PR17500](https://github.com/PaddlePaddle/Paddle/pull/17500)|Inference|
-|test_dist_mnist|wangxicoding|||更名为test_dist_mnist_train|
+|test_dist_mnist|wangxicoding|||2019.12.21[PR21874](https://github.com/PaddlePaddle/Paddle/pull/21874)|更名为test_dist_mnist_train|
 |||||||
 |||||||
 |||||||
