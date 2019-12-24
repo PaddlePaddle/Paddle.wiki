@@ -1,0 +1,45 @@
+# 单测规范：OP单测精度升级到float64
+
+***
+
+[Upgrade the precision of op test from float32 to float64 (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Upgrade-OP-Precision-to-Float64-(English))
+
+***
+
+> 规范概要：
+>
+> - 第1节，本规范的说明
+> - 第2节，本规范的检查方法
+> - 第3节，未满足本规范的修改建议
+>
+> 补充：
+>
+> 此规范在执行过程中，可能存在未考虑周全的地方。请大家积极反馈意见，在实施过程中不断补充与完善。
+
+## 1. 本规范的说明
+
+目前，大部分OP单测的精度是float32，而且误差阈值没有完全统一。为了进一步保证OP的正确性，提出OP单测精度升级到float64的规范。
+
+所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。如果OP单测的精度是float32，应该将精度升级到float64，同时通过统一误差阈值的前向和反向检查。
+
+OP单测的inputs会包含多个输入，将所有输入最高精度推断为该单测的精度，即float64>float32>float16>int64>int32>int16>int8>bool。
+当OP单测的精度升级为float64，前向检查的绝对误差阈值atol统一为0，反向检查的相对误差阈值max_relative_error统一为1e-7。
+
+## 2. 本规范的检查方法
+
+所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。如果单测精度是float32，在单测结束后会发现没有执行float64精度的check_grad，进行报错提醒。如果单测精度是float64，会设置统一的误差阈值，然后执行单测前向和反向检查。当无法通过标准误差阈值的检查，进行报错提醒。
+
+保存在EMPTY_GRAD_OP_LIST中OP没有反向计算，则会通过该白名单跳过必须执行float64精度check_grad的检查。
+当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须执行float64精度check_grad的检查。
+
+## 3. 未满足本规范的修改建议
+
+当OP单测没有满足精度升级到float64的规范，可以参考以下建议进行修改：
+
+- 如果该OP单测不需要调用OpTest基类的函数，继承的父类可以修改为unittest.TestCase
+- 如果该OP未实现反向计算，则不需要进行反向检查，可以保存到白名单EMPTY_GRAD_OP_LIST将其豁免。使用白名单需要特定人员审核
+- 如果该OP单测inputs类型是float32，将inputs中的输入类型改为float64，则该单测精度升级为float64，执行该单测查看是否满足规范
+- 如果该OP单测精度升级为float64后，不能满足规范，需要检查并修改OP内核计算的错误
+- 如果该OP因为特殊原因无法进行梯度检查或者无法达到标准误差阈值的要求，使用skip_check_grad_ci装饰器，并描述原因。使用该装饰器需要特定人员审核
+
+若遇到其他问题，请联系 @[juncaipeng](https://github.com/juncaipeng)
