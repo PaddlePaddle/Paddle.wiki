@@ -11,13 +11,15 @@
 > 1. You may find some aspects that are not taken into account in the existing specifications, which need to be continuously supplemented and improved during the implementation process. Please feel free to give your feedback.
 
 ## 1. Explanations Of The Specification
-- The test case with small shape in OP tests cannot cover enough range. In order to better ensure the coverage of OP tests, this specification is proposed. The corresponding detections are added to Op tests, and CI will check the white list of this specification.
+There is a problem that the input shape is too small in several OP tests, which leads to incomplete test. The grad check of some kernels is related to the size of the input shape. If the input shape is too small, the grad check passes, but it may still have problems. 
+
+In order to better ensure the coverage of OP tests, this specification is proposed. The corresponding detections are added to Op tests, and CI will check the white list of this specification.
 
 ## 2. Checks Of The Specification
 - Op tests shape rule: the product of the input dimension of at least one test case must be greater than or equal to 100.
 
 ## 3. Check Of CI
-- The white list of this specification wil skip specific OPs with limited input shape and OPs to be repaired. White list path: python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py
+- The white list of this specification wil skip specific OPs with limited input shape and OPs to be repaired. White list path: [python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py]((https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py))
 - The whitelist will be checked in CI. If you need to modify it, please contact one of specific people for approval.
 
 ## 4. Suggestions for Check Failure
