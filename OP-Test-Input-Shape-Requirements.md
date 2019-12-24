@@ -12,13 +12,15 @@
 > 1. 规范在执行过程中，可能会发现现有规范未考虑到的方面，需要在实施过程中不断补充与完善，也请大家积极反馈意见。
 
 ## 1. 本规范说明
-目前，OP单测中存在输入shape小导致测试用例覆盖范围小的问题。为了更好得保证Op单测覆盖范围，提出了本条规范，在OpTest中添加了相应检测方法，在CI中添加了对本规范白名单的检查。
+目前，OP单测中存在输入shape过小导致测试不够健全的问题。原因是有些kernel的反向计算会与shape大小有关系，如果shape太小，反向梯度检查通过，但是反向计算可能依然有问题。 
+
+为了更好得保证Op单测覆盖范围，提出了本条规范，在OpTest中添加了相应检测方法，在CI中添加了对本规范白名单的检查。
 
 ## 2. 本规范检查内容
 - OP单测中需要满足条件：至少有1个测试用例的输入维度的乘积大于等于100。
 
 ## 3. CI检查方法
-- 背景：对于输入shape有限制的OP，和一些待修复的OP，加入本规范的白名单，跳过检查。白名单路径：python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py
+- 背景：对于输入shape有限制的OP，和一些待修复的OP，加入本规范的白名单，跳过检查。白名单路径：[python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py)
 - CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
 
 ## 4. 未通过检查的修改建议
