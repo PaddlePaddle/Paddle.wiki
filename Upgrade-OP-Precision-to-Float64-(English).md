@@ -1,4 +1,4 @@
-# Upgrade the precision of op test from float32 to float64 (English Version)
+# Upgrade the precision of op test from float32 to float64
 
 ***
 
