@@ -9,3 +9,4 @@
 * [不允许禁用单测（Deleting-unit-test-is-forbidden）](https://github.com/PaddlePaddle/Paddle/wiki/Deleting-unit-test-is-forbidden)
 * [OP单测必须含有大尺寸输入的测试用例 （OP test must include the test case with large size input）](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-input-shape-requirements)
 * [Op单测必须调用check_grad （Gradient check is required for Op test）](https://github.com/PaddlePaddle/Paddle/wiki/Gradient-Check-Is-Required-for-Op-Test)
+* [单测精度升级到float64 (Upgrade the precision of op test from float32 to float64) ](https://github.com/PaddlePaddle/Paddle/wiki/Upgrade-OP-Precision-to-Float64)
