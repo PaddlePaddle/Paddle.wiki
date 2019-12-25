@@ -79,7 +79,7 @@
 Build Log中会出现类似如下的报错信息：
 
 ```
-[Step 1/1] 0 . More data_type of new operator should be regitered in your PR. Please make sure that both float/double (or int/int64_t) have been regitered. You must have one RD (Aurelius84 or liym27 or zhhsplendid)approval for the data_type registration of new operator.
+[Step 1/1] 0 . More data_type of new operator should be registered in your PR. Please make sure that both float/double (or int/int64_t) have been registered. You must have one RD (Aurelius84 or liym27 or zhhsplendid)approval for the data_type registration of new operator.
 [03:56:30]	[Step 1/1] 
 [03:56:30]	[Step 1/1] There are 1 approved errors.
 [03:56:30]	[Step 1/1] ****************
