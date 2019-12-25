@@ -76,7 +76,16 @@ Incremental checking of this specification has been enabled in `PR_CI_CPU_Py2`. 
 |int| Not Allowed | Need support int64_t| 
 
 An error message similar to the following will appear in the Build Log:
-
+```
+[Step 1/1] 0 . More data_type of new operator should be registered in your PR. Please make sure that both float/double (or int/int64_t) have been registered. You must have one RD (Aurelius84 or liym27 or zhhsplendid)approval for the data_type registration of new operator.
+[03:56:30]	[Step 1/1] 
+[03:56:30]	[Step 1/1] There are 1 approved errors.
+[03:56:30]	[Step 1/1] ****************
+[03:56:31]	[Step 1/1] + expand_test_a float int
+[03:56:31]	[Step 1/1] + expand_test_b double float int
+[03:56:31]	[Step 1/1] + expand_test_c float
+[03:56:39]	[Step 1/1] Process exited with code 1
+```
 
 Please modify your codes according to the error message to achieve the purpose of compatibility upgrade. If it is confirmed that the upgrade cannot be compatible, please find the relevant approvers(there is a list of approvers in CI Build Log) to review the code and at least one approval is required.
 
