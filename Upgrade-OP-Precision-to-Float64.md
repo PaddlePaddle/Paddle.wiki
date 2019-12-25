@@ -11,6 +11,7 @@
 > - 第1节，本规范的说明
 > - 第2节，本规范的检查方法
 > - 第3节，未满足本规范的修改建议
+> - 第4节，验证是否满足本规范
 >
 > 补充：
 >
@@ -42,6 +43,8 @@ OP单测的inputs会包含多个输入，将所有输入最高精度推断为该
 - 如果该OP单测精度升级为float64后，不能满足规范，需要检查并修改OP内核计算的错误
 - 如果该OP因为特殊原因无法进行梯度检查或者无法达到标准误差阈值的要求，使用skip_check_grad_ci装饰器，并描述原因。使用该装饰器需要特定人员审核
 
-按照上述方法修改OP对应的所有单测后，将该OP从NO_FP64_CHECK_GRAD_OP_LIST(在unittests/op_accuracy_white_list.py)删除，如果CI可以跑通，则验证该OP所有单测的精度升级为float64了。
+## 4. 验证是否满足本规范
+
+按照上述方法修改OP的所有单测后，将该OP从白名单(unittests/op_accuracy_white_list.py中的NO_FP64_CHECK_GRAD_OP_LIST)删除，如果CI可以跑通，则验证该OP满足本规范。
 
 若遇到其他问题，请联系 @[juncaipeng](https://github.com/juncaipeng)
