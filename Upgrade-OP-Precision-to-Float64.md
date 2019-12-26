@@ -39,7 +39,7 @@ OP单测的inputs会包含多个输入，将所有输入最高精度推断为该
 
 当OP单测没有满足精度升级到float64的规范，可以参考以下建议进行修改：
 
-- 如果该OP单测不需要调用OpTest基类的函数，继承的父类可以修改为unittest.TestCase,[参考示例](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/test_basic_lstm_unit_op.py#L61)
+- 如果该OP单测不需要调用OpTest基类的函数，继承的父类可以修改为unittest.TestCase，参考[示例](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/test_basic_lstm_unit_op.py#L61)
 - 如果该OP未实现反向计算，则不需要进行反向检查，可以保存到白名单[EMPTY_GRAD_OP_LIST](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_check_grad_white_list.py#L17)将其豁免。使用白名单需要特定人员审核
 - 如果该OP单测inputs类型是float32，将inputs中的输入类型改为float64，则该单测精度升级为float64，然后执行该单测查看是否满足规范
 - 如果该OP单测精度升级为float64后，不能满足规范，需要检查并修改OP内核计算的错误
