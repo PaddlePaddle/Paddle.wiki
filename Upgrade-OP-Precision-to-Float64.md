@@ -23,12 +23,14 @@
 
 所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。如果OP单测的精度是float32，应该将精度升级到float64，同时通过统一误差阈值的前向和反向检查。
 
-OP单测的inputs会包含多个输入，将所有输入最高精度推断为该单测的精度，即float64>float32>float16>int64>int32>int16>int8>bool。
-当OP单测的精度升级为float64，前向检查的绝对误差阈值atol统一为0，反向检查的相对误差阈值max_relative_error统一为1e-7。
+OP单测的inputs会包含多个输入，将所有输入最高精度推断为该单测的精度，即`float64>float32>float16>int64>int32>int16>int8>bool`。
+当OP单测的精度升级为`float64`，前向检查的绝对误差阈值`atol=0`，反向检查的相对误差阈值`max_relative_error=1e-7`。
 
 ## 2. 本规范的检查方法
 
-所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。如果单测精度是float32，在单测结束后会发现没有执行float64精度的check_grad，进行报错提醒。如果单测精度是float64，会设置统一的误差阈值，然后执行单测前向和反向检查。当无法通过标准误差阈值的检查，进行报错提醒。
+所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。
+- 如果单测精度是float32，在单测结束后会发现没有执行float64精度的check_grad，进行报错提醒。
+- 如果单测精度是float64，会设置统一的误差阈值，然后执行单测前向和反向检查。当无法通过标准误差阈值的检查，进行报错提醒。
 
 保存在EMPTY_GRAD_OP_LIST中OP没有反向计算，则会通过该白名单跳过必须执行float64精度check_grad的检查。
 当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须执行float64精度check_grad的检查。
@@ -45,6 +47,6 @@ OP单测的inputs会包含多个输入，将所有输入最高精度推断为该
 
 ## 4. 验证是否满足本规范
 
-按照上述方法修改OP的所有单测后，将该OP从白名单(unittests/op_accuracy_white_list.py中的NO_FP64_CHECK_GRAD_OP_LIST)删除，如果CI可以跑通，则验证该OP满足本规范。
+按照上述方法修改OP的所有单测后，将该OP从白名单([python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py)中的NO_FP64_CHECK_GRAD_OP_LIST)删除，如果CI可以跑通，则验证该OP满足本规范。
 
 若遇到其他问题，请联系 @[juncaipeng](https://github.com/juncaipeng)
