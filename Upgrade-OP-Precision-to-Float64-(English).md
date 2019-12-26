@@ -46,6 +46,6 @@ If the op test does no meet the specification of upgrading the precision to floa
 - If the op is unable to perform gradient check or meet the standard error threshold due to special reasons, use the decorator of [skip_check_grad_ci](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/op_test.py#L149), which also requires specific review.
 
 ## 4. Verify Meeting the Specification
-After fixing the op test according to the suggestions, you should delete the op from [NO_FP64_CHECK_GRAD_OP_LIST](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py#L16) and push your modification to paddlepaddle. If your code passes the CI check, the op meets the specification.
+After fixing the op test according to the suggestions, you should delete the op from [NO_FP64_CHECK_GRAD_OP_LIST](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py#L16) and push your code to paddlepaddle. If it passes the CI check, the op meets the specification.
 
 If you have other problems, please contact @[juncaipeng](https://github.com/juncaipeng)
