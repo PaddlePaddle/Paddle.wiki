@@ -15,4 +15,4 @@
   * [Op单测必须调用check_grad （Gradient check is required for Op test）](https://github.com/PaddlePaddle/Paddle/wiki/Gradient-Check-Is-Required-for-Op-Test)
   * [OP单测中精度不容许自行放大阈值 (Default Threshold Value Of Accuracy Test Should Not Modified)](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements)
   * [单测精度升级到float64  (Upgrade the precision of op test from float32 to float64) ](https://github.com/PaddlePaddle/Paddle/wiki/Upgrade-OP-Precision-to-Float64)
-  * [OP单测不运行禁用compile/runtime一致性检测方法（Disable compile_vs_runtime check is forbidden in op test）](https://github.com/PaddlePaddle/Paddle/wiki/Compile_vs_Runtime-Check-Specification)
+  * [OP单测不运行禁用compile/runtime一致性检测方法（It's forbidden to disable compile_vs_runtime check in op test）](https://github.com/PaddlePaddle/Paddle/wiki/Compile_vs_Runtime-Check-Specification)
