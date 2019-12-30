@@ -2,7 +2,7 @@
 
 ***
 
-[Compile_vs_runtime Check Is Required for Op Test (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Gradient-Check-Is-Required-for-Op-Test-(English))
+[Compile_vs_runtime Check Is Required for Op Test (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/Compile_vs_Runtime-Check-Specification(English))
 
 ***
 
