@@ -23,17 +23,18 @@
 
 所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。如果OP单测的精度是float32，应该将精度升级到float64，同时通过统一误差阈值的前向和反向检查。
 
-OP单测的inputs会包含多个输入，将所有输入最高精度推断为该单测的精度，即`float64>float32>float16>int64>int32>int16>int8>bool`。
-当OP单测的精度升级为`float64`，前向检查的绝对误差阈值`atol=0`，反向检查的相对误差阈值`max_relative_error=1e-7`。
+具体来说，OP单测的inputs会包含多个输入，将所有输入最高精度推断为该单测的精度，即`float64>float32>float16>int64>int32>int16>int8>bool`。
+当OP单测的精度升级为`float64`后，前向检查的绝对误差阈值统一为`atol=0`，反向检查的相对误差阈值统一为`max_relative_error=1e-7`。
 
 ## 2. 本规范的检查方法
 
 所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。
 - 如果单测精度是float32，在单测结束后会发现没有执行float64精度的check_grad，进行报错提醒。报错信息如 `AssertionError: This test of ** op needs check_grad with fp64 precision.`。
-- 如果单测精度是float64，会设置统一的误差阈值，然后执行单测前向和反向检查。当无法通过标准误差阈值的检查，进行报错提醒，报错信息如 `AssertionError: ** Variable ** max gradient diff ** over limit 1e-7`。
+- 如果单测精度是float64，前向检查的绝对误差阈值统一为`atol=0`，反向检查的相对误差阈值统一为`max_relative_error=1e-7`，然后执行单测前向和反向检查。当无法通过标准误差阈值的检查，进行报错提醒，报错信息如 `AssertionError: ** Variable ** max gradient diff ** over limit 1e-7`。
 
-保存在EMPTY_GRAD_OP_LIST中OP没有反向计算，则会通过该白名单跳过必须执行float64精度check_grad的检查。
-当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须执行float64精度check_grad的检查。
+特殊情况：
+- 保存在EMPTY_GRAD_OP_LIST中OP没有反向计算，则会通过该白名单跳过必须执行float64精度check_grad的检查。
+- 当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须执行float64精度check_grad的检查。
 
 ## 3. 未满足本规范的修改建议
 
