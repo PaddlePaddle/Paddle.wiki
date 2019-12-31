@@ -40,11 +40,11 @@
 
 当OP单测没有满足精度升级到float64的规范，可以参考以下建议进行修改：
 
-- 如果该OP单测不需要调用OpTest基类的函数，继承的父类可以修改为unittest.TestCase。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21460)
-- 如果该OP未实现反向计算，则不需要进行反向检查，可以保存到白名单EMPTY_GRAD_OP_LIST将其豁免。使用白名单需要特定人员审核。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21383)
-- 如果该OP单测inputs类型是float32，将inputs中的输入类型改为float64，则该单测精度升级为float64，然后执行该单测查看是否满足规范。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21847)
+- 如果该OP单测不需要调用OpTest基类的函数，继承的父类可以修改为unittest.TestCase。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21460)。
+- 如果该OP未实现反向计算，则不需要进行反向检查，可以保存到白名单EMPTY_GRAD_OP_LIST将其豁免。使用白名单需要特定人员审核。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21383)。
+- 如果该OP单测inputs类型是float32，将inputs中的输入类型改为float64，则该单测精度升级为float64，然后执行该单测查看是否满足规范。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21847)。
 - 如果该OP单测精度升级为float64后，不能满足规范，需要检查并修改OP内核计算的错误
-- 如果该OP因为特殊原因无法进行梯度检查或者无法达到标准误差阈值的要求，使用skip_check_grad_ci装饰器，并描述原因。使用该装饰器需要特定人员审核。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21836)
+- 如果该OP因为特殊原因无法进行梯度检查或者无法达到标准误差阈值的要求，使用skip_check_grad_ci装饰器，并描述原因。使用该装饰器需要特定人员审核。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21836)。
 
 ## 4. 验证是否满足本规范
 
