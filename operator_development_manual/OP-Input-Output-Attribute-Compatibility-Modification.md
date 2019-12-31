@@ -77,7 +77,7 @@ For OP 'slice':
 2. 打印develop分支的op desc，执行   
 `python tools/print_op_desc.py  > OP_DESC_DEV.spec` 
 3. 拉取PR分支代码，编译并安装Paddle
-4. 打印develop分支的op desc，执行   
+4. 打印PR分支的op desc，执行   
 `python tools/print_op_desc.py  > OP_DESC_PR.spec` 
 5. 对比两个op desc（两个文件的顺序不能交换），执行   
 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec` 
