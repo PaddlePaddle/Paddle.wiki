@@ -28,7 +28,7 @@ OP在编译时（compile-time）和运行时(runtime)会分别执行一次infers
 **特殊情况**：
 
 - 对于特殊情况：监控机制会通过白名单COMPILE_RUN_OP_WHITE_LIST将其豁免
-    白名单位置：`python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py`，可以通过将op名称加入`COMPILE_RUN_OP_WHITE_LIST `跳过“编译时/运行时一致性检查”
+    白名单位置：[python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py](https://github.com/PaddlePaddle/Paddle/tree/develop)，可以通过将op名称加入`COMPILE_RUN_OP_WHITE_LIST` 跳过“编译时/运行时一致性检查”
 
 除特殊情况外，其他的单测均被要求进行"编译时/运行时一致性”检查。
 
