@@ -17,12 +17,11 @@
 > You may find some aspects that are not taken into account in the existing specifications, which need to be continuously supplemented and improved during the implementation process. Please feel free to give your feedback.
 
 ## 1. Background
-At present, there is a problem in the OP unit tests that the gradient check is not performed or is disabled. In order to ensure the correct implementation of all Grad Ops, this specification is proposed, and corresponding checks are added in CI. Except for special cases, all Op unit tests need to call the check_grad method.
-
+Each op will execute infershape() twice in compile time and runtime. In order to ensure the consistency of information, the compile_vs_runtime check method is added to the op test in this specification. At present, it mainly checks whether the lod_level of compile time and runtime is consistent when the output is lodsensor. In this specification, incremental check is added to CI. Except for special cases, each op’s unit test can not skip compile_vs_runtime check.
 
 ## 2. Details of The Specification
 
-In Op's unit test, all cases that inherit OpTest need to call the check_grad method for gradient checking except for some special cases.
+In Op's unit test, all cases that inherit OpTest need to call the compile_vs_runtime check method automatically.
 
 **special cases**：
 
