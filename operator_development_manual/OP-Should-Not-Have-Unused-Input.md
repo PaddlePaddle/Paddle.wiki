@@ -17,7 +17,7 @@
 > 2. 当前白名单中的OP需要进一步确认未通过的原因，对于可通过修改OP代码解决的，需要进行相应的修改。
 
 ## 本规范的背景
-目前，Paddle中OP的input是通过`OpMaker/GradOpMaker`中注册的。然而，部分OP存在着注册了一些input，单实际kernel计算中未使用该input的问题。该问题会导致:
+目前，Paddle中OP的input是通过`OpMaker/GradOpMaker`中注册的。然而，部分OP存在着注册了一些input，但实际kernel计算中未使用该input的问题。该问题会导致:
 
 * 显存（内存）浪费。在显存（内存）回收（GC）/复用等策略中，需要计算引用计数，如果某个variable被设置OP的input，则引用计数会+1，如果该input实际上并未使用，则会导致该input的存活时间变长，不能及时回收或复用。
 
