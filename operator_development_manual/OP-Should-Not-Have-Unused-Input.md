@@ -1,5 +1,7 @@
 # OP规范：OP中不允许注册未使用的Input
 
+[**OP Specification: OP Should Not Have Unused Input (English)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Should-Not-Have-Unused-Input)
+
 > 规范概要：
 > 
 > - 第1节，本规范的背景
