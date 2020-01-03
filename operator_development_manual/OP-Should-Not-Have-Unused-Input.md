@@ -2,7 +2,7 @@
 
 ***
 
-[**OP Specification: OP Should Not Have Unused Input (English)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Should-Not-Have-Unused-Input (English))
+[**OP Specification: OP Should Not Have Unused Input (English)**](https://github.com/PaddlePaddle/Paddle/wiki/OP-Should-Not-Have-Unused-Input(English))
 
 ***
 > 规范概要：
