@@ -26,7 +26,7 @@
 因此，为了检查提高Paddle的显存（内存）性能，减少OP中未使用的input，提出了本条规范，并在CI中添加了相应的检查方法。
 
 ## 本规范的检查方法
-* 在OpKernel运行前，初始化一个`ThreadLocal set`，用于记录该使用的input。
+* 在OpKernel运行前，初始化一个`ThreadLocal set`，用于记录该OP计算过程中使用的input。
 在调用`ExecutionContext`的`Input / MultiInputVar / MultiInput / Inputs`等接口的时候记录使用的input的name，加入set中。
 * 在OpKernel运行后，将OP的inputs与set进行比较，找出未使用的input。
   * 跳过使用`mkldnn`的OP，因为`mkldnn`使用特殊的内存复用方法且运行在CPU，不影响显存。
