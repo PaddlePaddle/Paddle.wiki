@@ -34,6 +34,6 @@ You can exempt it by describing the reason for skipping compile_vs_runtime check
 ## 4. Suggestions Of Check Failure
 When the check fails, you can modify unit test by referring to the following suggestions:
 
-- Lod level need to be set in Op->InferShape()
+- Lod level need to be set in `Op->InferShape()`
 
 If you encounter other problems, please contact @[DannyIsFunny](https://github.com/DannyIsFunny)
