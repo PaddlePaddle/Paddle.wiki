@@ -9,8 +9,8 @@
 >
 > - Section 1, Background
 > - Section 2, Details of The Specification
-> - Section 2, Instructions of CI
-> - Section 2, Suggestions Of Check Failure
+> - Section 3, Instructions of CI
+> - Section 4, Suggestions Of Check Failure
 >
 > Supplementary Note：
 >
