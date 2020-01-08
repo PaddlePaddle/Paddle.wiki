@@ -25,7 +25,7 @@ In Op's unit test, all cases that inherit OpTest need to call the compile_vs_run
 
 **special cases**：
 
-You can exempt it by describing the reason for skipping compile_vs_runtime check and add it to whitelist `COMPILE_RUN_OP_WHITE_LIST `.
+You can exempt it by describing the reason for skipping compile_vs_runtime check and add it to whitelist `COMPILE_RUN_OP_WHITE_LIST`.
  White list location: `python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py`
 
 ## 3. Instructions of CI
