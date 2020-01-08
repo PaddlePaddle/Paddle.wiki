@@ -1,7 +1,7 @@
 # OP Test Specification：Compile_vs_runtime Check is required for Op test 
 ***
 
-[单测规范：Op单测必须通过“编译时/运行时一致性检查”](https://github.com/PaddlePaddle/Paddle/wiki/Compile_vs_Runtime-Check-Specification))
+[单测规范：Op单测必须通过“编译时/运行时一致性检查”](https://github.com/PaddlePaddle/Paddle/wiki/Compile_vs_Runtime-Check-Specification)
 
 ***
 
@@ -25,7 +25,7 @@ In Op's unit test, all cases that inherit OpTest need to call the compile_vs_run
 
 **special cases**：
 
-You can exempt it by describing the reason for skipping compile_vs_runtime check and add it to whitelist `EMPTY_GRAD_OP_LIST`.
+You can exempt it by describing the reason for skipping compile_vs_runtime check and add it to whitelist `COMPILE_RUN_OP_WHITE_LIST `.
  White list location: `python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py`
 
 ## 3. Instructions of CI
