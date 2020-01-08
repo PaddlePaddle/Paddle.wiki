@@ -29,7 +29,7 @@ You can exempt it by describing the reason for skipping compile_vs_runtime check
  White list location: `python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py`
 
 ## 3. Instructions of CI
-- When the white list file 'compile_vs_runtime_white_list.py' is modified, CI incremental detection will be triggered, you need to describe the reason for skipping compile_vs_runtime check and ask for specific personnel to review 
+- When the white list file `compile_vs_runtime_white_list.py` is modified, CI incremental detection will be triggered, you need to describe the reason for skipping compile_vs_runtime check and ask for specific personnel to review 
 
 ## 4. Suggestions Of Check Failure
 When the check fails, you can modify unit test by referring to the following suggestions:
