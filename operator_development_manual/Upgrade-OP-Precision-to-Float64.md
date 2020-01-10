@@ -47,7 +47,7 @@
 
 ## 4. 验证是否满足本规范
 
-验证修复将精度从float32升级到float64的OP单测：
+验证修复精度从float32升级到float64的OP单测：
 - 将该OP从白名单([python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py)中的NO_FP64_CHECK_GRAD_OP_LIST)删除；
 - 在本地或者提交PR执行该单测；
 - 如果执行没有错误，则验证该OP单测满足本规范。如果报错提示无法通过统一误差阈值的前向和反向检查，则需要参考“3. 未满足本规范的修改建议”继续修改。
