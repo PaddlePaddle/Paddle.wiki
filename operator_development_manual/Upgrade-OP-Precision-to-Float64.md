@@ -47,10 +47,16 @@
 
 ## 4. 验证是否满足本规范
 
-对于精度为float32的OP单测，升级精度为float64后：首先，将该OP从白名单([python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py)中的NO_FP64_CHECK_GRAD_OP_LIST)删除；然后，在本地或者提交PR执行该单测；最后，如果执行没有错误，则验证该OP单测满足本规范。如果报错提示无法通过标准误差阈值的前向和反向检查，则需要参考“3. 未满足本规范的修改建议”继续修改。
+验证修复将精度从float32升级到float64的OP单测：
+- 将该OP从白名单([python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py)中的NO_FP64_CHECK_GRAD_OP_LIST)删除；
+- 在本地或者提交PR执行该单测；
+- 如果执行没有错误，则验证该OP单测满足本规范。如果报错提示无法通过统一误差阈值的前向和反向检查，则需要参考“3. 未满足本规范的修改建议”继续修改。
 
-对于精度为float64、无法通过标准误差阈值检查的OP单测，修复计算错误的问题后：首先，检查该OP是否在白名单（[python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py)中的NEED_FIX_FP64_CHECK_GRAD_THRESHOLD_OP_LIST）中，并将该OP从白名单删除；然后，在本地或者提交PR执行该单测；最后，如果执行没有错误，则验证该OP单测满足本规范。
+验证修复精度为float64、无法通过标准误差阈值检查的OP单测：
+- 检查该OP是否在白名单（[python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py)中的NEED_FIX_FP64_CHECK_GRAD_THRESHOLD_OP_LIST），如果是，将该OP从白名单删除；
+- 在本地或者提交PR执行该单测；
+- 如果执行没有错误，则验证该OP单测满足本规范。
 
-对于修复单测满足本规范的PR，同样需要将该OP从白名单(op_accuracy_white_list.py)中删除。
+对于修复单测满足本规范的PR，在review之前，请检查将该OP从对应的白名单中删除。
 
 若遇到其他问题，请联系 @[juncaipeng](https://github.com/juncaipeng)
