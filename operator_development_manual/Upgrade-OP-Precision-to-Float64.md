@@ -23,8 +23,8 @@
 
 所有继承OpTest的OP单测，会根据inputs的类型推断单测精度。如果OP单测的精度是float32，应该将精度升级到float64，同时通过统一误差阈值的前向和反向检查。
 
-具体来说，OP单测的inputs会包含多个输入，将所有输入最高精度推断为该单测的精度，即`float64>float32>float16>int64>int32>int16>int8>bool`。
-当OP单测的精度升级为`float64`后，前向检查的绝对误差阈值会统一为`atol=0`，反向检查的相对误差阈值会统一为`max_relative_error=1e-7`，即是在继承OpTest的单测中设置误差阈值都是无效的。注意，虽然统一 `max_relative_error=1e-7`，但是在单测反向检查中，实质是根据需要检查的数值大小使用分段的阈值，具体为：如果数值小于1e-10，要求绝对误差小于1e-10；如果数值在1e-10到1e-8之间，要求相对误差小于1e-3；如果数值在1e-8到1e-6之间，要求相对误差小于1e-5；如果数值大于1e-6，要求相对误差小于1e-7。
+具体来说，OP单测的inputs会包含多个输入，将所有输入的最高精度推断为该单测的精度，即`float64>float32>float16>int64>int32>int16>int8>bool`。
+当OP单测的精度升级为`float64`后，前向检查的绝对误差阈值会统一为`atol=0`，反向检查的相对误差阈值会统一为`max_relative_error=1e-7`，即在继承OpTest的单测中设置误差阈值都是无效的。注意，虽然统一 `max_relative_error=1e-7`，但是在单测反向检查中，实质是根据需要检查的数值大小使用分段的阈值，具体为：如果数值小于1e-10，要求绝对误差小于1e-10；如果数值在1e-10到1e-8之间，要求相对误差小于1e-3；如果数值在1e-8到1e-6之间，要求相对误差小于1e-5；如果数值大于1e-6，要求相对误差小于1e-7。
 
 ## 2. 本规范的检查方法
 
@@ -34,19 +34,23 @@
 
 特殊情况：
 - 当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须执行float64精度check_grad的检查。
-- 当OP没有反向计算，则会自动跳过必须执行float64精度check_grad的检查。
+- 当OP没有反向计算，会自动跳过必须执行float64精度check_grad的检查。
 
 ## 3. 未满足本规范的修改建议
 
-当OP单测没有满足精度升级到float64的规范，可以参考以下建议进行修改：
+当OP单测没有满足本规范，可以参考以下建议进行修改：
 
-- 如果该OP单测不需要调用OpTest基类的函数，继承的父类可以修改为unittest.TestCase。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21460)。
-- 如果该OP单测inputs类型是float32，请将inputs中的输入类型改为float64，即该单测精度升级为float64。然后，参考“4.验证是否满足本规范”，在本地或者通过提交PR执行该单测，测试该OP单测是否满足规范。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21847)。
-- 如果该OP单测精度升级为float64后，不能通过统一误差阈值的前向和反向检查，则需要定位并修改OP计算的错误。
+- 如果该OP单测不需要调用OpTest基类的检查函数，则可以修改该OP单测的父类为unittest.TestCase。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21460)。
+- 如果该OP单测的精度为float32，请参考“1. 本规范的说明”，将该单测精度升级为float64，即修改单测inputs中的输入类型为float64。然后参考“4.验证是否满足本规范”进行验证。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21847)。
+- 如果该OP单测精度为float64，但是不能通过统一误差阈值的前向和反向检查，则需要定位并修改OP内部计算的错误，然后参考“4.验证是否满足本规范”进行验证。
 - 如果该OP因为特殊原因无法进行梯度检查或者无法达到标准误差阈值的要求，请使用skip_check_grad_ci装饰器，并描述原因。使用该装饰器需要特定人员审核。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/21836)。
 
 ## 4. 验证是否满足本规范
 
-按照上述方法修改OP的所有单测后，将该OP从白名单([python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py)中的NO_FP64_CHECK_GRAD_OP_LIST)删除，如果CI可以跑通，则验证该OP满足本规范。
+对于精度为float32的OP单测，升级精度为float64后：首先，将该OP从白名单([python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py)中的NO_FP64_CHECK_GRAD_OP_LIST)删除；然后，在本地或者提交PR执行该单测；最后，如果执行没有错误，则验证该OP单测满足本规范。如果报错提示无法通过标准误差阈值的前向和反向检查，则需要参考“3. 未满足本规范的修改建议”继续修改。
+
+对于精度为float64、无法通过标准误差阈值检查的OP单测，修复计算错误的问题后：首先，检查该OP是否在白名单（[python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py)中的NEED_FIX_FP64_CHECK_GRAD_THRESHOLD_OP_LIST）中，并将该OP从白名单删除；然后，在本地或者提交PR执行该单测；最后，如果执行没有错误，则验证该OP单测满足本规范。
+
+对于修复单测满足本规范的PR，同样需要将该OP从白名单(op_accuracy_white_list.py)中删除。
 
 若遇到其他问题，请联系 @[juncaipeng](https://github.com/juncaipeng)
