@@ -1,4 +1,4 @@
-# OP Test Specification：Compile_vs_runtime Check is required for Op test 
+# It is required to include batch size 1 LoDTensor input in sequence OP test
 ***
 
 [Sequence相关Op单测中必须包含batch size为1的LoDTensor输入](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-batch-size-1-LoDTensor-input-in-sequence-OP-test)
