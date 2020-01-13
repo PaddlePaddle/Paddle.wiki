@@ -37,4 +37,4 @@ When the check fails, you can modify unit test by referring to the following sug
 - check if this op has a unittest file named "python/paddle/fluid/tests/unittests/sequence/test_${op_name}.py"
 - check if the unittest has get_sequence_batch_size_1_input function call at least once to get LoDTensor input with batch size 1.
 
-If you encounter other problems, please contact @[DannyIsFunny](https://github.com/DannyIsFunny)
+If you encounter other problems, please contact @[songyouwei](https://github.com/songyouwei)
