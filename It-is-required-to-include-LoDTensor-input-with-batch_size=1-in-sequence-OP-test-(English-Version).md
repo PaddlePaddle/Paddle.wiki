@@ -21,12 +21,12 @@ For a one-dimensional LOD, the number of LODs can be understood as the value of 
 
 ## 2. Details of The Specification
 
-In Op's unit test, it is required to call OpTest's `get_sequence_batch_size_1_input` method at least once to get LoDTensor input with batch size = 1.
+**inspection scope**: In Op's unit test, it is required to call `Class OpTest`'s `get_sequence_batch_size_1_input` method at least once to get LoDTensor input with batch size = 1.
 
 **special cases**：
 
-You can exempt it by describing the reason for skipping this check and add it to whitelist `NEED_TO_FIX_OP_LIST `.
- White list location: [python/paddle/fluid/tests/unittests/white_list/check_op_sequence_batch_1_input_white_list.py](https://github.com/PaddlePaddle/Paddle/tree/develop/python/paddle/fluid/tests/unittests/white_list/check_op_sequence_batch_1_input_white_list.py)
+- You can exempt it by describing the reason for skipping this check and add it to whitelist `NEED_TO_FIX_OP_LIST`.
+- White list location: [python/paddle/fluid/tests/unittests/white_list/check_op_sequence_batch_1_input_white_list.py](https://github.com/PaddlePaddle/Paddle/tree/develop/python/paddle/fluid/tests/unittests/white_list/check_op_sequence_batch_1_input_white_list.py)
 
 ## 3. Instructions of CI
 - When the white list file `check_op_sequence_batch_1_input_white_list.py` is modified, CI incremental detection will be triggered, you need to describe the reason for skipping this check and ask for specific personnel to review 
@@ -34,7 +34,7 @@ You can exempt it by describing the reason for skipping this check and add it to
 ## 4. Suggestions Of Check Failure
 When the check fails, you can modify unit test by referring to the following suggestions:
 
-- check if this op has a unittest file named "python/paddle/fluid/tests/unittests/sequence/test_${op_name}.py"
-- check if the unittest has get_sequence_batch_size_1_input function call at least once to get LoDTensor input with batch size 1.
+- check if the op has a unittest file named "python/paddle/fluid/tests/unittests/sequence/test_${op_name}.py"
+- check if the unittest has `Class OpTest`'s `get_sequence_batch_size_1_input` function call at least once to get LoDTensor input with batch size 1.
 
 If you encounter other problems, please contact @[songyouwei](https://github.com/songyouwei)
