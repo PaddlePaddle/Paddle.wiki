@@ -2,7 +2,7 @@
 
 ***
 
-[**It is required to include batch size 1 LoDTensor input in sequence OP test (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-batch-size-1-LoDTensor-input-in-sequence-OP test-(English-Version))
+[**It is required to include batch size 1 LoDTensor input in sequence OP test (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-batch-size-1-LoDTensor-input-in-sequence-OP-test-(English-Version))
 
 ***
 
@@ -19,7 +19,7 @@
 
 ## 1. 背景
 
-sequence相关Op中目前没有对LoDTensor的输入规范进行限制，这样有可能出现LoDTensor中batch size=1的情况。需要强制要求所有sequence相关Op单测中LoDTensor必须包含batch size=1的情况。
+sequence相关Op中目前没有对LoDTensor的输入规范进行限制，这样有可能出现LoDTensor中batch size=1的情况。需要强制要求所有sequence相关Op单测中必须包含至少一个batch size=1的LoDTensor输入的情况。
 
 ## 2. 本规范检查内容。
 
