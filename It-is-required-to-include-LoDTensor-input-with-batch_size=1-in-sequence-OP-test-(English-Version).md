@@ -21,7 +21,7 @@ For a one-dimensional LOD, the number of LODs can be understood as the value of 
 
 ## 2. Details of The Specification
 
-**inspection scope**: In Op's unit test, it is required to call `Class OpTest`'s `get_sequence_batch_size_1_input` method at least once to get LoDTensor input with batch size = 1.
+**inspection scope**: In sequence OP's unit test, it is required to call `Class OpTest`'s `get_sequence_batch_size_1_input` method at least once to get LoDTensor input with batch size = 1.
 
 **special cases**：
 
