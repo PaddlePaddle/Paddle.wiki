@@ -17,11 +17,11 @@
 > You may find some aspects that are not taken into account in the existing specifications, which need to be continuously supplemented and improved during the implementation process. Please feel free to give your feedback.
 
 ## 1. Background
-There is no restriction on the input specification of LoDTensor in the sequence related OP, which may lead to the situation of batch size = 1 in LoDTensor. It is required to include at least one LoDTensor input with batch size = 1 in all sequence related OP unit tests.
+For a one-dimensional LOD, the number of LODs can be understood as the value of batch size. Therefore, the unit test of sequence OPs must include the case of batch size = 1, otherwise, bugs may occur during actual operation.
 
 ## 2. Details of The Specification
 
-In Op's unit test, it is required to call OpTest's get_sequence_batch_size_1_input method at least once to get LoDTensor input with batch size 1.
+In Op's unit test, it is required to call OpTest's `get_sequence_batch_size_1_input` method at least once to get LoDTensor input with batch size = 1.
 
 **special cases**：
 
