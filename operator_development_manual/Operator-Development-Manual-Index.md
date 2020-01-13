@@ -18,4 +18,4 @@
 - Op单测规范(Operator Unit-test Standard)
   * [不允许禁用单测（Deleting-unit-test-is-forbidden）](https://github.com/PaddlePaddle/Paddle/wiki/Deleting-unit-test-is-forbidden)
   * [OP单测不运行禁用compile/runtime一致性检测方法（It's forbidden to disable compile_vs_runtime check in OP test）](https://github.com/PaddlePaddle/Paddle/wiki/Compile_vs_Runtime-Check-Specification)
-  * [Sequence相关Op单测中必须包含batch size为1的LoDTensor输入](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-batch-size-1-LoDTensor-input-in-sequence-OP-test)
+  * [Sequence相关Op单测中必须包含batch size为1的LoDTensor输入](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-LoDTensor-input-with-batch_size=1-in-sequence-OP-test)
