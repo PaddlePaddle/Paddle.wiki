@@ -2,7 +2,7 @@
 
 ***
 
-[**It is required to include LoDTensor input with batch_size=1 in sequence OP test (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-batch-size-1-LoDTensor-input-in-sequence-OP-test-(English-Version))
+[**It is required to include LoDTensor input with batch_size=1 in sequence OP test (English Version)**](https://github.com/PaddlePaddle/Paddle/wiki/It-is-required-to-include-LoDTensor-input-with-batch_size=1-in-sequence-OP-test-(English-Version))
 
 ***
 
