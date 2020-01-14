@@ -31,7 +31,7 @@ For a one-dimensional LoD, each element of LoD can be understood as the sentence
 Except for special cases, other unit tests are required to carry out this inspection.
 
 ## 3. Instructions of CI
-- When the white list file `heck_op_sequence_instance_0_input_white_list.py` is modified, CI incremental detection will be triggered, you need to describe the reason for skipping this check and ask for specific personnel to review 
+- When the white list file `check_op_sequence_instance_0_input_white_list.py` is modified, CI incremental detection will be triggered, you need to describe the reason for skipping this check and ask for specific personnel to review 
 
 ## 4. Suggestions For Check Failure
 When the check fails, you can modify the unit test by referring to the following suggestions:
