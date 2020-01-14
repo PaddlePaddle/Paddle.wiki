@@ -21,7 +21,7 @@ For a one-dimensional LoD, each element of LoD can be understood as the sentence
 
 ## 2. Details of the Specification
 
-**Inspection Scope**: In sequence OP's unit test, it is required to call `Class OpTest`'s `get_sequence_instance_size_0_input` method at least once to get LoDTensor input with batch size = 1.
+**Inspection Scope**: In sequence OP's unit test, it is required to call `Class OpTest`'s `get_sequence_instance_size_0_input` method at least once to get LoDTensor input with instance size = 0.
 
 **Special Cases**：
 
