@@ -19,14 +19,14 @@
 
 ## 1. Details of the Specification
 
-At present, the precision of most of op tests is float32, and the threshold is not unified. In order to guarantee the correctness of all op, we propose the specification of upgrading the precision of op test to float64.
+At present, most of op tests have float32 precision and use different error threshold. In order to guarantee the correctness of all op, we propose the specification of upgrading the precision of op test from float32 to float64.
 
-All op tests inherited from OpTest will infer the precision from the inputs. If the precision is float32, the op test should upgrade the precision to float64, and passes the forward and backward check with the unified threshold.
+All op tests inherited from OpTest will infer the precision from the inputs. If the precision is float32, the op test should upgrade the precision to float64, and then passes the forward and backward check with unified threshold.
 
-Generally, the inputs of op test always contain several elements. Therefore, the the highest precision of all elements will be set as the precision of the op test. This is, `float64>float32>float16>int64>int32>int16>int8>bool`.
-Once the precision of op test is upgraded to float64,  all error threshold will be unified.
+Generally, the inputs of op test always contain several elements. According to `float64>float32>float16>int64>int32>int16>int8>bool`, the highest precision of all elements is the precision of the op test.
+Once upgrading the precision of op test from float32 to float64, all error threshold will be unified as follows:
 - the absolute error threshold  `atol=0`  in forward check.
-- the relative error threshold `max_relative_error=1e-7 ` in backward check, but we apply dynamic threshold method .
+- the relative error threshold `max_relative_error=1e-7 ` in backward check, but we actually apply dynamic threshold method.
 	- when the value is lesser than 1e-10, require the absolute error is lesser than 1e-10.
 	- when the value is between 1e-10 and 1e-8, require the ralative error is lesser than 1e-3.
 	- when the value is between 1e-8 and 1e-6, require the ralative error is lesser than 1e-5.
