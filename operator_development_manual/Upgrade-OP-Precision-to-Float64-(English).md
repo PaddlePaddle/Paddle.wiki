@@ -44,8 +44,7 @@ For the following two cases，CI will skip the check_grad check with the precisi
 
 ## 3. Suggestions for CI Check Failure
 
-If the op test does no meet the specification of upgrading the precision to float64, you can refer to the following suggestions for modification:
-
+If the op test does no meet the specification of upgrading the precision to float64, you can refer to the following suggestions for modification.
 - If the op test does not call the functions in the parent class of OpTest, it should inherit the unittest.TestCase. Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21460).
 - If the precision of the op test is float32, you can refer to "1. Details of the specification" and change the data type of inputs to float64. Afterwards, you should run the op test according to "4. Verify Meeting the Specification" . Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21847).
 - If the op test has float64  percision and cannot meet the standard error threshold, it is necessary to fix the error of op implement. Afterwards, you should also refer to "4. Verify Meeting the Specification" and  run the op test..
