@@ -24,28 +24,46 @@ At present, the precision of most of op tests is float32, and the threshold is n
 All op tests inherited from OpTest will infer the precision from the inputs. If the precision is float32, the op test should upgrade the precision to float64, and passes the forward and backward check with the unified threshold.
 
 Generally, the inputs of op test always contain several elements. Therefore, the the highest precision of all elements will be set as the precision of the op test. This is, `float64>float32>float16>int64>int32>int16>int8>bool`.
-When the precision of op test is upgraded to float64, the absolute error threshold (`atol`) will be set to 0 in forward check, and the relative error threshold (`max_relative_error`) will be set to 1e-7 in backward check.
+Once the precision of op test is upgraded to float64,  all error threshold will be unified.
+- the absolute error threshold  `atol=0`  in forward check.
+- the relative error threshold `max_relative_error=1e-7 ` in backward check, but we apply dynamic threshold method .
+	- when the value is lesser than 1e-10, require the absolute error is lesser than 1e-10.
+	- when the value is between 1e-10 and 1e-8, require the ralative error is lesser than 1e-3.
+	- when the value is between 1e-8 and 1e-6, require the ralative error is lesser than 1e-5.
+	- when the value is bigger than 1e-6, require the ralative error is lesser than 1e-7.
 
 ## 2. Instructions of CI Check
 
 All op tests inherited from OpTest will infer the precision from inputs. 
-- If the precision of op test is float32, it will raise an error for no check_grad with precision of float64. An example of the error messages is `AssertionError: This test of ** op needs check_grad with fp64 precision.`. 
+- If the precision of op test is float32, it will raise an error for no check_grad with precision of float64, such as `AssertionError: This test of ** op needs check_grad with fp64 precision.`. 
 - If the precision of op test is float64, all error threshold will be unified in the forward and backward check. When the check cannot meet the unified error threshold, the CI also raise an error, such as `AssertionError: ** Variable ** max gradient diff ** over limit 1e-7`.
 
-All ops saved in EMPTY_GRAD_OP_LIST does not have backward propagation, so the CI will skip the check_grad with precision of float64 by the white list.
-When the op test is decorated by skip_check_grad_ci, the CI will also skip the check_grad with precision of float64.
+For the following two cases，CI will skip the check_grad check with precision of float64：
+- The op test is decorated by skip_check_grad_ci .
+- The op does not have  backward propagation.
 
 ## 3. Suggestions for CI Check Failure
 
 If the op test does no meet the specification of upgrading the precision to float64, you can refer to the following suggestions for modification:
 
-- If the op test does not call the functions that owned by the parent class of OpTest, it should use unittest.TestCase as the parent class. Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21460).
-- If the op does not have backward propagation, it is not necessary to perform the gradient check. Therefore, you can add the op into the EMPTY_GRAD_OP_LIST to skip the gradient check, which requires specific review. Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21383).
-- If the data type of inputs is float32 in the op test, you should change the data type of inputs to float64. Once upgrading the precision to float64, run the op test to check whether it meets the specification. Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21847).
-- If the op test cannot meet the specification after upgrading the precision to float64, it is necessary to fix the error of op and kernel. 
+- If the op test does not call the functions in the parent class of OpTest, it should inherit the unittest.TestCase. Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21460).
+- If the precision of the op test is float32, you can refer to "1. Details of the specification" and change the data type of inputs to float64. Afterwards, you should run the op test according to "4. Verify Meeting the Specification" . Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21847).
+- If the op test has float64  percision and cannot meet the standard error threshold, it is necessary to fix the error of op implement. Afterwards, you should also refer to "4. Verify Meeting the Specification" and  run the op test..
 - If the op is unable to perform gradient check or meet the standard error threshold due to special reasons, use the decorator of skip_check_grad_ci, which also requires specific review. Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/21836).
 
 ## 4. Verify Meeting the Specification
-After fixing the op test according to the suggestions, you should delete the op from [NO_FP64_CHECK_GRAD_OP_LIST](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py) and push your code to paddlepaddle. If it passes the CI check, the op meets the specification.
+
+For the op test that upgrade the precision  from float32 to float64:
+- Delete the op from NO_FP64_CHECK_GRAD_OP_LIST in [op_accuracy_white_list](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_accuracy_white_list.py) 
+- If the op test is related to mkldnn, add CI check of this specification for it. In detail, remove the `and (not hasattr(cls, "use_mkldnn") or cls.use_mkldnn == False)` in tearDownClass function of [OpTest Class](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/op_test.py). 
+- Push your code to paddlepaddle.
+- If it passes the CI check, the op test meets the specification.
+- If it raise errors for not meet the standard error threshold,  you should modify the op test again according to "3. Suggestions for CI Check Failure".
+
+For the op test  that have float64 precision and cannot meet the standard error threshold:
+- Delete the op from NEED_FIX_FP64_CHECK_GRAD_THRESHOLD_OP_LIST  in [op_threshold_white_list ](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/op_threshold_white_list.py).
+- Push your code to paddlepaddle.
+- If it passes the CI check, the op test meets the specification.
+
 
 If you have other problems, please contact @[juncaipeng](https://github.com/juncaipeng)
