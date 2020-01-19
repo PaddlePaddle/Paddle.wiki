@@ -25,11 +25,9 @@
 
 特殊情况：
 - 当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须本次shape的检查。
-- 当OP没有反向计算，会自动跳过check_grad的检查。
 - 如果使用skip_check_grad_ci跳过shape检查，请联系特定人员审核。
 
 ## 4. 未通过检查的修改建议
-- 如果特殊OP需要加入白名单，请联系特定人员审核。
 - 如果情况特殊，请使用skip_check_grad_ci跳过shape检查，同时在reason开头添加"[skip shape check]"字样。参考[PR#22332](https://github.com/PaddlePaddle/Paddle/pull/22332)
 
 若遇到其他问题，请联系 @[zhupengyang](https://github.com/zhupengyang)。
