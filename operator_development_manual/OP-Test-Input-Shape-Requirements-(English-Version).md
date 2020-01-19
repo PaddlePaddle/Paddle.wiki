@@ -16,7 +16,7 @@ There is a problem that the input shape is too small in several OP tests, which 
 In order to better ensure the coverage of OP tests, this specification is proposed. The corresponding detections are added to Op tests, and CI will check the white list of this specification.
 
 ## 2. Checks Of The Specification
-- Op tests shape rule: the product of the input dimension of at least one test case must be greater than or equal to 100.
+- Op tests shape rule: the product of the input dimension of all test cases must be greater than or equal to 100.
 
 ## 3. Check Of CI
 - The white list of this specification wil skip specific OPs with limited input shape and OPs to be repaired. White list path: [python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py)
