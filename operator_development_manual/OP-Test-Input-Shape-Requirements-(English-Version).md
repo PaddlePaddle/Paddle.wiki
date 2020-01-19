@@ -27,6 +27,7 @@ specific cases:
 - Please contact one of specific people for approval.
 
 ## 4. Suggestions for Check Failure
+- enlarge input shapes of all cases to 100+
 - Please use skip_check_grad_ci to skip the shape check for specific cases，and add "[skip shape check]" at the beginning of the reason. Refer to [PR#22332](https://github.com/PaddlePaddle/Paddle/pull/22332)
 
 If you encounter other problems, please contact @[zhupengyang](https://github.com/zhupengyang)。
