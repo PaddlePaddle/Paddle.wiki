@@ -1,4 +1,4 @@
-# OP Test Specification：Test case with large shape input must be included in OP Tests.
+# OP Test Specification：OP test must use large size inputs.
 > Specification summary：
 > 
 > - Section 1, Explanations Of The Specification
