@@ -4,7 +4,7 @@
   * [PADDLE_ENFORCE 改写规范（PADDLE_ENFORCE Rewriting Specification）](https://github.com/PaddlePaddle/Paddle/wiki/PADDLE_ENFORCE-Rewriting-Specification)
 
 - Op精度规范（Operator Accuracy Standard）
-  * [OP单测必须含有大尺寸输入的测试用例 （OP test must include the test case with large size input）](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-input-shape-requirements)
+  * [OP单测必须使用大尺寸输入 （OP test must use large size inputs）](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-input-shape-requirements)
   * [Op单测必须调用check_grad （Gradient check is required for OP test）](https://github.com/PaddlePaddle/Paddle/wiki/Gradient-Check-Is-Required-for-Op-Test)
   * [OP单测中精度不容许自行放大阈值 (Default Threshold Value Of Accuracy Test Should Not Modified)](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-accuracy-requirements)
   * [单测精度升级到float64  (Upgrade the precision of OP test from float32 to float64) ](https://github.com/PaddlePaddle/Paddle/wiki/Upgrade-OP-Precision-to-Float64)
