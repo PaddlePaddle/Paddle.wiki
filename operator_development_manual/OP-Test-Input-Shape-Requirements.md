@@ -17,11 +17,15 @@
 为了更好得保证Op单测覆盖范围，提出了本条规范，在OpTest中添加了相应检测方法，在CI中添加了对本规范白名单的检查。
 
 ## 2. 本规范检查内容
-- OP单测中需要满足条件：至少有1个测试用例的输入维度的乘积大于等于100。
+- OP单测中需要满足条件：所有测试用例的输入维度的乘积必须大于等于100。
 
 ## 3. CI检查方法
-- 背景：对于输入shape有限制的OP，和一些待修复的OP，加入本规范的白名单，跳过检查。白名单路径：[python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py)
+- 背景：对于待修复的OP，加入本规范的待修复白名单，跳过检查。白名单路径：[python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/check_shape_white_list.py)
 - CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
+
+特殊情况：
+- 当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须本次shape的检查。
+- 当OP没有反向计算，会自动跳过check_grad的检查。
 
 ## 4. 未通过检查的修改建议
 - 如果特殊OP需要加入白名单，请联系特定人员审核。
