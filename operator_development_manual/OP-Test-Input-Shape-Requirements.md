@@ -24,7 +24,7 @@
 - CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
 
 特殊情况：
-- 当单测被skip_check_grad_ci装饰，会为单测增加no_need_check_grad成员变量，跳过必须本次shape的检查。
+- 当单测被skip_check_grad_ci装饰，会跳过必须本次shape的检查。
 - 如果使用skip_check_grad_ci跳过shape检查，请联系特定人员审核。
 
 ## 4. 未通过检查的修改建议
