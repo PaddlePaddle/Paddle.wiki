@@ -27,7 +27,7 @@
 
 ### 本规范的检查方法
 
-1. ``PR_CI_Coverage`` ``MAC_PR_CI_python35`` 会先检查是否有approval，如果有指定人员的approval(CI中会提示相应的审批人)，则CI会自动豁免检查；
+1. ``PR_CI_Coverage`` 、 ``MAC_PR_CI_python35`` 、 ``PR_Windows_CI``会先检查是否有approval，如果有指定人员的approval(CI中会提示相应的审批人)，则CI会自动豁免检查；
 
 2. 如果没有approval，CI会开始检查当前PR: 依次执行cmake、编译构建、运行单测；
 
@@ -43,7 +43,7 @@
 
 ### 未通过检查的修改建议
 
-- 该规范目前在 ``PR_CI_Coverage`` ``MAC_PR_CI_python35``中启用。
+- 该规范目前在 ``PR_CI_Coverage`` 、 ``MAC_PR_CI_python35`` 、 ``PR_Windows_CI``中启用。
 - 存量问题已经被修改或添加到[单测被临时禁用名单](https://github.com/PaddlePaddle/Paddle/wiki/Temporarily-disabled-Unit-Test)。禁用单测将无法通过CI检查，在build_log中会出现如下报错信息:
 
 ```
