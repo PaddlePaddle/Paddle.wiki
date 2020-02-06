@@ -38,8 +38,8 @@ OP在编译时（compile-time）和运行时(runtime)会分别执行一次infers
 ## 4. 未通过检查的修改建议
 当单测未通过check_compile_vs_runtime的监控，可以参考以下建议进行修改：
 
-- 检查op->infershape()方法是否设置了输出的lod_level，请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/22460).
-- 检查op->infershape()方法是否需要根据运行时与编译时调用不同的策略
+- 检查op->infershape()方法是否设置了输出的lod_level，并与运行时的lod_level一致。请参考[示例](https://github.com/PaddlePaddle/Paddle/pull/22460).
+
 
 若遇到其他问题，请联系 @[DannyIsFunny](https://github.com/DannyIsFunny)
 
