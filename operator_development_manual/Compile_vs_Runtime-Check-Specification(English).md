@@ -11,6 +11,7 @@
 > - Section 2, Details of The Specification
 > - Section 3, Instructions of CI
 > - Section 4, Suggestions Of Check Failure
+> - Section 5, Verify Meeting the Specification
 >
 > Supplementary Note：
 >
@@ -35,5 +36,12 @@ You can exempt it by describing the reason for skipping compile_vs_runtime check
 When the check fails, you can modify unit test by referring to the following suggestions:
 
 - Lod level need to be set in `Op->InferShape()`.Please refer to [pr](https://github.com/PaddlePaddle/Paddle/pull/22460).
+
+## 5. Verify Meeting the Specification
+
+- Delete the op from `COMPILE_RUN_OP_WHITE_LIST` in [python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/compile_vs_runtime_white_list.py) 
+- Push your code to paddlepaddle.
+- If it passes the CI check, the op test meets the specification.
+- If it raise errors for not meet the standard error threshold,  you should modify the op test again according to "4. Suggestions for CI Check Failure".
 
 If you encounter other problems, please contact @[DannyIsFunny](https://github.com/DannyIsFunny)
