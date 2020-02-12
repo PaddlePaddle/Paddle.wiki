@@ -26,4 +26,4 @@
 ## 4. 未通过检查的修改建议
   * 请将no_grad_set设置为None
   * 必须设置no_grad_set值，请联系特定人员审核。如果同意，可以该单测放入NO_CHECK_LIST中，跳过no_grad_set检查
-  若遇到其他问题，请联系@ [chenjiao]（https://github.com/chenjiaoAngel)
+  若遇到其他问题，请联系@ [chenjiao](https://github.com/chenjiaoAngel)
