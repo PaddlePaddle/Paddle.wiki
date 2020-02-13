@@ -23,7 +23,7 @@
      [python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py)
   * CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
 
-  错误示例：
+  * 错误示例：
    `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`中
      
 ***
