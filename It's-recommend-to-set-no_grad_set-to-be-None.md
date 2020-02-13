@@ -1,4 +1,4 @@
-# OP单测规范：no_grad_set必须为None
+# OP单测规范：check_grad的no_grad_set建议为空
 [OP Test no_grad_set Requirements (English Version)](https://github.com/PaddlePaddle/Paddle/wiki/OP-Test-no_grad_set-Requirements-(English-Version))
 > 规范概要：
 > 
