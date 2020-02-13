@@ -26,7 +26,7 @@
   * CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
 
   * 错误示例：
-   `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`中，将所有输入赋值`X`和`Filter`都给no_grad_set，这是不可取的。详见[PR22571](https://github.com/PaddlePaddle/Paddle/pull/22571)。
+   `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`中，将所有输入赋值`X`和`Filter`都给no_grad_set，这是不可取的（详见[PR22571](https://github.com/PaddlePaddle/Paddle/pull/22571)）。
 
      
 ***
@@ -42,6 +42,6 @@
 ***
 
 ## 4. 未通过检查的修改建议
-  * 请将no_grad_set设置为None
-  * 必须设置no_grad_set值，请联系特定人员审核。如果同意，可以该单测放入NO_CHECK_LIST中，跳过no_grad_set检查
-  * 若遇到其他问题，请联系@[chenjiaoAngel](https://github.com/chenjiaoAngel)
+  * 请将no_grad_set设置为None。
+  * 必须设置no_grad_set值，请联系特定人员审核。如果同意，可以该单测放入NO_CHECK_LIST中，跳过no_grad_set检查。
+  * 若遇到其他问题，请联系@[chenjiaoAngel](https://github.com/chenjiaoAngel)。
