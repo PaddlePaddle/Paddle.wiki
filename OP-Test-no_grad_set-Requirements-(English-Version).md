@@ -16,8 +16,8 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
 
 ## 2. Checks Of The Specification
   Op tests shape rule: 
-     * The value of no_grad_set must be None.
-     * That the value of no_grad_set is the all input of OP is not possible
+     - The value of no_grad_set must be None.
+     - That the value of no_grad_set is the all input of OP is not possible
 
 ## 3. Check Of CI
 - The white list of this specification will skip specific OPs with value of no_grad_set and OPs to be repaired. White list path: [python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py)
