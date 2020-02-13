@@ -16,6 +16,7 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
 
 ## 2. Checks Of The Specification
   Op tests shape rule: 
+
      - The value of no_grad_set must be None.
      - That the value of no_grad_set is the all input of OP is not possible
 
