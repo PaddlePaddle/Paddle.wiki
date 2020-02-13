@@ -12,7 +12,7 @@
 ## 1. Explanations Of The Specification
 He adds the certain variable to the no_grad_set，when running a test, he finds that the reverse of this variable is wrong, the test will not check and the error will not be found.
 
-In order to avoid the indiscriminate use of the no_grad_set value, the specification that the value of no_grad_set must be None is proposed, . The corresponding detections are added to Op tests, and CI will check the white list of this specification.
+In order to avoid the indiscriminate use of the no_grad_set value, the specification that the value of no_grad_set must be None is proposed. The corresponding detections are added to Op tests, and CI will check the white list of this specification.
 
 ## 2. Checks Of The Specification
   Op tests shape rule: 
