@@ -44,4 +44,4 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
 - The value of nno_grad_set must be None
 - If the value of no_grad_set is not None, please contact one of specific people for approval. If it is passing, you can put this op in NO_CHECK_LIST of no_grad_set_white_list to skip no_grad_set check
 
-If you encounter other problems, please contact @[chenjiao](https://github.com/chenjiaoAngel)
+If you encounter other problems, please contact @[chenjiaoAngel](https://github.com/chenjiaoAngel)
