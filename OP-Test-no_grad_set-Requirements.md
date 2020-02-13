@@ -23,7 +23,23 @@
      [python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py)
   * CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
 
-  错误示例：见[PR](https://github.com/PaddlePaddle/Paddle/pull/22571)
+  错误示例：
+   `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`中
+     
+***
+    `self.inputs = {
+            'X': (x, self.lod),
+            'Filter': w,
+        } 
+     `
+     `def test_check_grad_padding_data(self):
+        if self.padding_trainable:
+            self.check_grad(
+                ['PaddingData'], 'Out', no_grad_set=set(['X', 'Filter']))
+      `
+***
+
+  详见[PR](https://github.com/PaddlePaddle/Paddle/pull/22571)
 
 ## 4. 未通过检查的修改建议
   * 请将no_grad_set设置为None
