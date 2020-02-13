@@ -25,7 +25,7 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
 - The whitelist will be checked in CI. If you need to modify it, please contact one of specific people for approval.
 * Error example
   File_path： `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`
-  The value of no_grad_set is the all input of sequence_conv(X, Filter), this is not advisable
+  The value of no_grad_set is the all input of sequence_conv(`X`, `Filter`), this is not advisable
   ***
     `self.inputs = {
             'X': (x, self.lod),
