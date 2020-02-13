@@ -23,6 +23,8 @@
      [python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/fluid/tests/unittests/white_list/no_grad_set_white_list.py)
   * CI中增加对白名单的检查，如果需要修改，请联系特定人员审核。
 
+  错误示例：见[PR](https://github.com/PaddlePaddle/Paddle/pull/22571)
+
 ## 4. 未通过检查的修改建议
   * 请将no_grad_set设置为None
   * 必须设置no_grad_set值，请联系特定人员审核。如果同意，可以该单测放入NO_CHECK_LIST中，跳过no_grad_set检查
