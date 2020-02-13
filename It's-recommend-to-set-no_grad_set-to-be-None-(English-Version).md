@@ -26,7 +26,6 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
 * Error example
   File_path： `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`
   The value of no_grad_set is the all input of sequence_conv(`X`, `Filter`), this is not advisable(Detailed Information：[PR22571](https://github.com/PaddlePaddle/Paddle/pull/22571)).
-
   ***
     `self.inputs = {
             'X': (x, self.lod),
