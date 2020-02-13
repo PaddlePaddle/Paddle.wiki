@@ -10,14 +10,14 @@
 > 1. You may find some aspects that are not taken into account in the existing specifications, which need to be continuously supplemented and improved during the implementation process. Please feel free to give your feedback.
 
 ## 1. Explanations Of The Specification
-He adds the certain variable to the no_grad_set，when running a test, he finds that the reverse of this variable is wrong, the test will not check and the error will not be found.
+While running a test and adding the certain variable to the no_grad_set, he finds that the reverse of this variable is wrong, the test will not check and the error will not be found.
 
 In order to avoid the indiscriminate use of the no_grad_set value, the specification that the value of no_grad_set must be None is proposed. The corresponding detections are added to Op tests, and CI will check the white list of this specification.
 
 ## 2. Checks Of The Specification
-  Op tests shape rule: 
+  Op tests requirements: 
 
-     - The value of no_grad_set must be None.
+     - The value of no_grad_set should be None.
      - That the value of no_grad_set is the all input of OP is not advisable
 
 ## 3. Check Of CI
@@ -31,8 +31,8 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
     `self.inputs = {
             'X': (x, self.lod),
             'Filter': w,
-        } 
-     `
+        } `
+
      `def test_check_grad_padding_data(self):
         if self.padding_trainable:
             self.check_grad(
