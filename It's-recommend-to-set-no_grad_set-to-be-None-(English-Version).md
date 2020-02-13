@@ -25,7 +25,8 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
 - The whitelist will be checked in CI. If you need to modify it, please contact one of specific people for approval.
 * Error example
   File_path： `python/paddle/fluid/tests/unittests/sequence/test_sequence_conv.py`
-  The value of no_grad_set is the all input of sequence_conv(`X`, `Filter`), this is not advisable
+  The value of no_grad_set is the all input of sequence_conv(`X`, `Filter`), this is not advisable(Detailed Information：[PR22571](https://github.com/PaddlePaddle/Paddle/pull/22571)).
+
   ***
     `self.inputs = {
             'X': (x, self.lod),
@@ -38,8 +39,6 @@ In order to avoid the indiscriminate use of the no_grad_set value, the specifica
                 ['PaddingData'], 'Out', no_grad_set=set(['X', 'Filter']))
       `
 ***
-
-  Detailed Information：[PR](https://github.com/PaddlePaddle/Paddle/pull/22571)
 
 ## 4. Suggestions for Check Failure
 - The value of nno_grad_set must be None
