@@ -5,5 +5,5 @@
 |单测 |负责人|禁用原因|日期（PR） |
 |---|---|---|---|
 |reduce_op_handle_test|yuyang||2018.3.24 [PR10744](https://github.com/PaddlePaddle/Paddle/pull/10744)||
-|||||
+|test_boxps|hutuxian|该UT的功能不支持在非GPU版本的Paddle和Windows系统下运行，故在上述环境中移除该UT|2020.02.24 [PR22466](https://github.com/PaddlePaddle/Paddle/pull/22466)|
 |||||
