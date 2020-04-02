@@ -30,7 +30,7 @@
 在调用`ExecutionContext`的`Input / MultiInputVar / MultiInput / Inputs`等接口的时候记录使用的input的name，加入set中。
 * 在OpKernel运行后，将OP的inputs与set进行比较，找出未使用的input。
   * 跳过使用`mkldnn`的OP，因为`mkldnn`使用特殊的内存复用方法且运行在CPU，不影响显存。
-  * 跳过注册过`NoNeedBufferVarsInference`的input，因为这些input不占用显存。
+  * 跳过注册过`NoNeedBufferVarsInferer`的input，因为这些input不占用显存。
   * 跳过未初始化tensor的input，因为这些input不占用显存。
 * 设置`FLAGS_enable_unused_var_check`控制该检查的开启和关闭，目前只在`PR_CI_Coverage`中开启，因为该CI运行的单测较全。
 * 设置一个白名单，记录部分存量问题OP，白名单详见[unused_var_check.cc](https://github.com/PaddlePaddle/Paddle/tree/develop/paddle/fluid/framework/unused_var_check.cc)。
@@ -53,7 +53,7 @@ If not, remove it(them) from inputs; if yes, register NoNeedBufferVars or add th
   * 解决方法：从OpMaker中删除该input。
   * 例如[PR24107](https://github.com/PaddlePaddle/Paddle/pull/24107)中abs_grad。
 * 该input的dims需要在InferShape或计算时使用，而tensor不需要参与计算。
-  * 解决方法：可以注册NoNeedBufferVarsInference。
+  * 解决方法：可以注册NoNeedBufferVarsInferer。
   * 例如[PR21169](https://github.com/PaddlePaddle/Paddle/pull/21169)中flatten_grad和squeeze_grad。
 * 该input的tensor在某些条件下需要参与计算（在if语句中/或CUDA与CPU计算逻辑不同）。
   * 解决方法：可以加入unused_var_check.cc文件中的白名单。
