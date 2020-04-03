@@ -21,6 +21,8 @@
 > 3. 报错信息规范示例库，示例越丰富，越有参考价值，非常鼓励大家补充新的示例
 > 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(陈威行) approve
 
+## 目录
+
 - [Paddle报错信息文案书写规范](#paddle----------)
   * [1. 报错文案书写模板](#1---------)
       - [三段式报错文案书写（错误 - 预期 - 建议）](#-----------------------)
@@ -38,14 +40,12 @@
       - [10. Unavailable - 服务不可用](#10-unavailable--------)
       - [11. Fatal - 严重错误](#11-fatal-------)
       - [12. External - 外部 / 第三方库错误](#12-external--------------)
+  * [4. 规范更新与补充](#4--------)
+    + [1. 新增OP_INOUT_CHECK宏，用于Op InferShape](#1---op-inout-check----op-infershape)
   * [附录](#--)
-    + [近期Paddle报错信息优化改动](#--paddle--------)
-    + [错误类型新增方法](#--------)
-    + [错误类型扩展记录](#--------)
-    + [其他更新记录](#------)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
+    + [1. Paddle报错信息优化改动说明（2019.11.13上线）](#1-paddle-----------20191113---)
+    + [2. 错误类型新增方法](#2---------)
+    + [3. 错误类型扩展记录](#3---------)
 
 ## 1. 报错文案书写模板
 
@@ -494,11 +494,25 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
         "Create event failed in CUDADeviceContextAllocator"));
 ```
 
+## 4. 规范更新与补充
+
+### 1. 新增OP_INOUT_CHECK宏，用于Op InferShape（2020.04.03）
+
+- Op InferShape的输入输出检查，报错类型和报错信息十分类似，但由于之前普遍没有添加报错类型，因此均需要修改。
+
+- 添加了一个新的检查宏用于处理此类检查，用法示例如下：
+
+`OP_INOUT_CHECK(ctx->HasInput("X"), "Input", "X", "Mul");`
+
+- 只需要依次传入条件表达式，Input或者Output，Op输入输出名，Op名即可。
+
+- 一方面简化代码，减少大家工作量，另一方面，这能够保证所有Op的输入输出检查报错信息均一致，统一之前存在的各种写法，避免语法问题。
+
 ## 附录
 
 用于备案规范的其他内容
 
-### 近期Paddle报错信息优化改动
+### 1. Paddle报错信息优化改动说明（2019.11.13上线）
 
 原Paddle报错信息示例：
 
@@ -508,7 +522,7 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
 
 ![优化后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-new.png)
 
-### 错误类型新增方法
+### 2. 错误类型新增方法
 
 以错误类型`UNKNOWN`为例介绍：
 
@@ -531,14 +545,10 @@ case paddle::platform::error::UNKNOWN:
 PADDLE_ENFORCE_EQ(flag, true, platform::errors::Unknown("example"));
 ```
 
-### 错误类型扩展记录
+### 3. 错误类型扩展记录
 
 如果现有的12种错误类型无法覆盖实际场景中遇到的错误，可以申请新增错误类型，在此处阐明
 
 - 新增错误类型名
 - 新增错误类型应用场景描述
 - 新增错误类型PADDLE_ENFORCE示例（不少于3个）
-
-### 其他更新记录
-
-备案其他方面规则的更新记录
