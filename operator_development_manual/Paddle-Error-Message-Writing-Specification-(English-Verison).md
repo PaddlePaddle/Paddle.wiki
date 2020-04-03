@@ -20,6 +20,34 @@
 > 3. The error information specification sample library, the richer the examples, the more reference value, I encourage you to add new examples.
 > 4. The specification matching situation is more complicated, and the writing method that conforms to the specification may be matched to be non-compliant. At that time, please look for chenwhql (Chen Weihang).
 
+## Contents
+
+- [Paddle Error Message Writing Specification](#paddle-error-message-writing-specification)
+  * [Contents](#contents)
+  * [1. Error message writing template](#1-error-message-writing-template)
+      - [Three-stage error document writing (error - expected - suggestion)](#three-stage-error-document-writing--error---expected---suggestion-)
+  * [2. Mandatory specification entries](#2-mandatory-specification-entries)
+  * [3. Error message valid sample library](#3-error-message-valid-sample-library)
+      - [1. InvaliArgument](#1-invaliargument)
+      - [2. NotFound](#2-notfound)
+      - [3. OutOfRange](#3-outofrange)
+      - [4. AlreadyExists](#4-alreadyexists)
+      - [5. PermissionDenied](#5-permissiondenied)
+      - [6. ResourceExhausted](#6-resourceexhausted)
+      - [7. PreconditionNotMet](#7-preconditionnotmet)
+      - [8. ExecutionTimeout](#8-executiontimeout)
+      - [9. Unimplemented](#9-unimplemented)
+      - [10. Unavailable](#10-unavailable)
+      - [11. Fatal](#11-fatal)
+      - [12. External](#12-external)
+  * [4. Specification updates and additions](#4-specification-updates-and-additions)
+    + [1. Added OP_INOUT_CHECK macro for Op InferShape](#1-added-op-inout-check-macro-for-op-infershape)
+  * [Appendix](#appendix)
+    + [1. Recent Paddle error message optimization changes](#1-recent-paddle-error-message-optimization-changes)
+    + [2. Error type new method](#2-error-type-new-method)
+    + [3. Error type extension record](#3-error-type-extension-record)
+    + [Other update records](#other-update-records)
+
 ## 1. Error message writing template
 
 The prompt information of PADDLE_ENFORCE_* and PADDLE_THROW is recommended to be written according to the following structure:
@@ -462,11 +490,25 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
         "Create event failed in CUDADeviceContextAllocator"));
 ```
 
+## 4. Specification updates and additions
+
+### 1. Added OP_INOUT_CHECK macro for Op InferShape (2020.04.03)
+
+-The input and output check of Op InferShape. The error type and error information are very similar, but because the error type was not generally added before, they need to be modified.
+
+-A new check macro has recently been added to handle such checks. An example usage is as follows:
+
+`OP_INOUT_CHECK (ctx-> HasInput (" X ")," Input "," X "," Mul ");`
+
+-Just pass in the conditional expression, Input or Output, Op input and output name, Op name.
+
+-On the one hand, it simplifies the code and reduces the workload for everyone. On the other hand, it can ensure that all the input and output check error information of the Op are consistent, unify the various existing writing methods, and avoid syntax problems.
+
 ## Appendix
 
 Updates for the filing specification
 
-### Recent Paddle error message optimization changes
+### 1. Recent Paddle error message optimization changes
 
 Original Paddle error message example:
 
@@ -476,7 +518,7 @@ Example of Paddle error message after optimization:
 
 ![Example of Paddle error message after optimization](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-new.png)
 
-### Error type new method
+### 2. Error type new method
 
 Take the error type `UNKNOWN` as an example:
 
@@ -499,7 +541,7 @@ Step 4: Use in the code
 PADDLE_ENFORCE_EQ(flag, true, platform::errors::Unknown("example"));
 ```
 
-### Error type extension record
+### 3. Error type extension record
 
 If the existing 12 error types cannot cover the errors encountered in the actual scene, you can apply for a new error type, which is clarified here.
 
@@ -508,5 +550,3 @@ If the existing 12 error types cannot cover the errors encountered in the actual
 - Added error type PADDLE_ENFORCE example (not less than 3)
 
 ### Other update records
-
-Record the update record of other aspects of the rules
