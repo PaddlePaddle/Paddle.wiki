@@ -21,6 +21,32 @@
 > 3. 报错信息规范示例库，示例越丰富，越有参考价值，非常鼓励大家补充新的示例
 > 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(陈威行) approve
 
+- [Paddle报错信息文案书写规范](#paddle----------)
+  * [1. 报错文案书写模板](#1---------)
+      - [三段式报错文案书写（错误 - 预期 - 建议）](#-----------------------)
+  * [2. 强制性规范条目](#2--------)
+  * [3. 报错信息规范示例库](#3----------)
+      - [1. InvaliArgument - 参数有误](#1-invaliargument-------)
+      - [2. NotFound - 未找到目标](#2-notfound--------)
+      - [3. OutOfRange - 越界错误](#3-outofrange-------)
+      - [4. AlreadyExists - 目标已存在 / 目标重复](#4-alreadyexists---------------)
+      - [5. PermissionDenied - 操作不允许](#5-permissiondenied--------)
+      - [6. ResourceExhausted - 资源耗尽](#6-resourceexhausted-------)
+      - [7. PreconditionNotMet - 前提条件有误](#7-preconditionnotmet---------)
+      - [8. ExecutionTimeout - 执行超时](#8-executiontimeout-------)
+      - [9. Unimplemented - 功能尚未实现](#9-unimplemented---------)
+      - [10. Unavailable - 服务不可用](#10-unavailable--------)
+      - [11. Fatal - 严重错误](#11-fatal-------)
+      - [12. External - 外部 / 第三方库错误](#12-external--------------)
+  * [附录](#--)
+    + [近期Paddle报错信息优化改动](#--paddle--------)
+    + [错误类型新增方法](#--------)
+    + [错误类型扩展记录](#--------)
+    + [其他更新记录](#------)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## 1. 报错文案书写模板
 
 PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
