@@ -9,3 +9,4 @@
 |test_code_genegator|Xreki|错误跟docker镜像有关，之前[Paddle#22719](https://github.com/PaddlePaddle/Paddle/pull/22719) 在尝试解决这个问题，但还需要充分的验证才能合入 | 2020.04.03 [Paddle#23440](https://github.com/PaddlePaddle/Paddle/pull/23440)
 | test_post_training_quantization_mobilenetv1 |juncaipeng|精度问题，CI机器从TeamCity到XLY，可能和机器型号有关|2020.04.03 [Paddle#23440](https://github.com/PaddlePaddle/Paddle/pull/23440)|
 |test_quantization_scale_pass | wangzhen & juncai | log信息显示conv cudnn出错 | 2020.04.03 [Paddle#23441](https://github.com/PaddlePaddle/Paddle/pull/23441 |
+| use cudnn_conv config in unittests/seresnext_net.py |zhhsplendid| cudnn conv问题 |2019.11.11 [Paddle#21083](https://github.com/PaddlePaddle/Paddle/pull/21083)|
