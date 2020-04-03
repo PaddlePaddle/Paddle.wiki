@@ -8,3 +8,4 @@
 |test_boxps|hutuxian|该UT的功能不支持在非GPU版本的Paddle和Windows系统下运行，故在上述环境中移除该UT|2020.02.24 [PR22466](https://github.com/PaddlePaddle/Paddle/pull/22466)|
 |test_code_genegator|Xreki|错误跟docker镜像有关，之前[Paddle#22719](https://github.com/PaddlePaddle/Paddle/pull/22719) 在尝试解决这个问题，但还需要充分的验证才能合入 | 2020.04.03 [Paddle#23440](https://github.com/PaddlePaddle/Paddle/pull/23440)
 | test_post_training_quantization_mobilenetv1 |juncaipeng|精度问题，CI机器从TeamCity到XLY，可能和机器型号有关|2020.04.03 [Paddle#23440](https://github.com/PaddlePaddle/Paddle/pull/23440)|
+|test_quantization_scale_pass | wangzhen & juncai | log信息显示conv cudnn出错 | 2020.04.03 [Paddle#23441](https://github.com/PaddlePaddle/Paddle/pull/23441 |
