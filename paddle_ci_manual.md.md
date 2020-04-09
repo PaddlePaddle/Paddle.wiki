@@ -3,44 +3,54 @@
 
 <table>
   <tr>
-      <th>触发条件</th>
       <th>平台/任务名称</th>
       <th>CI名称</th>  
+      <th>镜像信息</th>  
   </tr >
   <tr >
-      <td rowspan="10">test=develop</td>
       <td rowspan="5">Linux</td>
       <td>PR_CI_CPU_Py2</td>
+      <td>Dockerfile.cuda8_cudnn7_gcc48_ubuntu16</td>
   </tr>
   <tr>
       <td>PR_CI_CPU_Py2_GCC8</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu18</td>
   </tr>
   <tr>
       <td>PR_CI_Py3</td>
+      <td>Dockerfile.cuda9_cudnn7_gcc48_py35_centos6</td>
   </tr>
   <tr>
       <td>PR_CI_Inference</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc48_ubuntu16</td>
   </tr>
-  <tr><td>PR_CI_Coverage</td>
+  <tr>
+      <td>PR_CI_Coverage</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc48_ubuntu16</td>
   </tr>
   <tr>
       <td rowspan="2">Mac</td>
       <td>MAC_PR_CI</td>
+      <td></td>
   </tr>
   <tr>
       <td>MAC_PR_CI_python35</td>
+      <td></td>
   </tr>
   <tr>
       <td>Windows</td>
       <td>PR_Windows_CI</td>
+      <td></td>
   </tr>
   <tr>
       <td >Licese/CLA</td>
       <td>license/cla</td>
+      <td></td>
   </tr>
   <tr>
       <td >Travis-CI</td>
       <td >continuous-integration/travis-ci/pr </td>
+      <td></td>
   </tr>
 </table>
 
