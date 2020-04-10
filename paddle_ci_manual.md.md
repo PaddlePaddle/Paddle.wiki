@@ -68,6 +68,9 @@ git commit -m 'test=develop'
 
 # 触发release/1.1分支的CI
 git commit -m 'release/1.1'
+
+# PR无需CI检测(适用于文档修改等操作)
+git commit -m 'test=develop,test=document_fix'
 ```
 ## 各流水线介绍
 下面以触发`develop`分支为例，对每条`CI`进行简单介绍。
