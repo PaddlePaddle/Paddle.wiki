@@ -69,7 +69,7 @@ git commit -m 'test=develop'
 # 触发release/1.1分支的CI
 git commit -m 'release/1.1'
 
-# PR无需CI检测(适用于文档修改等操作)
+# PR仅修改文档等内容，只触发PR_CI_CPU_Py2与PR_CI_CPU_Py2_GCC8
 git commit -m 'test=develop,test=document_fix'
 ```
 ## 各流水线介绍
