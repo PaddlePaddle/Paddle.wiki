@@ -487,7 +487,7 @@ PADDLE_ENFORCE_EQ(
 
 #### 12. External - 外部 / 第三方库错误
 
-使用PADDLE_ENFORCE_CUDA_SUCCESS检查宏的时候，会自动封装这个错误类型，一般来说，不需要开发者专门制定这个类型
+使用PADDLE_ENFORCE_CUDA_SUCCESS检查宏的时候，会自动封装这个错误类型，一般来说，不需要开发者专门指定这个类型
 
 如果有除CUDA之外的类库使用可能会出错的话，也可以使用这个类型
 
