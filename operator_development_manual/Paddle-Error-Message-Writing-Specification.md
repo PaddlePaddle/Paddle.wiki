@@ -21,6 +21,36 @@
 > 3. 报错信息规范示例库，示例越丰富，越有参考价值，非常鼓励大家补充新的示例
 > 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(陈威行) approve
 
+
+- [Paddle报错信息文案书写规范](#paddle----------)
+  * [1. 报错文案书写模板](#1---------)
+      - [三段式报错文案书写（错误 - 预期 - 建议）](#-----------------------)
+  * [2. 强制性规范条目](#2--------)
+  * [3. 报错信息规范示例库](#3----------)
+      - [1. InvalidArgument - 参数有误](#1-invalidargument-------)
+      - [2. NotFound - 未找到目标](#2-notfound--------)
+      - [3. OutOfRange - 越界错误](#3-outofrange-------)
+      - [4. AlreadyExists - 目标已存在 / 目标重复](#4-alreadyexists---------------)
+      - [5. PermissionDenied - 操作不允许](#5-permissiondenied--------)
+      - [6. ResourceExhausted - 资源耗尽](#6-resourceexhausted-------)
+      - [7. PreconditionNotMet - 前提条件有误](#7-preconditionnotmet---------)
+      - [8. ExecutionTimeout - 执行超时](#8-executiontimeout-------)
+      - [9. Unimplemented - 功能尚未实现](#9-unimplemented---------)
+      - [10. Unavailable - 服务不可用](#10-unavailable--------)
+      - [11. Fatal - 严重错误](#11-fatal-------)
+      - [12. External - 外部 / 第三方库错误](#12-external--------------)
+  * [4. 规范更新与补充](#4--------)
+    + [1. 新增OP_INOUT_CHECK宏，用于Op InferShape](#1---op-inout-check----op-infershape)
+    + [2. PADDLE_ENFORCE_CUDA_SUCCESS升级为特殊宏，无需再加报错类型](#2-paddle-enforce-cuda-success---------------)
+    + [3. 新增GET_DATA_SAFELY宏，用于处理遗留的不合规报错函数`Ref`](#3---get-data-safely-----------------ref-)
+    + [4. 新增BOOST_GET系列宏，并禁止直接使用`boost::get`](#4---boost-get------------boost--get-)
+    + [5. 禁止使用LOG(FATAL)](#5-----log-fatal-)
+  * [附录](#--)
+    + [1. Paddle报错信息优化改动说明（2019.11.13上线）](#1-paddle-----------20191113---)
+    + [2. 错误类型新增方法](#2---------)
+    + [3. 错误类型扩展记录](#3---------)
+
+
 ## 1. 报错文案书写模板
 
 PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
