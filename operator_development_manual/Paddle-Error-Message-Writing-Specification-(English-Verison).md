@@ -20,33 +20,6 @@
 > 3. The error information specification sample library, the richer the examples, the more reference value, I encourage you to add new examples.
 > 4. The specification matching situation is more complicated, and the writing method that conforms to the specification may be matched to be non-compliant. At that time, please look for chenwhql (Chen Weihang).
 
-## Contents
-
-- [Paddle Error Message Writing Specification](#paddle-error-message-writing-specification)
-  * [Contents](#contents)
-  * [1. Error message writing template](#1-error-message-writing-template)
-      - [Three-stage error document writing (error - expected - suggestion)](#three-stage-error-document-writing--error---expected---suggestion-)
-  * [2. Mandatory specification entries](#2-mandatory-specification-entries)
-  * [3. Error message valid sample library](#3-error-message-valid-sample-library)
-      - [1. InvaliArgument](#1-invaliargument)
-      - [2. NotFound](#2-notfound)
-      - [3. OutOfRange](#3-outofrange)
-      - [4. AlreadyExists](#4-alreadyexists)
-      - [5. PermissionDenied](#5-permissiondenied)
-      - [6. ResourceExhausted](#6-resourceexhausted)
-      - [7. PreconditionNotMet](#7-preconditionnotmet)
-      - [8. ExecutionTimeout](#8-executiontimeout)
-      - [9. Unimplemented](#9-unimplemented)
-      - [10. Unavailable](#10-unavailable)
-      - [11. Fatal](#11-fatal)
-      - [12. External](#12-external)
-  * [4. Specification updates and additions](#4-specification-updates-and-additions)
-    + [1. Added OP_INOUT_CHECK macro for Op InferShape](#1-added-op-inout-check-macro-for-op-infershape)
-  * [Appendix](#appendix)
-    + [1. Recent Paddle error message optimization changes](#1-recent-paddle-error-message-optimization-changes)
-    + [2. Error type new method](#2-error-type-new-method)
-    + [3. Error type extension record](#3-error-type-extension-record)
-    + [Other update records](#other-update-records)
 
 ## 1. Error message writing template
 
@@ -492,17 +465,68 @@ PADDLE_ENFORCE_CUDA_SUCCESS(
 
 ## 4. Specification updates and additions
 
-### 1. Added OP_INOUT_CHECK macro for Op InferShape (2020.04.03)
+### 1. Added OP_INOUT_CHECK macro for Op InferShape
 
--The input and output check of Op InferShape. The error type and error information are very similar, but because the error type was not generally added before, they need to be modified.
+-The input and output check of Op InferShape, the error report type and the error report information are very similar, but because the error report type has not been added before, they all need to be modified.
 
--A new check macro has recently been added to handle such checks. An example usage is as follows:
+-A new inspection macro has been added to handle this type of inspection. The usage example is as follows:
 
 `OP_INOUT_CHECK (ctx-> HasInput (" X ")," Input "," X "," Mul ");`
 
--Just pass in the conditional expression, Input or Output, Op input and output name, Op name.
+-Just pass the conditional expression, Input or Output, Op input and output name, Op name in turn.
 
--On the one hand, it simplifies the code and reduces the workload for everyone. On the other hand, it can ensure that all the input and output check error information of the Op are consistent, unify the various existing writing methods, and avoid syntax problems.
+-On the one hand, it simplifies the code and reduces the workload of everyone. On the other hand, it can ensure that all Op's input and output check error information is consistent, unify the various existing writing methods, and avoid grammatical problems.
+
+-However, the use of this macro is not mandatory, and the original writing compliance is also possible
+
+For details, see [PR23430] (https://github.com/PaddlePaddle/Paddle/pull/23430)
+
+### 2. PADDLE_ENFORCE_CUDA_SUCCESS is upgraded to a special macro, no need to add an error type
+
+-PADDLE_ENFORCE_CUDA_SUCCESS is used to deal with the errors of Cuda and its related libs, but the cause of this type of error environment is mostly, even if developers are required to write error information, it is more difficult to play a key role in prompting, using the error code and description provided by CUDA official is more Good choice, so we upgraded the macro
+
+-When using this macro, simply write the relevant call of CUDA in it, no longer need to write the error type and error information, for example
+
+`` `
+PADDLE_ENFORCE_CUDA_SUCCESS (platform :: dynload :: ncclAllReduce (
+      src_ptr, dst_ptr, src.numel (), nccl_dtype, ncclSum, comm, stream));
+`` `
+
+For details, see [PR23816] (https://github.com/PaddlePaddle/Paddle/pull/23816)
+
+### 3. Added GET_DATA_SAFELY macro to handle the remaining non-compliant error reporting function `Ref`
+
+-There are more than 100 places in Paddle that use the Ref function to check whether the pointer is empty, and prompt the illegal use of related information. Most of the places where Ref is used do not report error information, or write very short, and can not tell the user the true location of the error , So a new GET_DATA_SAFELY macro replaces Ref
+
+-The GET_DATA_SAFELY macro is only recommended for obtaining the input and output in Op Variable or holding LoDTensor and SelectedRows in Variable. The macro will check whether the input pointer is empty. If it is empty, it will build an error message according to the template and input parameters and throw an exception , If it is not empty, it will return to change the pointer. Examples are as follows:
+
+`` `
+GET_DATA_SAFELY (ctx.Input <LoDTensor> ("X"), "Input", "X", "Mul");
+`` `
+
+See [PR22997] for details (https://github.com/PaddlePaddle/Paddle/pull/22997)
+
+### 4. Add BOOST_GET series macros and prohibit direct use of `boost :: get`
+
+-`boost :: get` is an insecure third-party library function,` get :: bad_get` will be thrown directly when get fails, there will be no stack information, and there will be no error file and line number prompts, causing this Class problems are difficult to debug, so the newly defined BOOST_GET series of macros replaces more than 600 places in the paddle where `boost :: get` is used
+
+-A total of three BOOST_GET macros have been added, as follows:
+
+`` `
+-BOOST_GET (e.g. return int & or int *)
+-BOOST_GET_CONST (e.g. Return const int & or const int *)
+-BOOST_GET_MUTABLE (e.g. return int or int *)
+`` `
+
+These three macros can satisfy the use of `boost :: get` in paddle
+
+-CI has added a new rule that does not allow the use of `boost :: get` directly. You need to use the new BOOST_GET series macros. If you do not want to use the BOOST_GET series macros, you can add try-catch to` boost :: get` Designated person
+
+For details, see [PR24175] (https://github.com/PaddlePaddle/Paddle/pull/24175)
+
+### 5. Prohibit the use of LOG (FATAL)
+
+-LOG (FATAL) can also throw errors while the program is running, but the errors thrown are difficult to read, there are many invalid information, and there is no key information such as the line number of the error file. LOG (FATAL) is currently used in more than 100 places in paddle , These are replaced by PADDLE_THROW, and the use of LOG (FATAL) is prohibited in CI
 
 ## Appendix
 
