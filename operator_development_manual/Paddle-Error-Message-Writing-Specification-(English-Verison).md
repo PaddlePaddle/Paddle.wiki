@@ -2,7 +2,7 @@
 
 ***
 
-[**Paddle报错信息文案书写规范 (中文版)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification-(English-Verison))
+[**Paddle报错信息文案书写规范 (中文版)**](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification)
 
 ***
 
