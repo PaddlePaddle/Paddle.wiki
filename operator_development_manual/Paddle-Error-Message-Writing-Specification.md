@@ -493,7 +493,7 @@ PADDLE_ENFORCE_EQ(
 
 ## 4. 规范更新与补充
 
-### 1. 新增OP_INOUT_CHECK宏，用于Op InferShape（2020.04.03）
+### 1. 新增OP_INOUT_CHECK宏，用于Op InferShape
 
 - Op InferShape的输入输出检查，报错类型和报错信息十分类似，但由于之前普遍没有添加报错类型，因此均需要修改。
 
@@ -504,6 +504,57 @@ PADDLE_ENFORCE_EQ(
 - 只需要依次传入条件表达式，Input或者Output，Op输入输出名，Op名即可。
 
 - 一方面简化代码，减少大家工作量，另一方面，这能够保证所有Op的输入输出检查报错信息均一致，统一之前存在的各种写法，避免语法问题。
+
+- 但此宏的使用是非强制的，原先的写法合规也是可以的
+
+详细内容见 [PR23430](https://github.com/PaddlePaddle/Paddle/pull/23430)
+
+### 2. PADDLE_ENFORCE_CUDA_SUCCESS升级为特殊宏，无需再加报错类型
+
+- PADDLE_ENFORCE_CUDA_SUCCESS用于处理Cuda及其相关lib的错误，但该类错误环境原因居多，即使要求开发人员写报错信息，也较难起到关键的提示作用，使用CUDA官方提供的错误代码及描述是更好的选择，因此我们对该宏进行了升级
+
+- 使用该宏时，直接在其中写CUDA的相关调用即可，不再需要写报错类型与报错信息，例如
+
+```
+PADDLE_ENFORCE_CUDA_SUCCESS(platform::dynload::ncclAllReduce(
+      src_ptr, dst_ptr, src.numel(), nccl_dtype, ncclSum, comm, stream));
+```
+
+详细内容见 [PR23816](https://github.com/PaddlePaddle/Paddle/pull/23816)
+
+### 3. 新增GET_DATA_SAFELY宏，用于处理遗留的不合规报错函数`Ref`
+
+- Paddle内有超过100处使用了Ref函数检查指针是否为空，并提示相关信息的不合规使用，使用Ref的地方多数没有报错信息，或者写的很短，而且不能告诉用户真实的报错位置，所以新增了GET_DATA_SAFELY宏替换Ref
+
+- GET_DATA_SAFELY宏仅推荐用于Op内获取输入输出的Variable或者Variable内持有LoDTensor、SelectedRows等，该宏会检查输入的指针是否为空，为空则根据模板和输入参数构建报错信息并抛出异常，不为空则返回改指针，示例如下：
+
+```
+GET_DATA_SAFELY(ctx.Input<LoDTensor>("X"), "Input", "X", "Mul");
+```
+
+详细内容见 [PR22997](https://github.com/PaddlePaddle/Paddle/pull/22997)
+
+### 4. 新增BOOST_GET系列宏，并禁止直接使用`boost::get`
+
+- `boost::get`是一个不安全的第三方库函数，get失败会直接抛出`boost::bad_get`，不会有栈信息，也不会有出错文件与行号的提示，导致此类问题很难调试，所以新定义了BOOST_GET系列宏，替换了paddle中600多处使用`boost::get`的地方
+
+- 共新增了三个BOOST_GET宏，具体如下：
+
+```
+- BOOST_GET (e.g. return int& or int*)
+- BOOST_GET_CONST(e.g. return const int& or const int*)
+- BOOST_GET_MUTABLE (e.g. return int or int*)
+```
+
+这三个宏可以满足的paddle中对于`boost::get`的使用
+
+- CI中新增了规则，不允许直接使用`boost::get`，需要使用新增的BOOST_GET系列宏，如果不想使用BOOST_GET系列宏，可以为`boost::get`加try-catch，然后找指定人员approve
+
+详细内容见 [PR24175](https://github.com/PaddlePaddle/Paddle/pull/24175)
+
+### 5. 禁止使用LOG(FATAL)
+
+- LOG(FATAL)也可以在程序运行中抛出错误，但是抛出的错误难以阅读，无效信息多，且没有出错文件行号等关键信息，paddle中目前有100余处使用了LOG(FATAL)，这些均替换为PADDLE_THROW，且在CI中禁止LOG(FATAL)的使用
 
 ## 附录
 
