@@ -21,6 +21,35 @@
 > 4. The specification matching situation is more complicated, and the writing method that conforms to the specification may be matched to be non-compliant. At that time, please look for chenwhql (Chen Weihang).
 
 
+- [Paddle Error Message Writing Specification](#paddle-error-message-writing-specification)
+  * [1. Error message writing template](#1-error-message-writing-template)
+      - [Three-stage error document writing (error - expected - suggestion)](#three-stage-error-document-writing--error---expected---suggestion-)
+  * [2. Mandatory specification entries](#2-mandatory-specification-entries)
+  * [3. Error message valid sample library](#3-error-message-valid-sample-library)
+      - [1. InvaliArgument](#1-invaliargument)
+      - [2. NotFound](#2-notfound)
+      - [3. OutOfRange](#3-outofrange)
+      - [4. AlreadyExists](#4-alreadyexists)
+      - [5. PermissionDenied](#5-permissiondenied)
+      - [6. ResourceExhausted](#6-resourceexhausted)
+      - [7. PreconditionNotMet](#7-preconditionnotmet)
+      - [8. ExecutionTimeout](#8-executiontimeout)
+      - [9. Unimplemented](#9-unimplemented)
+      - [10. Unavailable](#10-unavailable)
+      - [11. Fatal](#11-fatal)
+      - [12. External](#12-external)
+  * [4. Specification updates and additions](#4-specification-updates-and-additions)
+    + [1. Added OP_INOUT_CHECK macro for Op InferShape](#1-added-op-inout-check-macro-for-op-infershape)
+    + [2. PADDLE_ENFORCE_CUDA_SUCCESS is upgraded to a special macro, no need to add an error type](#2-paddle-enforce-cuda-success-is-upgraded-to-a-special-macro--no-need-to-add-an-error-type)
+    + [3. Added GET_DATA_SAFELY macro to handle the remaining non-compliant error reporting function `Ref`](#3-added-get-data-safely-macro-to-handle-the-remaining-non-compliant-error-reporting-function--ref-)
+    + [4. Add BOOST_GET series macros and prohibit direct use of `boost :: get`](#4-add-boost-get-series-macros-and-prohibit-direct-use-of--boost----get-)
+    + [5. Prohibit the use of LOG (FATAL)](#5-prohibit-the-use-of-log--fatal-)
+  * [Appendix](#appendix)
+    + [1. Recent Paddle error message optimization changes](#1-recent-paddle-error-message-optimization-changes)
+    + [2. Error type new method](#2-error-type-new-method)
+    + [3. Error type extension record](#3-error-type-extension-record)
+    + [Other update records](#other-update-records)
+
 ## 1. Error message writing template
 
 The prompt information of PADDLE_ENFORCE_* and PADDLE_THROW is recommended to be written according to the following structure:
