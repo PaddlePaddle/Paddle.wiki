@@ -99,9 +99,9 @@ if (err != cudaErrorCudartUnloading) {
   PADDLE_ENFORCE(err, "cudaFreeHost failed in GPUPinnedAllocator::Free.");
 }
 ```
-3.3 cuda kernel中的报错
+3.3 GPU内核函数中的报错
 > 注意：
-> - cuda kernel在`.cu`文件中，但并不是所有`.cu`文件中的都是cuda kernel。只有使用` __global__ `，`HOSTDEVICE`等关键字的函数才是。
+> - GPU内核函数在`.cu`文件中，但并不是所有`.cu`文件中的都是cuda kernel。只有使用` __global__ `，`HOSTDEVICE`等关键字装饰的函数才是。
 > - 如下的`paddle/fluid/operators/center_loss_op.cu`例子，只说明PADDLE_ENFORCE表达式不需要修改，但文案修改请参考[Paddle报错信息文案书写规范](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification)
 ```
 __global__ void ComputeDifferent(T *centers_diff, const T *X, const T *centers,
