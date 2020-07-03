@@ -472,10 +472,10 @@ PADDLE_ENFORCE_EQ(
 10.1 IO错误
 
 ```C
-PADDLE_ENFORCE_NE(file_descriptor, -1, platform::errors::Unavaliable(
+PADDLE_ENFORCE_NE(file_descriptor, -1, platform::errors::Unavailable(
                                             "Cannot open file %s.", filename));
 
-PADDLE_ENFORCE_EQ(fin.good(), true, platform::errors::Unavaliable(
+PADDLE_ENFORCE_EQ(fin.good(), true, platform::errors::Unavailable(
                                         "Cannot open file %s.", filename));
 
 PADDLE_ENFORCE_EQ(
