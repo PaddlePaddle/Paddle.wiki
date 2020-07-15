@@ -1,7 +1,4 @@
 # Op开发手册(Operator Development Manual)
-- 报错信息优化规范(Error Message Optimization Standard)
-  * [报错信息文案书写规范（Error Message Writing Specification）](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification)
-  * [PADDLE_ENFORCE 改写规范（PADDLE_ENFORCE Rewriting Specification）](https://github.com/PaddlePaddle/Paddle/wiki/PADDLE_ENFORCE-Rewriting-Specification)
 
 - Op精度规范（Operator Accuracy Standard）
   * [OP单测必须使用大尺寸输入 （OP test must use large size inputs）](https://github.com/PaddlePaddle/Paddle/wiki/OP-test-input-shape-requirements)
