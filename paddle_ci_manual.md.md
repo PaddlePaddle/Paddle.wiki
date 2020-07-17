@@ -10,7 +10,7 @@
   <tr >
       <td rowspan="5">Linux</td>
       <td>PR_CI_CPU_Py2</td>
-      <td>Dockerfile.cuda8_cudnn7_gcc48_ubuntu16</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
       <td>PR_CI_CPU_Py2_GCC8</td>
@@ -22,11 +22,11 @@
   </tr>
   <tr>
       <td>PR_CI_Inference</td>
-      <td>Dockerfile.cuda10_cudnn7_gcc48_ubuntu16</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
       <td>PR_CI_Coverage</td>
-      <td>Dockerfile.cuda10_cudnn7_gcc48_ubuntu16</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
       <td rowspan="2">Mac</td>
