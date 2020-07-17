@@ -4,7 +4,7 @@
 
 ## 1. 建议组网类API使用动态图分支的专门写法
 为了提升Paddle动态图的性能，我们建议在组网类API的代码开始位置加入如下判断：
-`if in_dygraph_mode():`
+`if in_dygraph_mode():
     `# use core.ops for better performance`
 当该API在动态图运行时，使用`core.ops`来获得较好的性能。
 
