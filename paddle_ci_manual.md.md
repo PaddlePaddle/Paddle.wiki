@@ -70,7 +70,7 @@ git commit -m 'test=develop'
 git commit -m 'release/1.1'
 
 # PR仅修改文档等内容，只触发PR_CI_CPU_Py2与PR_CI_CPU_Py2_GCC8
-git commit -m 'test=develop,test=document_fix'
+git commit -m 'test=document_fix'
 ```
 ## 各流水线介绍
 下面以触发`develop`分支为例，对每条`CI`进行简单介绍。
