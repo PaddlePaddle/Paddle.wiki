@@ -1,1 +1,2 @@
 # 所有的PR都需要经过QA的approval才可以merge
+提交一个PR后，如果approval中的人员里没有paddle-qa team下的人员，则任务无法通过。
