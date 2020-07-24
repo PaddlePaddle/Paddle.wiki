@@ -53,7 +53,9 @@
 
 ## 1. 报错文案书写模板
 
-PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
+Paddle中的报错提示文案均推荐按照以下结构书写，具体包括：
+- Python端raise各类错误的提示信息
+- C++端PADDLE_ENFORCE_*与PADDLE_THROW的提示信息
 
 > 注：文案的关键是要将错误描述清楚，模板仅供参考
 
@@ -98,7 +100,7 @@ PADDLE_ENFORCE_*与PADDLE_THROW的提示信息推荐按照以下结构书写：
 
 PADDLE_ENFORCE_*与PADDLE_THROW的提示信息书写必须遵循以下条目：
 
-**1. 原则上不允许使用`PADDLE_ENFORCE`表达式（CI有监控）**
+**1. C++端原则上不允许使用`PADDLE_ENFORCE`表达式（CI有监控）**
 
 详细内容请参考[PADDLE_ENFORCE 改写规范](https://github.com/PaddlePaddle/Paddle/wiki/PADDLE_ENFORCE-Rewriting-Specification)
 
@@ -120,7 +122,9 @@ PADDLE_ENFORCE(i != nullptr, "I must be set");
 
 **4. 必须指明错误类型（CI有监控）**
 
-- 当前声明了12种错误类型（具体见第三节中的详细示例）
+- Python端直接选择合适的Python类型错误即可
+
+- C++端当前声明了12种错误类型（具体见第三节中的详细示例）
   - InvalidArgument：参数错误
   - NotFound：目标未找到
   - OutOfRange：越界错误
