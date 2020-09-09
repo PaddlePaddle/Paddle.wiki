@@ -9,6 +9,11 @@ Welcome to PaddlePaddle wiki!
 * [Paddle CI Manual](https://github.com/PaddlePaddle/Paddle/wiki/paddle_ci_manual.md)
 * [API Development Manual](https://github.com/PaddlePaddle/Paddle/wiki/paddle_api_development_manual.md)
 * [Unit-test specification](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-Unit-test-specification)
+
+## Paddle 2.0-beta API list
+* [Paddle 2.0-beta New API List](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-2.0beta-New-API-List)
+* [Paddle 2.0-beta Upgraded API List](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-2.0beta-Upgraded-API-List)
+
 ## Repository
 * [Book](https://github.com/PaddlePaddle/book)
 * [FluidDoc](https://github.com/PaddlePaddle/FluidDoc)
