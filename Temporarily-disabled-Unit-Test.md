@@ -12,3 +12,6 @@
 |test_imperative_data_loader_exception | chenwhql | 单测执行超时，多进程异常单测，错误可能和执行环境有关 | 2020.04.17 [Paddle#23933](https://github.com/PaddlePaddle/Paddle/pull/23933) ||
 | use cudnn_conv config in unittests/seresnext_net.py |zhhsplendid| cudnn conv问题 |2019.11.11 [Paddle#21083](https://github.com/PaddlePaddle/Paddle/pull/21083)||
 | test_paddlebox_datafeed.py |sandyhouse| PipelineOptimizer重构导致接口改变，临时禁用 |2020.07.02 [Paddle#25065](https://github.com/PaddlePaddle/Paddle/pull/25065)||
+|test_sentiment|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
+|test_dataset_sentiment|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
+|test_dataset_movie_reviews|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
