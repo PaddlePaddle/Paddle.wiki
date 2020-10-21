@@ -145,6 +145,12 @@
 * paddle.optimizer.LookaheadOptimizer
 * paddle.optimizer.ModelAverage
 * paddle.optimizer.Momentum
+* paddle.optimizer.LarsMomentum
+* paddle.optimizer.LarsMomentumOptimizer
+* paddle.optimizer.DGCMomentumOptimizer
+* paddle.optimizer.LambOptimizer
+* paddle.optimizer.PipelineOptimizer
+* paddle.optimizer.RecomputeOptimizer
 * paddle.reduce_max
 * paddle.reduce_mean
 * paddle.reduce_min
