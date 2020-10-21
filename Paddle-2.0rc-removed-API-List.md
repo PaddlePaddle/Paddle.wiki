@@ -195,3 +195,13 @@
 * paddle.nn.functional.piecewise_decay
 * paddle.nn.functional.polynomial_decay
 * paddle.nn.functional.linear_lr_warmup
+* paddle.nn.functional.image_resize
+* paddle.nn.functional.resize_nearest
+* paddle.nn.functional.resize_bilinear
+* paddle.nn.functional.resize_trilinear
+* paddle.nn.functional.sigmoid_cross_entropy_with_logits
+* paddle.nn.initializer.Xavier
+* paddle.nn.functional.huber_loss
+* paddle.nn.functional.brelu
+* paddle.nn.UpsamplingNearest2d
+* paddle.nn.UpsamplingBilinear2d api
