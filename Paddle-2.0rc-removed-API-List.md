@@ -210,3 +210,6 @@
 * paddle.nn.functional.vision.resize_nearest
 * paddle.nn.functional.vision.resize_trilinear
 * paddle.nn.functional.vision.resize_bilinear
+* paddle.nn.beam_search
+* paddle.nn.beam_search_decode
+
