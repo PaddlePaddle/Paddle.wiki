@@ -55,3 +55,6 @@
 |paddle.nn.ConstantPad3d | paddle.nn.ConstantPad3D|
 |paddle.nn.functional.logsigmoid | paddle.nn.functional.log_sigmoid |
 |paddle.fluid.regularizer.L1Decay/L2Decay | paddle.regularizer.L1Decay/L2Decay |
+|paddle.nn.GradientClipByValue | paddle.nn.ClipGradByValue|
+|paddle.nn.GradientClipByNorm | paddle.nn.ClipGradByNorm|
+|paddle.nn.GradientClipByGlobalNorm | paddle.nn.ClipGradByGlobalNorm|
