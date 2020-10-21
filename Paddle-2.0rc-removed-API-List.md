@@ -205,3 +205,4 @@
 * paddle.nn.functional.brelu
 * paddle.nn.UpsamplingNearest2d
 * paddle.nn.UpsamplingBilinear2d api
+* paddle.unique_with_counts
