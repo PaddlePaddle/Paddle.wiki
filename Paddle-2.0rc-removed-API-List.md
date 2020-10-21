@@ -1,197 +1,197 @@
-paddle.CosineDecay
-paddle.ExponentialDecay
-paddle.InverseTimeDecay
-paddle.NaturalExpDecay
-paddle.NoamDecay
-paddle.PiecewiseDecay
-paddle.PolynomialDecay
-paddle.addcmul
-paddle.create_global_var
-paddle.data
-paddle.elementwise_add
-paddle.elementwise_div
-paddle.elementwise_floordiv
-paddle.elementwise_mod
-paddle.elementwise_pow
-paddle.elementwise_sub
-paddle.elementwise_sum
-paddle.fill_constant
-paddle.framework.CosineDecay
-paddle.framework.ExponentialDecay
-paddle.framework.InverseTimeDecay
-paddle.framework.NaturalExpDecay
-paddle.framework.NoamDecay
-paddle.framework.PiecewiseDecay
-paddle.framework.PolynomialDecay
-paddle.framework.create_global_var
-paddle.framework.load
-paddle.framework.save
-paddle.nn.BilinearTensorProduct
-paddle.nn.Pad2D
-paddle.nn.Pool2D
-paddle.nn.decode.beam_search
-paddle.nn.decode.beam_search_decode
-paddle.nn.decode.gather_tree
-paddle.nn.functional.activation.erf
-paddle.nn.functional.activation.soft_relu
-paddle.nn.functional.add_position_encoding
-paddle.nn.functional.bpr_loss
-paddle.nn.functional.center_loss
-paddle.nn.functional.common.elementwise_mul
-paddle.nn.functional.common.one_hot
-paddle.nn.functional.common.pad2d
-paddle.nn.functional.common.pad_constant_like
-paddle.nn.functional.continuous_value_model
-paddle.nn.functional.cosine_decay
-paddle.nn.functional.exponential_decay
-paddle.nn.functional.extension.add_position_encoding
-paddle.nn.functional.extension.continuous_value_model
-paddle.nn.functional.extension.filter_by_instag
-paddle.nn.functional.extension.multiclass_nms
-paddle.nn.functional.extension.polygon_box_transform
-paddle.nn.functional.extension.random_crop
-paddle.nn.functional.extension.rpn_target_assign
-paddle.nn.functional.extension.similarity_focus
-paddle.nn.functional.extension.target_assign
-paddle.nn.functional.extension.temporal_shift
-paddle.nn.functional.extension.warpctc
-paddle.nn.functional.filter_by_instag
-paddle.nn.functional.hash
-paddle.nn.functional.inverse_time_decay
-paddle.nn.functional.l2_normalize
-paddle.nn.functional.learning_rate.cosine_decay
-paddle.nn.functional.learning_rate.exponential_decay
-paddle.nn.functional.learning_rate.inverse_time_decay
-paddle.nn.functional.learning_rate.linear_lr_warmup
-paddle.nn.functional.learning_rate.natural_exp_decay
-paddle.nn.functional.learning_rate.noam_decay
-paddle.nn.functional.learning_rate.piecewise_decay
-paddle.nn.functional.learning_rate.polynomial_decay
-paddle.nn.functional.linear_lr_warmup
-paddle.nn.functional.lod.hash
-paddle.nn.functional.loss.bpr_loss
-paddle.nn.functional.loss.center_loss
-paddle.nn.functional.loss.edit_distance
-paddle.nn.functional.loss.rank_loss
-paddle.nn.functional.loss.sampled_softmax_with_cross_entropy
-paddle.nn.functional.loss.smooth_l1
-paddle.nn.functional.loss.teacher_student_sigmoid_loss
-paddle.nn.functional.multiclass_nms
-paddle.nn.functional.natural_exp_decay
-paddle.nn.functional.noam_decay
-paddle.nn.functional.norm.l2_normalize
-paddle.nn.functional.piecewise_decay
-paddle.nn.functional.polygon_box_transform
-paddle.nn.functional.polynomial_decay
-paddle.nn.functional.pooling.adaptive_pool2d
-paddle.nn.functional.pooling.adaptive_pool3d
-paddle.nn.functional.pooling.pool2d
-paddle.nn.functional.pooling.pool3d
-paddle.nn.functional.random_crop
-paddle.nn.functional.rnn.birnn
-paddle.nn.functional.rnn.rnn
-paddle.nn.functional.row_conv
-paddle.nn.functional.rpn_target_assign
-paddle.nn.functional.similarity_focus
-paddle.nn.functional.target_assign
-paddle.nn.functional.teacher_student_sigmoid_loss
-paddle.nn.functional.temporal_shift
-paddle.nn.functional.vision.affine_channel
-paddle.nn.functional.vision.anchor_generator
-paddle.nn.functional.vision.bipartite_match
-paddle.nn.functional.vision.box_clip
-paddle.nn.functional.vision.box_coder
-paddle.nn.functional.vision.box_decoder_and_assign
-paddle.nn.functional.vision.collect_fpn_proposals
-paddle.nn.functional.vision.deformable_roi_pooling
-paddle.nn.functional.vision.density_prior_box
-paddle.nn.functional.vision.detection_output
-paddle.nn.functional.vision.distribute_fpn_proposals
-paddle.nn.functional.vision.fsp_matrix
-paddle.nn.functional.vision.generate_mask_labels
-paddle.nn.functional.vision.generate_proposal_labels
-paddle.nn.functional.vision.generate_proposals
-paddle.nn.functional.vision.grid_sampler
-paddle.nn.functional.vision.image_resize
-paddle.nn.functional.vision.image_resize_short
-paddle.nn.functional.vision.prior_box
-paddle.nn.functional.vision.prroi_pool
-paddle.nn.functional.vision.psroi_pool
-paddle.nn.functional.vision.py:# import
-paddle.nn.functional.vision.resize_bilinear
-paddle.nn.functional.vision.resize_nearest
-paddle.nn.functional.vision.resize_trilinear
-paddle.nn.functional.vision.retinanet_detection_output
-paddle.nn.functional.vision.retinanet_target_assign
-paddle.nn.functional.vision.roi_align
-paddle.nn.functional.vision.roi_perspective_transform
-paddle.nn.functional.vision.roi_pool
-paddle.nn.functional.vision.shuffle_channel
-paddle.nn.functional.vision.space_to_depth
-paddle.nn.functional.vision.yolo_box
-paddle.nn.functional.vision.yolov3_loss
-paddle.nn.functional.warpctc
-paddle.nn.gather_tree
-paddle.optimizer.AdadeltaOptimizer
-paddle.optimizer.Adagrad
-paddle.optimizer.AdagradOptimizer
-paddle.optimizer.DecayedAdagrad
-paddle.optimizer.DecayedAdagradOptimizer
-paddle.optimizer.Dpsgd
-paddle.optimizer.DpsgdOptimizer
-paddle.optimizer.ExponentialMovingAverage
-paddle.optimizer.Ftrl
-paddle.optimizer.FtrlOptimizer
-paddle.optimizer.LookaheadOptimizer
-paddle.optimizer.ModelAverage
-paddle.optimizer.Momentum
-paddle.reduce_max
-paddle.reduce_mean
-paddle.reduce_min
-paddle.reduce_prod
-paddle.reduce_sum
-paddle.tensor.addcmul
-paddle.tensor.creation.fill_constant
-paddle.tensor.creation.fill_constant
-paddle.tensor.elementwise_add
-paddle.tensor.elementwise_div
-paddle.tensor.elementwise_floordiv
-paddle.tensor.elementwise_mod
-paddle.tensor.elementwise_mul
-paddle.tensor.elementwise_pow
-paddle.tensor.elementwise_sub
-paddle.tensor.elementwise_sum
-paddle.tensor.fill_constant
-paddle.tensor.has_inf
-paddle.tensor.has_nan
-paddle.tensor.logic.reduce_all
-paddle.tensor.logic.reduce_any
-paddle.tensor.math.elementwise_add
-paddle.tensor.math.elementwise_div
-paddle.tensor.math.elementwise_floordiv
-paddle.tensor.math.elementwise_mod
-paddle.tensor.math.elementwise_mul
-paddle.tensor.math.elementwise_pow
-paddle.tensor.math.elementwise_sub
-paddle.tensor.math.reduce_max
-paddle.tensor.math.reduce_min
-paddle.tensor.math.reduce_prod
-paddle.tensor.math.reduce_sum
-paddle.tensor.reduce_all
-paddle.tensor.reduce_any
-paddle.tensor.reduce_max
-paddle.tensor.reduce_mean
-paddle.tensor.reduce_min
-paddle.tensor.reduce_prod
-paddle.tensor.reduce_sum
-paddle.tensor.search.has_inf
-paddle.tensor.search.has_nan
-paddle.tensor.stat.reduce_mean
-paddle.nn.functional.cosine_decay
-paddle.nn.functional.exponential_decay
-paddle.nn.functional.inverse_time_decay
-paddle.nn.functional.natural_exp_decay
-paddle.nn.functional.noam_decay
-paddle.nn.functional.piecewise_decay
-paddle.nn.functional.polynomial_decay
-paddle.nn.functional.linear_lr_warmup
+* paddle.CosineDecay
+* paddle.ExponentialDecay
+* paddle.InverseTimeDecay
+* paddle.NaturalExpDecay
+* paddle.NoamDecay
+* paddle.PiecewiseDecay
+* paddle.PolynomialDecay
+* paddle.addcmul
+* paddle.create_global_var
+* paddle.data
+* paddle.elementwise_add
+* paddle.elementwise_div
+* paddle.elementwise_floordiv
+* paddle.elementwise_mod
+* paddle.elementwise_pow
+* paddle.elementwise_sub
+* paddle.elementwise_sum
+* paddle.fill_constant
+* paddle.framework.CosineDecay
+* paddle.framework.ExponentialDecay
+* paddle.framework.InverseTimeDecay
+* paddle.framework.NaturalExpDecay
+* paddle.framework.NoamDecay
+* paddle.framework.PiecewiseDecay
+* paddle.framework.PolynomialDecay
+* paddle.framework.create_global_var
+* paddle.framework.load
+* paddle.framework.save
+* paddle.nn.BilinearTensorProduct
+* paddle.nn.Pad2D
+* paddle.nn.Pool2D
+* paddle.nn.decode.beam_search
+* paddle.nn.decode.beam_search_decode
+* paddle.nn.decode.gather_tree
+* paddle.nn.functional.activation.erf
+* paddle.nn.functional.activation.soft_relu
+* paddle.nn.functional.add_position_encoding
+* paddle.nn.functional.bpr_loss
+* paddle.nn.functional.center_loss
+* paddle.nn.functional.common.elementwise_mul
+* paddle.nn.functional.common.one_hot
+* paddle.nn.functional.common.pad2d
+* paddle.nn.functional.common.pad_constant_like
+* paddle.nn.functional.continuous_value_model
+* paddle.nn.functional.cosine_decay
+* paddle.nn.functional.exponential_decay
+* paddle.nn.functional.extension.add_position_encoding
+* paddle.nn.functional.extension.continuous_value_model
+* paddle.nn.functional.extension.filter_by_instag
+* paddle.nn.functional.extension.multiclass_nms
+* paddle.nn.functional.extension.polygon_box_transform
+* paddle.nn.functional.extension.random_crop
+* paddle.nn.functional.extension.rpn_target_assign
+* paddle.nn.functional.extension.similarity_focus
+* paddle.nn.functional.extension.target_assign
+* paddle.nn.functional.extension.temporal_shift
+* paddle.nn.functional.extension.warpctc
+* paddle.nn.functional.filter_by_instag
+* paddle.nn.functional.hash
+* paddle.nn.functional.inverse_time_decay
+* paddle.nn.functional.l2_normalize
+* paddle.nn.functional.learning_rate.cosine_decay
+* paddle.nn.functional.learning_rate.exponential_decay
+* paddle.nn.functional.learning_rate.inverse_time_decay
+* paddle.nn.functional.learning_rate.linear_lr_warmup
+* paddle.nn.functional.learning_rate.natural_exp_decay
+* paddle.nn.functional.learning_rate.noam_decay
+* paddle.nn.functional.learning_rate.piecewise_decay
+* paddle.nn.functional.learning_rate.polynomial_decay
+* paddle.nn.functional.linear_lr_warmup
+* paddle.nn.functional.lod.hash
+* paddle.nn.functional.loss.bpr_loss
+* paddle.nn.functional.loss.center_loss
+* paddle.nn.functional.loss.edit_distance
+* paddle.nn.functional.loss.rank_loss
+* paddle.nn.functional.loss.sampled_softmax_with_cross_entropy
+* paddle.nn.functional.loss.smooth_l1
+* paddle.nn.functional.loss.teacher_student_sigmoid_loss
+* paddle.nn.functional.multiclass_nms
+* paddle.nn.functional.natural_exp_decay
+* paddle.nn.functional.noam_decay
+* paddle.nn.functional.norm.l2_normalize
+* paddle.nn.functional.piecewise_decay
+* paddle.nn.functional.polygon_box_transform
+* paddle.nn.functional.polynomial_decay
+* paddle.nn.functional.pooling.adaptive_pool2d
+* paddle.nn.functional.pooling.adaptive_pool3d
+* paddle.nn.functional.pooling.pool2d
+* paddle.nn.functional.pooling.pool3d
+* paddle.nn.functional.random_crop
+* paddle.nn.functional.rnn.birnn
+* paddle.nn.functional.rnn.rnn
+* paddle.nn.functional.row_conv
+* paddle.nn.functional.rpn_target_assign
+* paddle.nn.functional.similarity_focus
+* paddle.nn.functional.target_assign
+* paddle.nn.functional.teacher_student_sigmoid_loss
+* paddle.nn.functional.temporal_shift
+* paddle.nn.functional.vision.affine_channel
+* paddle.nn.functional.vision.anchor_generator
+* paddle.nn.functional.vision.bipartite_match
+* paddle.nn.functional.vision.box_clip
+* paddle.nn.functional.vision.box_coder
+* paddle.nn.functional.vision.box_decoder_and_assign
+* paddle.nn.functional.vision.collect_fpn_proposals
+* paddle.nn.functional.vision.deformable_roi_pooling
+* paddle.nn.functional.vision.density_prior_box
+* paddle.nn.functional.vision.detection_output
+* paddle.nn.functional.vision.distribute_fpn_proposals
+* paddle.nn.functional.vision.fsp_matrix
+* paddle.nn.functional.vision.generate_mask_labels
+* paddle.nn.functional.vision.generate_proposal_labels
+* paddle.nn.functional.vision.generate_proposals
+* paddle.nn.functional.vision.grid_sampler
+* paddle.nn.functional.vision.image_resize
+* paddle.nn.functional.vision.image_resize_short
+* paddle.nn.functional.vision.prior_box
+* paddle.nn.functional.vision.prroi_pool
+* paddle.nn.functional.vision.psroi_pool
+* paddle.nn.functional.vision.py:# import
+* paddle.nn.functional.vision.resize_bilinear
+* paddle.nn.functional.vision.resize_nearest
+* paddle.nn.functional.vision.resize_trilinear
+* paddle.nn.functional.vision.retinanet_detection_output
+* paddle.nn.functional.vision.retinanet_target_assign
+* paddle.nn.functional.vision.roi_align
+* paddle.nn.functional.vision.roi_perspective_transform
+* paddle.nn.functional.vision.roi_pool
+* paddle.nn.functional.vision.shuffle_channel
+* paddle.nn.functional.vision.space_to_depth
+* paddle.nn.functional.vision.yolo_box
+* paddle.nn.functional.vision.yolov3_loss
+* paddle.nn.functional.warpctc
+* paddle.nn.gather_tree
+* paddle.optimizer.AdadeltaOptimizer
+* paddle.optimizer.Adagrad
+* paddle.optimizer.AdagradOptimizer
+* paddle.optimizer.DecayedAdagrad
+* paddle.optimizer.DecayedAdagradOptimizer
+* paddle.optimizer.Dpsgd
+* paddle.optimizer.DpsgdOptimizer
+* paddle.optimizer.ExponentialMovingAverage
+* paddle.optimizer.Ftrl
+* paddle.optimizer.FtrlOptimizer
+* paddle.optimizer.LookaheadOptimizer
+* paddle.optimizer.ModelAverage
+* paddle.optimizer.Momentum
+* paddle.reduce_max
+* paddle.reduce_mean
+* paddle.reduce_min
+* paddle.reduce_prod
+* paddle.reduce_sum
+* paddle.tensor.addcmul
+* paddle.tensor.creation.fill_constant
+* paddle.tensor.creation.fill_constant
+* paddle.tensor.elementwise_add
+* paddle.tensor.elementwise_div
+* paddle.tensor.elementwise_floordiv
+* paddle.tensor.elementwise_mod
+* paddle.tensor.elementwise_mul
+* paddle.tensor.elementwise_pow
+* paddle.tensor.elementwise_sub
+* paddle.tensor.elementwise_sum
+* paddle.tensor.fill_constant
+* paddle.tensor.has_inf
+* paddle.tensor.has_nan
+* paddle.tensor.logic.reduce_all
+* paddle.tensor.logic.reduce_any
+* paddle.tensor.math.elementwise_add
+* paddle.tensor.math.elementwise_div
+* paddle.tensor.math.elementwise_floordiv
+* paddle.tensor.math.elementwise_mod
+* paddle.tensor.math.elementwise_mul
+* paddle.tensor.math.elementwise_pow
+* paddle.tensor.math.elementwise_sub
+* paddle.tensor.math.reduce_max
+* paddle.tensor.math.reduce_min
+* paddle.tensor.math.reduce_prod
+* paddle.tensor.math.reduce_sum
+* paddle.tensor.reduce_all
+* paddle.tensor.reduce_any
+* paddle.tensor.reduce_max
+* paddle.tensor.reduce_mean
+* paddle.tensor.reduce_min
+* paddle.tensor.reduce_prod
+* paddle.tensor.reduce_sum
+* paddle.tensor.search.has_inf
+* paddle.tensor.search.has_nan
+* paddle.tensor.stat.reduce_mean
+* paddle.nn.functional.cosine_decay
+* paddle.nn.functional.exponential_decay
+* paddle.nn.functional.inverse_time_decay
+* paddle.nn.functional.natural_exp_decay
+* paddle.nn.functional.noam_decay
+* paddle.nn.functional.piecewise_decay
+* paddle.nn.functional.polynomial_decay
+* paddle.nn.functional.linear_lr_warmup
