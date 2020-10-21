@@ -53,3 +53,5 @@
 |paddle.nn.ConstantPad1d | paddle.nn.ConstantPad1D|
 |paddle.nn.ConstantPad2d | paddle.nn.ConstantPad2D|
 |paddle.nn.ConstantPad3d | paddle.nn.ConstantPad3D|
+|paddle.nn.functional.logsigmoid | paddle.nn.functional.log_sigmoid |
+|paddle.fluid.regularizer.L1Decay/L2Decay | paddle.regularizer.L1Decay/L2Decay |
