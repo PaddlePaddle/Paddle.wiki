@@ -206,3 +206,7 @@
 * paddle.nn.UpsamplingNearest2d
 * paddle.nn.UpsamplingBilinear2d api
 * paddle.unique_with_counts
+* paddle.nn.functional.vision.image_resize
+* paddle.nn.functional.vision.resize_nearest
+* paddle.nn.functional.vision.resize_trilinear
+* paddle.nn.functional.vision.resize_bilinear
