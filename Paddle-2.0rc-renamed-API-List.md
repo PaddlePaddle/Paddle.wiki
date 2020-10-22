@@ -30,6 +30,7 @@
 |paddle.nn.AdaptiveMaxPool2d | paddle.nn.AdaptiveMaxPool2D|
 |paddle.nn.AdaptiveMaxPool3d | paddle.nn.AdaptiveMaxPool3D|
 |paddle.nn.AdaptiveAvgPool1d| paddle.nn.AdaptiveAvgPool1D|
+|paddle.nn.AdaptiveAvgPool2d| paddle.nn.AdaptiveAvgPool2D|
 |paddle.nn.AdaptiveAvgPool3d |paddle.nn.AdaptiveAvgPool3D|
 |paddle.nn.BatchNorm1d | paddle.nn.BatchNorm1D|
 |paddle.nn.BatchNorm2d | paddle.nn.BatchNorm2D|
