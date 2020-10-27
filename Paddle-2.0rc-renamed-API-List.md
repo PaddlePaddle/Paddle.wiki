@@ -46,14 +46,6 @@
 |paddle.nn.functional.conv_transpose1d | paddle.nn.functional.conv1d_transpose|
 |paddle.nn.functional.conv_transpose2d | paddle.nn.functional.conv2d_transpose|
 |paddle.nn.functional.conv_transpose3d | paddle.nn.functional.conv3d_transpose|
-|paddle.nn.ReflectionPad2d | paddle.nn.ReflectionPad2D|
-|paddle.nn.ReplicationPad1d | paddle.nn.ReplicationPad1D|
-|paddle.nn.ReplicationPad2d | paddle.nn.ReplicationPad2D|
-|paddle.nn.ReplicationPad3d |paddle.nn.ReplicationPad3D|
-|paddle.nn.ZeroPad2d | paddle.nn.ZeroPad2D|
-|paddle.nn.ConstantPad1d | paddle.nn.ConstantPad1D|
-|paddle.nn.ConstantPad2d | paddle.nn.ConstantPad2D|
-|paddle.nn.ConstantPad3d | paddle.nn.ConstantPad3D|
 |paddle.nn.functional.logsigmoid | paddle.nn.functional.log_sigmoid |
 |paddle.fluid.regularizer.L1Decay/L2Decay | paddle.regularizer.L1Decay/L2Decay |
 |paddle.nn.GradientClipByValue | paddle.nn.ClipGradByValue|
