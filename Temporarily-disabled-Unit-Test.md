@@ -15,4 +15,5 @@
 |test_sentiment|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
 |test_dataset_sentiment|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
 |test_dataset_movie_reviews|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
-|test_text.py|LiuChiachi|删除text.py，因此删除相关单测test_text.py|2020.10.14 [PR26853](https://github.com/PaddlePaddle/Paddle/pull/26853)
+|test_text.py|LiuChiachi|删除text.py，因此删除相关单测test_text.py|2020.10.14 [PR26853](https://github.com/PaddlePaddle/Paddle/pull/26853)||
+|test_addcmul.py|weisy11|删除addcmul，因此删除相关单测test_addcmul.py|2020.12.09 [PR28937](https://github.com/PaddlePaddle/Paddle/pull/28937)
