@@ -8,7 +8,7 @@
       <th>镜像信息</th>  
   </tr >
   <tr >
-      <td rowspan="5">Linux</td>
+      <td rowspan="6">Linux</td>
       <td>PR_CI_CPU_Py2</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
@@ -26,6 +26,10 @@
   </tr>
   <tr>
       <td>PR_CI_Coverage</td>
+      <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
+  </tr>
+  <tr>
+      <td>PR_CI_OP_benchmark</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
@@ -158,6 +162,23 @@ git commit -m 'test=document_fix'
 > 6. 再次编译develop分支的GPU版本
 > 7. 生成dev分支的UT列表
 > 8. 步骤5和步骤7做diff，并做第二次的check approval
+
+#### PR_CI_OP_benchmark
+
+该CI主要的功能是PR中的修改是否会造成OP性能下降或者精度错误。
+
+- CI平均耗时：40min 
+- 高峰期可能排队：4h
+- 执行脚本：`paddle/scripts/paddle_build.sh op_benchmark`
+
+此CI会经过以下步骤：
+
+> 1. 从PR中获取在`paddle/fluid/operators`目录下修改的`*_op.cu*`文件列表，对于头文件递归查询到被包含的`*_op.cu*`文件，然后进行第2步，如果没有获取到任何满足要求的文件则按照CI运行成功状态退出CI执行
+> 2. clone [PaddlePaddle/benchmark](https://github.com/PaddlePaddle/benchmark)代码库，匹配第1步中修改的文件，生成待测试的op列表，然后进行第3步，如果待测试op列表为空则进行第4步
+> 3. 依赖[PaddlePaddle/benchmark](https://github.com/PaddlePaddle/benchmark)提供的测试框架，分别编译develop分支与PR分支对应的whl包并运行测试脚本，得到各自对应的性能数据，然后对比性能差异并打印性能变化结果，性能/精度对比超过阈值时设置CI运行状态为失败，然后进行第4步
+> 4. 判断是否op在[PaddlePaddle/benchmark](https://github.com/PaddlePaddle/benchmark)下缺少测试脚本，如果缺少则给出提示并设置CI运行状态为失败，综合第3、4中的CI运行状态退出CI执行
+
+关于CI失败解决方案等详细信息可查阅[PR-CI-OP-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-OP-benchmark-Manual)
 
 ### MAC
 
