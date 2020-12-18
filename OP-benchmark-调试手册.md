@@ -36,5 +36,11 @@ pip install tensorflow==2.3.0​
 bash run.sh   api_name  config_id
 
 ```
-   * api_name: 将要测试的OP名字
+  *api_name: 将要测试的OP名字
   * config_id ：使用 benchmark/api/tests_v2/configs/OP.json 中第几个配置,默认为第0
+
+例子：
+```
+bash  run.sh  abs 0
+
+```
