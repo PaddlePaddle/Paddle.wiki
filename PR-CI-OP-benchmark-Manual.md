@@ -53,7 +53,9 @@ Clone Paddle failed.
 
 **【问题描述】** 在CI日志末尾中可以找到如上所示日志，会打印op信息、测试参数、是否为前向反向、精度差异等信息，表示精度检查失败。
 
-**【解决方案】** 需要对PR代码改动点进行自查，是否为代码本身原因，如果确认代码本身不会造成精度问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
+**【解决方案】** 
+               1. 需要对PR代码改动点进行自查，是否为代码本身原因，可以参考[OP benchmark调试手册](https://github.com/PaddlePaddle/Paddle/wiki/OP-benchmark-%E8%B0%83%E8%AF%95%E6%89%8B%E5%86%8C)进行验证精度结果。
+               2. 如果确认代码本身不会造成精度问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
 
 ### 4. 性能检查失败
 
