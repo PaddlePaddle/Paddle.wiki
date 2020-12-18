@@ -72,7 +72,10 @@ Clone Paddle failed.
 
 **【问题描述】** 在CI日志末尾中可以找到如上所示日志，会打印op信息、测试参数、是否为前向反向、性能变化情况，表示性能检查失败，目前设置GPU执行时间变化阈值为5%。
 
-**【解决方案】** 需要对PR代码改动点进行自查，是否为代码本身原因，如果确认代码本身不会造成性能问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
+**【解决方案】** 
+1. 可以重新rerun CI，确认不是因为性能测试波动导致的问题。
+2. 需要对PR代码改动点进行自查，是否为代码本身原因，可以参考[OP benchmark调试手册](https://github.com/PaddlePaddle/Paddle/wiki/OP-benchmark-%E8%B0%83%E8%AF%95%E6%89%8B%E5%86%8C)进行验证性能结果。
+3. 如果确认代码本身不会造成性能问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
 
 ### 5. 缺少测试脚本
 
