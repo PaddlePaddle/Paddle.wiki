@@ -30,15 +30,18 @@ $ pip install tensorflow==2.3.0​
 ```
 
 # 二. 如何测试OP精度
-## OP精度测试
-* 进入benchmark/api/tests_v2路径下执行命令
+## 2.1 进入benchmark/api/tests_v2路径下执行命令:
 ```
 $ bash run.sh api_name config_id
 ```
   * api_name: 将要测试的OP名字
   * config_id ：使用 benchmark/api/tests_v2/configs/OP.json 中第几个配置,默认为第0
 
-* 例子：
+### 例子：
 ```
 $ bash run.sh abs 0
 ```
+
+# 如何测试OP性能
+## 修改api/tests_v2/run.sh 中task 为speed
+修改api/tests_v2/run.sh 中--repeat 为1000
