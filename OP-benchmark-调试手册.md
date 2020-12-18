@@ -55,3 +55,5 @@ $ bash run.sh api_name config_id speed
 $ bash run.sh abs 0 speed
 ```
 
+# 四. 如何添加OP脚本和配置
+内部用户可以参考[OP测试脚本和配置增加手册](http://agroup.baidu.com/share/office/62919b2ac3184de19bc115327eddd2e7)
