@@ -1,7 +1,7 @@
 # 一. 环境准备
 ## 1.拉取benchmark代码库：​
 ``` 
-$git clone https://github.com/PaddlePaddle/benchmark.git​
+$ git clone https://github.com/PaddlePaddle/benchmark.git​
 ```
 
 ## 2.启动镜像​
@@ -26,7 +26,7 @@ $ pip install paddlepaddle_gpu-0.0.0-cp37-cp37m-linux_x86_64.whl​
 
 ## 5.安装tensorflow​
 ```
-pip install tensorflow==2.3.0​
+$ pip install tensorflow==2.3.0​
 ```
 
 # 二. 如何测试OP精度
@@ -40,5 +40,5 @@ $ bash run.sh api_name config_id
 
 例子：
 ```
-$bash run.sh abs 0
+$ bash run.sh abs 0
 ```
