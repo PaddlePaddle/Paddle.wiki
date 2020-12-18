@@ -85,7 +85,10 @@ Clone Paddle failed.
 
 **【问题描述】** 在CI日志末尾中可以找到如上所示日志，提示源文件缺少测试脚本。
 
-**【解决方案】** 需要在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
+**【解决方案】** 
+1. 仅修改注释代码或为外部开发用户，在PR评论处@[Avin0323](https://github.com/Avin0323)或@[GaoWei8](https://github.com/GaoWei8)获取CI豁免。
+2. 如果改动了OP实现，参考[OP benchmark调试手册](https://github.com/PaddlePaddle/Paddle/wiki/OP-benchmark-%E8%B0%83%E8%AF%95%E6%89%8B%E5%86%8C)进行添加OP测试脚本和配置。
+3. 添加OP测试脚本和配置，需要先找指导人进行review，再找@[GaoWei8](https://github.com/GaoWei8)review 合入。
 
 
 
