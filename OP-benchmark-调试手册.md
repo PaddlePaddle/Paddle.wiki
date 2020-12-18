@@ -48,9 +48,10 @@ $ bash run.sh abs 0
 ### 2. 修改api/tests_v2/run.sh 中--repeat 为1000
 ### 3. 执行命令:
 ```
-$ bash run.sh   api_name  config_id speed
+$ bash run.sh api_name config_id speed
 ```
 ### 命令例子：
 ```
 $ bash run.sh abs 0 speed
 ```
+
