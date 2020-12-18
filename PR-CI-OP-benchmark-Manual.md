@@ -20,13 +20,13 @@ _&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2）op性能测试当前版本只对�
 ## CI失败原因及解决方案
 
 受百度效率云平台、网络波动、PR代码修改、检查策略等多种因素，PR-CI-OP-benchmark失败原因及相应解决方法不同，具体如下：
-### 4. 编译失败
+### 1. 编译失败
 
 **【问题描述】** 在CI日志末尾中可以看到make编译执行失败信息。
 
 **【解决方案】** 首先确认在其他CI是否可以正常编译，如果同样存在编译失败则为代码本身原因，如果其他CI可以正常编译，需要在PR评论处@[Avin0323](https://github.com/Avin0323)描述详细情况获取帮助。
 
-### 5. clone代码失败
+### 2. clone代码失败
 
 ```
 Cloning into 'Paddle'...
@@ -38,7 +38,7 @@ Clone Paddle failed.
 
 **【解决方案】** 需要在PR评论处@[Avin0323](https://github.com/Avin0323)描述详细情况获取帮助。
 
-### 1. 精度检查失败
+### 3. 精度检查失败
 
 ```
 [check_op_benchmark_result.py:94] [INFO] ------ OP: dropout ------
@@ -55,7 +55,7 @@ Clone Paddle failed.
 
 **【解决方案】** 需要对PR代码改动点进行自查，是否为代码本身原因，如果确认代码本身不会造成精度问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
 
-### 2. 性能检查失败
+### 4. 性能检查失败
 
 ```
 [check_op_benchmark_result.py:82] [INFO] ------ OP: mean ------
@@ -72,7 +72,7 @@ Clone Paddle failed.
 
 **【解决方案】** 需要对PR代码改动点进行自查，是否为代码本身原因，如果确认代码本身不会造成性能问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
 
-### 3. 缺少测试脚本
+### 5. 缺少测试脚本
 
 ```
 [/workspace/Paddle/tools/test_op_benchmark.sh:221] [WARNING] Missing test script of "fill_constant"(paddle/fluid/operators/fill_constant_op.cu.cc) in benchmark.
