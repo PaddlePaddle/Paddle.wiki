@@ -1,4 +1,4 @@
-## 特殊情况处理方案 
+## 注意事项
 ### 1.缺失脚本的补充，是谁来补充？如果就改了一个注释，也要补齐测试脚本么？
 方案：
 目前本CI的触发机制为：
@@ -7,7 +7,7 @@
 * 仅修改改注释：这个跟其他CI执行策略保持一致，使用 ”test=document_fix” 本ci直接成功；没有使用”notest”关键字会触发本CI。
 
 缺失脚本的补充，目前优先提交PR的人进行补充，原因是推动API负责人修改需要一定时间，不利于PR快速合入。 
-如果仅改了一个注释，不涉及op实现且触发CI，可以找@[Xreki](https://github.com/Xreki)或 @[GaoWei8](https://github.com/GaoWei8) 或 @[luotao1](https://github.com/luotao1) approve，跳过CI检查。
+如果仅改了一个注释，不涉及op实现且触发CI，可以找@[GaoWei8](https://github.com/GaoWei8) (Recommend)或 @[Xreki](https://github.com/Xreki)或  @[luotao1](https://github.com/luotao1) approve，跳过CI检查。
 
  
 ### 2. 性能测试有波动的话，PR怎么合入？
@@ -15,7 +15,7 @@
 
 
 ### 3 如果遇到性能测试，部分配置性能好，部分配置性能差，这种情况如何处理？
-方案：原则上，不允许导致性能下降的PR合入，如需特殊申请，可以@[Xreki](https://github.com/Xreki)或 @[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
+方案：原则上，不允许导致性能下降的PR合入，如需特殊申请，可以@[GaoWei8](https://github.com/GaoWei8)(Recommend)或@[Xreki](https://github.com/Xreki)描述详细情况获取帮助。
 
 ## 背景
 
