@@ -4,7 +4,7 @@
 目前本CI的触发机制为：
 * 修改paddle/fluid/operators目录下的 “_op.cu” 文件或”.h”文件递归查询到被包含的”_op.cu“文件会触发CI；
 * 仅修改cpu代码，不会进行测试；
-* 仅修改改注释：这个跟其他CI执行策略保持一致，使用 ”test=document_fix” 本ci直接成功；没有使用”notest”关键字会触发本CI。
+* 仅修改注释：这个跟其他CI执行策略保持一致，使用 ”test=document_fix” 本ci直接成功；没有使用”notest”关键字会触发本CI。
 
 缺失脚本的补充，目前优先提交PR的人进行补充，原因是推动API负责人修改需要一定时间，不利于PR快速合入。 
 如果仅改了一个注释，不涉及op实现且触发CI，可以找@[GaoWei8](https://github.com/GaoWei8) (Recommend)或 @[Xreki](https://github.com/Xreki)或  @[luotao1](https://github.com/luotao1) approve，跳过CI检查。
