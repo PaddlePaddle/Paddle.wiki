@@ -1,3 +1,22 @@
+## 特殊情况处理方案 
+### 1.缺少测试脚本错误，占比17%*45%=8%，所以对RD影响面是比较大的。这些缺失脚本的补充，是谁来补充？如果就改了一个注释，也要补齐测试脚本么？需要考虑下整体方案。
+方案：
+目前本CI的触发机制为：
+* 修改paddle/fluid/operators目录下的 “_op.cu” 文件或”.h”文件递归查询到被包含的”_op.cu“文件会触发CI；
+* 仅修改cpu代码，不会进行测试；
+* 仅修改改注释：这个跟其他CI执行策略保持一致，使用 ”test=document_fix” 本ci直接成功；没有使用”notest”关键字会触发本CI。
+
+缺失脚本的补充，目前优先提交PR的人进行补充，原因是推动API负责人修改需要一定时间，不利于PR快速合入。 
+如果仅改了一个注释，不涉及op实现且触发CI，可以找@[Xreki](https://github.com/Xreki)或 @[GaoWei8](https://github.com/GaoWei8) 或 @[luotao1](https://github.com/luotao1) approve，跳过CI检查。
+
+ 
+### 2. 性能测试有波动的话，PR怎么合入？
+方案：可以通过rerun CI，排除部分性能存在波动的问题，本周内加入CI 3次自动rerun功能，减少rerun工作量。 
+
+
+### 3 如果遇到性能测试，部分配置性能好，部分配置性能差，这种情况如何处理？
+方案：原则上，不允许导致性能下降的PR合入，如需特殊申请，可以益群或高薇描述详细情况获取帮助。
+
 ## 背景
 
 当您提交一个PR`(Pull_Request)`，您的PR需要经过一些CI`(Continuous Integration)`。其中PR-CI-OP-benchmark负责检查PR中的修改是否会造成OP性能下降或者精度错误，同时该CI任务也可以作为辅助您检查OP性能优化类型的PR效果如何。
@@ -93,7 +112,7 @@ Clone Paddle failed.
 **【解决方案】** 
 1. 仅修改注释代码或为外部开发用户，在PR评论处@[Avin0323](https://github.com/Avin0323)或@[GaoWei8](https://github.com/GaoWei8)获取CI豁免。
 2. 如果改动了OP实现，参考[OP benchmark调试手册](https://github.com/PaddlePaddle/Paddle/wiki/OP-benchmark-%E8%B0%83%E8%AF%95%E6%89%8B%E5%86%8C)进行添加OP测试脚本和配置。
-3. 添加OP测试脚本和配置，需要先找指导人进行review，再找@[GaoWei8](https://github.com/GaoWei8)review 合入。
+3. 添加OP测试脚本和配置，需要先找指导人进行review，再找@[GaoWei8](https://github.com/GaoWei8) review 合入。
 
 
 
