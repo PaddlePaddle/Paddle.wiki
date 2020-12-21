@@ -76,6 +76,7 @@ Clone Paddle failed.
 1. 可以重新rerun CI，确认不是因为性能测试波动导致的问题。
 2. 需要对PR代码改动点进行自查，是否为代码本身原因，可以参考[OP benchmark调试手册](https://github.com/PaddlePaddle/Paddle/wiki/OP-benchmark-%E8%B0%83%E8%AF%95%E6%89%8B%E5%86%8C)进行验证性能结果。
 3. 如果确认代码本身不会造成性能问题，可以在PR评论处@[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
+4. 原则上，不允许导致性能下降的PR合入，如需特殊申请，可以在PR评论处@[Xreki](https://github.com/Xreki)或 @[GaoWei8](https://github.com/GaoWei8)描述详细情况获取帮助。
 
 ### 5. 缺少测试脚本
 
