@@ -6,6 +6,10 @@
 
 ## CI执行逻辑
 
+CI执行流程如下图所示：
+
+![CI执行流程图](https://user-images.githubusercontent.com/23427135/102745263-8e826e00-4396-11eb-8be3-1933faf6e0d5.png)
+
 1. 从PR中获取在`paddle/fluid/operators`目录下修改的`*_op.cu*`文件列表，对于头文件递归查询到被包含的`*_op.cu*`文件，然后进行第2步，如果没有获取到任何满足要求的文件则按照CI运行成功状态退出CI执行；
 
 2. clone [PaddlePaddle/benchmark](https://github.com/PaddlePaddle/benchmark)代码库，匹配第1步中修改的文件，生成待测试的op列表，然后进行第3步，如果待测试op列表为空则进行第4步；
