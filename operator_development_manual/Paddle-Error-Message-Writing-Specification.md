@@ -568,7 +568,50 @@ GET_DATA_SAFELY(ctx.Input<LoDTensor>("X"), "Input", "X", "Mul");
 
 用于备案规范的其他内容
 
-### 1. Paddle报错信息优化改动说明（2019.11.13上线）
+### 1. Paddle报错信息优化改动说明（2021.01.12上线）
+
+报错格式上主要改动包括两点：
+
+1. 进一步精简报错栈，2.0版本默认隐藏C++栈，可通过设置`FLAGS_call_stack_level=2`恢复显示，此外，出现SegmentFault类严重错误时不隐藏C++栈，便于调试。
+2. 以python原生异常类型替代生僻的`paddle.fluid.core_avx.EnforceNotMet`，异常映射关系如下：
+
+```
+Paddle Exception mapping rules:
+   - InvalidArgumentError -> ValueError
+   - NotFoundError -> RuntimeError
+   - OutOfRangeError -> IndexError
+   - AlreadyExistsError -> RuntimeError
+   - ResourceExhaustedError -> MemoryError
+   - PreconditionNotMetError -> RuntimeError
+   - PermissionDeniedError -> RuntimeError
+   - ExecutionTimeoutError -> RuntimeError
+   - UnimplementedError -> NotImplementedError
+   - UnavailableError -> RuntimeError
+   - FatalError -> SystemError
+   - ExternalError -> OSError
+```
+
+#### 2.1 静态图报错格式优化
+
+改动前Paddle报错信息示例：
+
+![改动前Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_orig.png)
+
+改动后Paddle报错信息示例：
+
+![改动后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_new.png)
+
+#### 2.2 动态图报错格式优化
+
+改动前Paddle报错信息示例：
+
+![改动前Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_dy_orig.png)
+
+改动后Paddle报错信息示例：
+
+![改动后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_dy_new.png)
+
+### 2. Paddle报错信息优化改动说明（2019.11.13上线）
 
 原Paddle报错信息示例：
 
@@ -578,7 +621,7 @@ GET_DATA_SAFELY(ctx.Input<LoDTensor>("X"), "Input", "X", "Mul");
 
 ![优化后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-new.png)
 
-### 2. 错误类型新增方法
+### 3. 错误类型新增方法
 
 以错误类型`UNKNOWN`为例介绍：
 
@@ -601,7 +644,7 @@ case paddle::platform::error::UNKNOWN:
 PADDLE_ENFORCE_EQ(flag, true, platform::errors::Unknown("example"));
 ```
 
-### 3. 错误类型扩展记录
+### 4. 错误类型扩展记录
 
 如果现有的12种错误类型无法覆盖实际场景中遇到的错误，可以申请新增错误类型，在此处阐明
 
