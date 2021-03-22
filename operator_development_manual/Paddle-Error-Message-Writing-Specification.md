@@ -602,6 +602,8 @@ Paddle Exception mapping rules:
 
 ![改动后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_new.png)
 
+> 隐藏C++栈的过渡期保留了如果显示C++栈的提示（见上图），该提示在2.0正式版中已删除
+
 #### 2.2 动态图报错格式优化
 
 改动前Paddle报错信息示例：
@@ -611,6 +613,8 @@ Paddle Exception mapping rules:
 改动后Paddle报错信息示例：
 
 ![改动后Paddle报错信息示例](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_dy_new.png)
+
+> 隐藏C++栈的过渡期保留了如果显示C++栈的提示（见上图），该提示在2.0正式版中已删除
 
 ### 2. Paddle报错信息优化改动说明（2019.11.13上线）
 
