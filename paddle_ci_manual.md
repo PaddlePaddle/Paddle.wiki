@@ -9,45 +9,52 @@
   </tr >
   <tr >
       <td rowspan="7">Linux</td>
-      <td>PR_CI_CPU_Py2</td>
+      <td>PR-CI-CPU-Py2</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR_CI_CPU_Py2_GCC8</td>
-      <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu18</td>
-  </tr>
-  <tr>
-      <td>PR_CI_Py3</td>
+      <td>PR-CI-Py3</td>
       <td>Dockerfile.cuda9_cudnn7_gcc48_py35_centos6</td>
   </tr>
   <tr>
-      <td>PR_CI_Inference</td>
+      <td>PR-CI-Inference</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR_CI_Coverage</td>
+      <td>PR-CI-Coverage</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR_CI_OP_benchmark</td>
+      <td>PR-CI-OP-benchmark</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR_CI_Model_benchmark</td>
+      <td>PR-CI-Model-benchmark</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
-      <td rowspan="2">Mac</td>
-      <td>MAC_PR_CI</td>
+      <td>PR-CI-musl</td>
       <td></td>
   </tr>
   <tr>
-      <td>MAC_PR_CI_python35</td>
+      <td>PR-CI-Kunlun</td>
+      <td></td>
+  </tr>
+  <tr>
+      <td>PR-CI-APPROVAL</td>
+      <td></td>
+  </tr>
+  <tr>
+      <td>PR-CI-Mac-Python3</td>
       <td></td>
   </tr>
   <tr>
       <td>Windows</td>
-      <td>PR_Windows_CI</td>
+      <td>PR-CI-Windows</td>
+      <td></td>
+  </tr>
+  <tr>
+      <td>PR-CI-Windows-OPENBLAS</td>
       <td></td>
   </tr>
   <tr>
@@ -56,8 +63,8 @@
       <td></td>
   </tr>
   <tr>
-      <td >Travis-CI</td>
-      <td >continuous-integration/travis-ci/pr </td>
+      <td>CheckPRTemplate</td>
+      <td>CheckPRTemplate</td>
       <td></td>
   </tr>
 </table>
