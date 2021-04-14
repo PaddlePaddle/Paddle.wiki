@@ -33,15 +33,15 @@
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR-CI-Kunlun</td>
+      <td>PR-CI-Kunlun </td>
       <td> </td>
   </tr>
   <tr>
-      <td>PR-CI-APPROVAL</td>
+      <td>PR-CI-APPROVAL </td>
       <td> </td>
   </tr >
   <tr>
-      <td>PR-CI-musl</td>
+      <td>PR-CI-musl </td>
       <td> </td>
   </tr>
   <tr>
