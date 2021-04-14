@@ -43,13 +43,13 @@
   <tr>
       <td>PR-CI-APPROVAL</td>
       <td></td>
-  </tr>
+  </tr >
   <tr>
       <td>Mac</td>
       <td>PR-CI-Mac-Python3</td>
       <td></td>
   </tr>
-  <tr>
+  <tr >
       <td>Windows</td>
       <td>PR-CI-Windows</td>
       <td></td>
@@ -57,7 +57,7 @@
   <tr>
       <td>PR-CI-Windows-OPENBLAS</td>
       <td></td>
-  </tr>
+  </tr >
   <tr>
       <td >Licese/CLA</td>
       <td>license/cla</td>
