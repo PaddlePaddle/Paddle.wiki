@@ -8,7 +8,7 @@
       <th>镜像信息</th>  
   </tr >
   <tr >
-      <td rowspan="6">Linux</td>
+      <td rowspan="7">Linux</td>
       <td>PR_CI_CPU_Py2</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
