@@ -34,15 +34,15 @@
   </tr>
   <tr>
       <td>PR-CI-Kunlun</td>
-      <td></td>
+      <td> </td>
   </tr>
   <tr>
       <td>PR-CI-APPROVAL</td>
-      <td></td>
+      <td> </td>
   </tr >
   <tr>
       <td>PR-CI-musl</td>
-      <td></td>
+      <td> </td>
   </tr>
   <tr>
       <td>Mac</td>
