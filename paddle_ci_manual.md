@@ -44,7 +44,7 @@
       <td>PR-CI-musl </td>
       <td></td>
   </tr>
-  <tr>
+  <tr >
       <td>Mac</td>
       <td>PR-CI-Mac-Python3</td>
       <td></td>
