@@ -16,7 +16,7 @@
 
 1.模型运行失败
 
-https://user-images.githubusercontent.com/46314656/114660516-08fd4200-9d28-11eb-8269-e7c6f2730590.png
+![模型运行失败](https://user-images.githubusercontent.com/46314656/114660516-08fd4200-9d28-11eb-8269-e7c6f2730590.png)
 
 【问题描述】日志中会有运行失败的提示，并且日志往前翻有详细的报错。
 
@@ -24,7 +24,7 @@ https://user-images.githubusercontent.com/46314656/114660516-08fd4200-9d28-11eb-
 
 2.性能下降问题
 
-https://user-images.githubusercontent.com/46314656/114660521-0bf83280-9d28-11eb-824e-48c26618179f.png
+![性能下降](https://user-images.githubusercontent.com/46314656/114660521-0bf83280-9d28-11eb-824e-48c26618179f.png)
 
 【问题描述】PR修改导致模型性能下降超过了阈值
 
@@ -32,7 +32,7 @@ https://user-images.githubusercontent.com/46314656/114660521-0bf83280-9d28-11eb-
 
 3.性能提升
 
-https://user-images.githubusercontent.com/46314656/114660791-832dc680-9d28-11eb-8e6e-8927d0b25f67.png
+![性能提升](https://user-images.githubusercontent.com/46314656/114660791-832dc680-9d28-11eb-8e6e-8927d0b25f67.png)
 
 【问题描述】PR修改导致模型性能提升超过了阈值
 
