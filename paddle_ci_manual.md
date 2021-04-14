@@ -197,7 +197,7 @@ git commit -m 'test=document_fix'
 > 2. 编译PR分支对应的wheel包，并clone [PaddlePaddle/benchmark](https://github.com/PaddlePaddle/benchmark)代码库，加载数据集，依次运行测试模型。
 > 3. 提取性能结果与benchmark标准值进行对比，如果波动在阈值范围内则返回成功；否则会更改develop分支的结果作为标准值，重新核验结果，如仍有性能下降问题则返回失败。
 
-关于CI失败解决方案等详细信息可查阅[PR-CI-OP-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-Model-benchmark-Manual)
+关于CI失败解决方案等详细信息可查阅[PR-CI-Model-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-Model-benchmark-Manual)
 
 ### MAC
 
