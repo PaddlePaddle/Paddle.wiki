@@ -184,6 +184,21 @@ git commit -m 'test=document_fix'
 
 关于CI失败解决方案等详细信息可查阅[PR-CI-OP-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-OP-benchmark-Manual)
 
+#### PR_CI_Model_benchmark
+
+该CI主要的功能是检测PR中的修改是否会导致模型性能下降或者运行报错。
+
+- CI平均耗时：29min
+- CI高峰期可能排队：4h
+- 执行脚本：`paddle/scripts/paddle_build.sh test_model_benchmark`
+
+此CI会经过以下步骤：
+> 1. 根据PR的代码修改判断是否符合跳过条件。具体的跳过原则是：跳过inference，tests，tools，cmake文件夹下修改文件的PR_CI_Model_Benchmark运行，如果是op文件的修改，检查修改的op文件是否在模型对应的op列表中，如果没有则不再运行PR_CI_Model_Benchmark。
+> 2. 编译PR分支对应的wheel包，并clone [PaddlePaddle/benchmark](https://github.com/PaddlePaddle/benchmark)代码库，加载数据集，依次运行测试模型。
+> 3. 提取性能结果与benchmark标准值进行对比，如果波动在阈值范围内则返回成功；否则会更改develop分支的结果作为标准值，重新核验结果，如仍有性能下降问题则返回失败。
+
+关于CI失败解决方案等详细信息可查阅[PR-CI-OP-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-Model-benchmark-Manual)
+
 ### MAC
 
 #### MAC_PR_CI
