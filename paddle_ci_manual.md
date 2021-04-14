@@ -173,7 +173,7 @@ git commit -m 'test=document_fix'
 
 - CI平均耗时：40min 
 - 高峰期可能排队：4h
-- 执行脚本：`paddle/scripts/paddle_build.sh op_benchmark`
+- 执行脚本：`paddle/scripts/paddle_build.sh test_op_benchmark`
 
 此CI会经过以下步骤：
 
