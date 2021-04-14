@@ -8,7 +8,7 @@
       <th>镜像信息</th>  
   </tr >
   <tr >
-      <td rowspan="7">Linux</td>
+      <td rowspan="9">Linux</td>
       <td>PR-CI-CPU-Py2</td>
       <td>Dockerfile.cuda10_cudnn7_gcc8_ubuntu16</td>
   </tr>
@@ -50,7 +50,7 @@
       <td></td>
   </tr>
   <tr >
-      <td>Windows</td>
+      <td rowspan="2">Windows</td>
       <td>PR-CI-Windows</td>
       <td></td>
   </tr>
