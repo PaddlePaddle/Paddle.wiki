@@ -36,6 +36,6 @@
 
 【问题描述】PR修改导致模型性能提升超过了阈值
 
-【解决方案】需要在PR评论处@[xiegegege](https://github.com/xiegegege)在确认提升符合预期后，修改原有标准值
+【解决方案】需要在PR评论处@[xiegegege](https://github.com/xiegegege)或者@[hysunflower](https://github.com/hysunflower)在确认提升符合预期后，修改原有标准值
 
 4.其余的编译，代码clone等相关报错与模型性能测试CI无关，建议先rerun
