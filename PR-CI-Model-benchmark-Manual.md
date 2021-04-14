@@ -6,7 +6,7 @@
 # CI执行逻辑
 模型性能测试CI任务流程图如下所示：
 
-[CI执行流程图](https://user-images.githubusercontent.com/46314656/114660628-38ac4a00-9d28-11eb-8771-00c4266ec84e.png)
+![CI执行流程图](https://user-images.githubusercontent.com/46314656/114660628-38ac4a00-9d28-11eb-8771-00c4266ec84e.png)
 
 1）跳过判断：检查代码修改，跳过inference，tests，tools，cmake文件夹下修改文件的PR_CI_Model_Benchmark运行，如果是op文件的修改，检查修改的op文件是否在模型对应的op列表中，如果没有则不再运行PR_CI_Model_Benchmark。
 
