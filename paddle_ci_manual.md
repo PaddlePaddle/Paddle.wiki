@@ -45,6 +45,7 @@
       <td></td>
   </tr>
   <tr>
+      <td>Mac</td>
       <td>PR-CI-Mac-Python3</td>
       <td></td>
   </tr>
