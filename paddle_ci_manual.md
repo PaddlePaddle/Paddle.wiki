@@ -242,25 +242,40 @@ git commit -m 'test=document_fix'
 
 #### PR-CI-Windows
 
-该CI是为了检测当前PR在Windows系统下编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
+该CI是为了检测当前PR在Windows系统下MKL版本的GPU编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
 
-- CI平均耗时：35min 
+- CI平均耗时：1h40min 
 - 高峰期可能排队：2h
 
 此CI会经过以下步骤：
 
-> 1. 清理环境并配置环境
-> 2. 编译当前PR的Windows版本
-> 3. whl测试
+> 1. 清理后台编辑进程环境，并配置编译环境
+> 2. 编译当前PR的Windows版本MKL+GPU
+> 3. whl包安装测试
 > 4. 运行单测
 > 5. Testing fluid library for inference
 > 6. 生成当前PR的UT列表
 > 7. 再次编译develop分支
 > 8. 生成dev分支的UT列表
 > 9. 步骤6和步骤8做diff，并做第二次的check approval
-> 10. 再次清理环境
+> 10. 再次清理后台编译进程环境
 
 #### PR-CI-Windows-OPENBLAS
+
+该CI是为了检测当前PR在Windows系统下OPENBLAS版本的CPU编译与单测是否通过。
+
+- CI平均耗时：35min 
+- 高峰期可能排队：0
+
+此CI会经过以下步骤：
+
+> 1. 清理后台编译进程环境，并配置编译环境
+> 2. 编译当前PR的Windows版本OPENBLAS+CPU
+> 3. whl包安装测试
+> 4. 运行单测
+> 5. Testing fluid library for inference
+> 6. 再次清理后台编译进程环境
+
 
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
