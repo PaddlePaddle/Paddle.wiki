@@ -74,7 +74,7 @@
 如上表所示，提交一个`PR`，您需要：
 - 签署CLA协议
 - 通过三个不同平台`（Linux/Mac/Windows）`的编译与单测
-- 通过Travis-CI的代码风格检测。
+- 通过代码风格检测。
 
 **<font color=red>需要注意的是：您需要在commit中添加说明（commit message）以触发CI，写法如下：</font>**
 
