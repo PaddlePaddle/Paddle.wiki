@@ -79,13 +79,8 @@
 **<font color=red>需要注意的是：您需要在commit中添加说明（commit message）以触发CI，写法如下：</font>**
 
 ```shell
-# 触发develop分支的CI
-git commit -m 'test=develop'
 
-# 触发release/1.1分支的CI
-git commit -m 'release/1.1'
-
-# PR仅修改文档等内容，只触发PR_CI_CPU_Py2与PR_CI_CPU_Py2_GCC8
+# PR仅修改文档等内容，只触发PR_CI_CPU_Py2
 git commit -m 'test=document_fix'
 ```
 ## 各流水线介绍
@@ -95,13 +90,9 @@ git commit -m 'test=document_fix'
 
 贡献者许可证协议[Contributor License Agreements](https://cla-assistant.io/PaddlePaddle/Paddle)是指当您要给Paddle贡献代码的时候，需要签署的一个协议。如果不签署那么您贡献给 Paddle 项目的修改，即`PR`会被 Github 标志为不可被接受，签署了之后，这个`PR`就是可以在 review 之后被接受了。
 
-### Travis-CI
-
-基于pre-commit的代码风格与代码规范检测。
-
 ### Linux
 
-#### PR_CI_CPU_Py2
+#### PR-CI-CPU-Py2
 
 该CI主要的功能是为了检测`develop`分支与当前`PR`分支的增量的API英文文档是否符合规范，以及当变更API或OP时需要TPM approval。
 
@@ -119,19 +110,8 @@ git commit -m 'test=document_fix'
 > 6. 步骤4和步骤5做增量，做增量API的英文文档检测规范性
 > 7. API/OP修改需要TPM approval
 
-#### PR_CI_GPU_Py2_GCC8
 
-该CI主要的功能是为了检测当前PR是否可以成功在GCC8上进行编译。
-
-- CI平均耗时：35min
-- 高峰期可能排队：5-10min
-- 执行脚本：`paddle/scripts/paddle_build.sh build_only`
-
-此CI会经过以下步骤：
-
-> ​	1. 编译当前PR的GPU版本
-
-#### PR_CI_Py35
+#### PR-CI-Py3
 
 该CI主要的功能是为了检测当前PR在Linux系统下python35版本的编译与单测是否通过。
 
@@ -141,10 +121,10 @@ git commit -m 'test=document_fix'
 
 此CI会经过以下步骤：
 
-> 1. 编译当前PR的GPU python35版本
+> 1. 编译当前PR的GPU python3版本
 > 2. 运行单测：单卡case；2卡case；4/8卡case
 
-#### PR_CI_Inference
+#### PR-CI-Inference
 
 该CI主要的功能是为了检测当前PR对C++预测库与训练库的编译和单测是否通过。
 
@@ -156,7 +136,7 @@ git commit -m 'test=document_fix'
 > 2. Testing fluid library for inference
 > 3. Testing fluid library for training
 
-#### PR_CI_Coverage
+#### PR-CI-Coverage
 
 该CI主要的功能是检测当前PR在Linux系统下python27版本的编译与单测是否通过，同时增量代码需满足行覆盖率大于90%的要求。
 
@@ -175,7 +155,7 @@ git commit -m 'test=document_fix'
 > 7. 生成dev分支的UT列表
 > 8. 步骤5和步骤7做diff，并做第二次的check approval
 
-#### PR_CI_OP_benchmark
+#### PR-CI-OP-benchmark
 
 该CI主要的功能是PR中的修改是否会造成OP性能下降或者精度错误。
 
@@ -192,7 +172,7 @@ git commit -m 'test=document_fix'
 
 关于CI失败解决方案等详细信息可查阅[PR-CI-OP-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-OP-benchmark-Manual)
 
-#### PR_CI_Model_benchmark
+#### PR-CI-Model-benchmark
 
 该CI主要的功能是检测PR中的修改是否会导致模型性能下降或者运行报错。
 
@@ -207,25 +187,42 @@ git commit -m 'test=document_fix'
 
 关于CI失败解决方案等详细信息可查阅[PR-CI-Model-benchmark Manual](https://github.com/PaddlePaddle/Paddle/wiki/PR-CI-Model-benchmark-Manual)
 
-### MAC
+#### PR-CI-Kunlun
+该CI主要的功能是检测PR中的修改能否在昆仑芯片上通过单测检查。
 
-#### MAC_PR_CI
-
-该PR是为了检测当前PR在Mac系统下的编译与单测是否通过。
-
-- CI平均耗时：30min 
-- 高峰期可能排队：25-35min
-- 执行脚本：`paddle/scripts/paddle_build.sh maccheck`
+- CI平均耗时：5-10min
+- CI高峰期可能排队：1h
+- 执行脚本：`paddle/scripts/paddle_build.sh check_xpu_coverage`
 
 此CI会经过以下步骤：
+> 1. 编译当前PR的昆仑 python3版本
+> 2. 运行单测：单卡case；2卡case；4/8卡case
 
-> 1. 编译当前PR的Mac版本
-> 2. 根据不同的python版本安装不同的paddle
-> 3. 运行单测
+#### PR-CI-musl
+该CI主要的功能是检测PR中的修改能否在昆仑芯片上通过单测检查。
 
-#### MAC_PR_CI_python35
+- CI平均耗时：5min
+- CI高峰期可能排队：1h
+- 执行脚本：`paddle/scripts/musl_build/build_paddle.sh`
 
-该PR是为了检测当前PR在MAC系统下python35版本的编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
+此CI会经过以下步骤：
+> 编译当前PR在MUSL操作系统中的检查
+
+#### PR-CI-APPROVAL
+该CI主要的功能是检测PR中的修改是否通过了审批。
+
+- CI平均耗时：2min
+- CI高峰期可能排队：30min
+- 执行脚本：`paddle/scripts/paddle_build.sh assert_file_approvals`
+
+此CI会经过以下步骤：
+> 检查PR是否有审核人APPROVAL
+
+### MAC
+
+#### PR-CI-Mac-Python3
+
+该CI是为了检测当前PR在MAC系统下python35版本的编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
 
 - CI平均耗时：30min 
 - 高峰期可能排队：35min
@@ -243,9 +240,9 @@ git commit -m 'test=document_fix'
 
 ### Windows
 
-#### PR_Windows_CI
+#### PR-CI-Windows
 
-该PR是为了检测当前PR在Windows系统下编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
+该CI是为了检测当前PR在Windows系统下编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
 
 - CI平均耗时：35min 
 - 高峰期可能排队：2h
@@ -263,7 +260,7 @@ git commit -m 'test=document_fix'
 > 9. 步骤6和步骤8做diff，并做第二次的check approval
 > 10. 再次清理环境
 
-
+#### PR-CI-Windows-OPENBLAS
 
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
