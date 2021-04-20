@@ -276,6 +276,22 @@ git commit -m 'test=document_fix'
 > 5. Testing fluid library for inference
 > 6. 再次清理后台编译进程环境
 
+### CheckPRTemplate
+
+检查PR描述信息是否按照模板填写
+
+```
+### PR types
+<!-- One of [ New features | Bug fixes | Function optimization | Performance optimization | Breaking changes | Others ] -->
+从上述选项中，选择并填写PR类型
+### PR changes
+<!-- One of [ OPs | APIs | Docs | Others ] -->
+从上述选项中，选择并填写PR所修改的内容
+### Describe
+<!-- Describe what this PR does -->
+填写PR描述
+```
+
 
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
