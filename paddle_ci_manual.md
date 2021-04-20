@@ -280,6 +280,8 @@ git commit -m 'test=document_fix'
 
 检查PR描述信息是否按照模板填写
 
+- 通常10秒内检查完成，如遇长时间未更新状态，请re-edit一下PR描述重新触发该CI
+
 ```
 ### PR types
 <!-- One of [ New features | Bug fixes | Function optimization | Performance optimization | Breaking changes | Others ] -->
