@@ -283,13 +283,13 @@ git commit -m 'test=document_fix'
 ```
 ### PR types
 <!-- One of [ New features | Bug fixes | Function optimization | Performance optimization | Breaking changes | Others ] -->
-从上述选项中，选择并填写PR类型
+(必填)从上述选项中，选择并填写PR类型
 ### PR changes
 <!-- One of [ OPs | APIs | Docs | Others ] -->
-从上述选项中，选择并填写PR所修改的内容
+(必填)从上述选项中，选择并填写PR所修改的内容
 ### Describe
 <!-- Describe what this PR does -->
-填写PR描述
+(必填)请填写PR的具体修改内容
 ```
 
 
