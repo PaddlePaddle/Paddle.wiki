@@ -265,7 +265,7 @@ git commit -m 'test=document_fix'
 该CI是为了检测当前PR在Windows系统下OPENBLAS版本的CPU编译与单测是否通过。
 
 - CI平均耗时：35min 
-- 高峰期可能排队：0
+- 高峰期可能排队：2h
 
 此CI会经过以下步骤：
 
