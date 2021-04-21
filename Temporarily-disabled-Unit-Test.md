@@ -16,4 +16,10 @@
 |test_dataset_sentiment|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
 |test_dataset_movie_reviews|guosheng|移除nltk依赖，删除nltk.movie_reviews数据集及相关单测|2020.9.21 [PR27388](https://github.com/PaddlePaddle/Paddle/pull/27388)||
 |test_text.py|LiuChiachi|删除text.py，因此删除相关单测test_text.py|2020.10.14 [PR26853](https://github.com/PaddlePaddle/Paddle/pull/26853)||
-|test_addcmul.py|weisy11|删除addcmul，因此删除相关单测test_addcmul.py|2020.12.09 [PR28937](https://github.com/PaddlePaddle/Paddle/pull/28937)
+|test_addcmul.py|weisy11|删除addcmul，因此删除相关单测test_addcmul.py|2020.12.09 [PR28937](https://github.com/PaddlePaddle/Paddle/pull/28937)||
+|test_analyzer_capi_gpu|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
+|test_analyzer_capi_xpu|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
+|test_analyzer_capi|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
+|test_analyzer_capi_pd_tensor|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
+|test_analyzer_capi_int|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
+|test_analyzer_capi_ner|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)
