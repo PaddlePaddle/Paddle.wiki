@@ -14,6 +14,10 @@ Welcome to PaddlePaddle wiki!
 * [Paddle 2.0-beta New API List](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-2.0beta-New-API-List)
 * [Paddle 2.0-beta Upgraded API List](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-2.0beta-Upgraded-API-List)
 
+## PaddlePaddle 2.1 related
+* [Paddle projects notes along with PaddlePaddle2.1](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-projects-notes-along-with-PaddlePaddle2.1)
+
+
 ## Repository
 * [Book](https://github.com/PaddlePaddle/book)
 * [FluidDoc](https://github.com/PaddlePaddle/FluidDoc)
