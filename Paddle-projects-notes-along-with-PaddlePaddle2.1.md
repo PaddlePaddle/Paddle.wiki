@@ -9,3 +9,6 @@
 - [PaddleRec](https://github.com/PaddlePaddle/PaddleRec)： 新增召回模型MIND，升级PLE, FFM等5个模型到2.0API和支持动态图；新增可视化支持，引入VisualDL；支持开源工具Milvus用于向量存储和召回服务，并提供教程；新增推荐系统公开数据集12个；支持单机多卡，多机多卡等多GPU训练环境；支持inference预测库和serving部署能力；支持Perf的dnn/deepfm/wide&deep的Benchmark功能；新增完善动转静，预测部署，可视化等文档。
 - [Parakeet](https://github.com/PaddlePaddle/Parakeet)： 新增音色克隆功能；集成VisualDL作为可视化分析功能。
 - [PaddleHelix](https://github.com/PaddlePaddle/PaddleHelix)： 全面从静态图升级到动态图。新增2个新应用：分子生成和药物联用；新增6个新模型：蛋白质化合物亲和力预测2个，分子生成3个，药物联用1个；新增多个数据集和升级基础模块；修复已知bug。
+- [PaddleQuantum](https://github.com/PaddlePaddle/Quantum)： 新增量子数据编码模块，支持量子核方法的模拟，并提供相关教程；增加新的噪声模型，模拟真实量子计算环境；新增多个双量子比特门，包括离子阱量子计算设备原生门；新增打印电路功能，方便查看电路结构及参数；新增[变分影子量子学习（AAAI 2021发表）](https://arxiv.org/abs/2012.08288)、旅行商问题等多个教程。
+
+
