@@ -8,3 +8,4 @@
 - [PaddleNLP](https://github.com/PaddlePaddle/PaddleNLP)： 新增千言等特色中文数据集，及NLP数据处理通用API；新增XLNET、ERNIE、RoBERTa、ALBERT、GPT、Unified_Transformer等中文预训练模型；新增知识关联WordTag、语义解析Text-to-SQL、语义匹配SimNet、文本图学习ERNIE-Sage、情感分析SKEP、通用对话PLATO、小样本学习P-Tuning等应用场景；新增Transformer解码模块，支持高性能推理。
 - [PaddleRec](https://github.com/PaddlePaddle/PaddleRec)： 新增召回模型MIND，升级PLE, FFM等5个模型到2.0API和支持动态图；新增可视化支持，引入VisualDL；支持开源工具Milvus用于向量存储和召回服务，并提供教程；新增推荐系统公开数据集12个；支持单机多卡，多机多卡等多GPU训练环境；支持inference预测库和serving部署能力；支持Perf的dnn/deepfm/wide&deep的Benchmark功能；新增完善动转静，预测部署，可视化等文档。
 - [Parakeet](https://github.com/PaddlePaddle/Parakeet)： 新增音色克隆功能；集成VisualDL作为可视化分析功能。
+- [PaddleHelix](https://github.com/PaddlePaddle/PaddleHelix)： 全面从静态图升级到动态图。新增2个新应用：分子生成和药物联用；新增6个新模型：蛋白质化合物亲和力预测2个，分子生成3个，药物联用1个；新增多个数据集和升级基础模块；修复已知bug。
