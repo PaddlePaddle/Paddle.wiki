@@ -11,9 +11,9 @@
 - [PaddleHelix](https://github.com/PaddlePaddle/PaddleHelix)： 全面从静态图升级到动态图。新增2个新应用：分子生成和药物联用；新增6个新模型：蛋白质化合物亲和力预测2个，分子生成3个，药物联用1个；新增多个数据集和升级基础模块；修复已知bug。
 - [PaddleQuantum](https://github.com/PaddlePaddle/Quantum)： 新增量子数据编码模块，支持量子核方法的模拟，并提供相关教程；增加新的噪声模型，模拟真实量子计算环境；新增多个双量子比特门，包括离子阱量子计算设备原生门；新增打印电路功能，方便查看电路结构及参数；新增[变分影子量子学习（AAAI 2021发表）](https://arxiv.org/abs/2012.08288)、旅行商问题等多个教程。
 Paddle 2.1 发布推理各产品releasenote简介
-[Paddle Lite](https://github.com/PaddlePaddle/Paddle-Lite)： 提升opt和推理库体积压缩的易用性；支持armv8.2 fp16指令计算；大幅提升opencl相关计算性能；新增支持Intel FPGA。
-[Paddle Serving](https://github.com/PaddlePaddle/Serving)： 集成Paddle 2.1 inference；支持fp16和int8的低精度推理；通过Kubernetes部署Serving服务；新增安全网关与Serving协同部署；X86 + XPU环境部署Serving服务。
-[Paddle.js](https://github.com/PaddlePaddle/Paddle.js)： 新增WASM后端支持，完善WebGPU/NodeGL后端；新增WASM及CPU (PlainJS) 后端下的模型加解密方案；新增float16模型格式及WebGL Pack量化加速功能；新增算子op，总数达到43个。
+- [Paddle Lite](https://github.com/PaddlePaddle/Paddle-Lite)： 提升opt和推理库体积压缩的易用性；支持armv8.2 fp16指令计算；大幅提升opencl相关计算性能；新增支持Intel FPGA。
+- [Paddle Serving](https://github.com/PaddlePaddle/Serving)： 集成Paddle 2.1 inference；支持fp16和int8的低精度推理；通过Kubernetes部署Serving服务；新增安全网关与Serving协同部署；X86 + XPU环境部署Serving服务。
+- [Paddle.js](https://github.com/PaddlePaddle/Paddle.js)： 新增WASM后端支持，完善WebGPU/NodeGL后端；新增WASM及CPU (PlainJS) 后端下的模型加解密方案；新增float16模型格式及WebGL Pack量化加速功能；新增算子op，总数达到43个。
 
 
 
