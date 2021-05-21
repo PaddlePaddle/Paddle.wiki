@@ -13,7 +13,7 @@
 Paddle 2.1 发布推理各产品releasenote简介
 - [Paddle Lite](https://github.com/PaddlePaddle/Paddle-Lite)： 提升opt和推理库体积压缩的易用性；支持armv8.2 fp16指令计算；大幅提升opencl相关计算性能；新增支持Intel FPGA。
 - [Paddle Serving](https://github.com/PaddlePaddle/Serving)： 集成Paddle 2.1 inference；支持fp16和int8的低精度推理；通过Kubernetes部署Serving服务；新增安全网关与Serving协同部署；X86 + XPU环境部署Serving服务。
-- [Paddle.js](https://github.com/PaddlePaddle/Paddle.js)： 新增WASM后端支持，完善WebGPU/NodeGL后端；新增WASM及CPU (PlainJS) 后端下的模型加解密方案；新增float16模型格式及WebGL Pack量化加速功能；新增算子op，总数达到43个。
+- [Paddle.js](https://github.com/PaddlePaddle/Paddle.js)： 完善WebGPU/NodeGL后端; 新增float16模型格式及WebGL Pack加速功能；新增算子op，总数达到43个；封装数据处理API，引入numjs。
 
 
 
