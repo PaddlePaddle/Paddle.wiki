@@ -13,12 +13,12 @@
       <td>Dockerfile.cuda10_cudnn7_gcc82_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR-CI-Py3</td>
-      <td>Dockerfile.cuda9_cudnn7_gcc48_py35_centos6</td>
-  </tr>
-  <tr>
       <td>PR-CI-Inference</td>
       <td>Dockerfile.cuda10_cudnn7_gcc82_ubuntu16</td>
+  </tr>
+  <tr>
+      <td>PR-CI-Py3</td>
+      <td>Dockerfile.cuda9_cudnn7_gcc48_py35_centos6</td>
   </tr>
   <tr>
       <td>PR-CI-Coverage</td>
@@ -41,7 +41,7 @@
       <td></td>
   </tr>
   <tr>
-      <td>PR-CI-musl </td>
+      <td>PR-CI-musl</td>
       <td></td>
   </tr>
   <tr >
@@ -68,7 +68,6 @@
       <td>CheckPRTemplate</td>
       <td></td>
   </tr>
-</table>
 
 
 如上表所示，提交一个`PR`，您需要：
