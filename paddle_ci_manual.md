@@ -1,6 +1,5 @@
 ## 整体介绍
 当您提交一个PR`(Pull_Request)`，您的PR需要经过一些CI`(Continuous Integration)`，下表以触发`develop`分支的为例为您展示需要通过的CI流程。
-
 <table>
   <tr>
       <th>平台/任务名称</th>
@@ -68,6 +67,7 @@
       <td>CheckPRTemplate</td>
       <td></td>
   </tr>
+</table>
 
 
 如上表所示，提交一个`PR`，您需要：
