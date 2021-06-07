@@ -32,10 +32,6 @@
       <td>Dockerfile.cuda10_cudnn7_gcc82_ubuntu16</td>
   </tr>
   <tr>
-      <td>PR-CI-Kunlun</td>
-      <td>hub.baidubce.com/paddlepaddle/paddle:latest-gpu-cuda10.1-cudnn7</td>
-  </tr>
-  <tr>
       <td>PR-CI-APPROVAL</td>
       <td></td>
   </tr>
@@ -43,10 +39,19 @@
       <td>PR-CI-musl</td>
       <td></td>
   </tr>
+   <tr>
+      <td>PR-CI-ROCM-Compile</td>
+      <td></td>
+  </tr>
   <tr >
-      <td>Mac</td>
+      <td rowspan="1">Mac</td>
       <td>PR-CI-Mac-Python3</td>
       <td></td>
+  </tr>
+   <tr >
+      <td rowspan="1">XPU</td>
+      <td>PR-CI-Kunlun</td>
+      <td>hub.baidubce.com/paddlepaddle/paddle:latest-gpu-cuda10.1-cudnn7</td>
   </tr>
   <tr >
       <td rowspan="2">Windows</td>
