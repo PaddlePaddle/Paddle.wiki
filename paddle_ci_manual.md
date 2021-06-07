@@ -185,7 +185,7 @@ git commit -m 'test=document_fix'
 
 该CI主要的功能是PR中的修改是否会造成OP性能下降或者精度错误。
 
-- CI平均耗时：40min 
+- CI平均执行时间：40min 
 - 高峰期可能排队：60min
 - 执行脚本：`paddle/scripts/paddle_build.sh test_op_benchmark`
 
@@ -202,7 +202,7 @@ git commit -m 'test=document_fix'
 
 该CI主要的功能是检测PR中的修改是否会导致模型性能下降或者运行报错。
 
-- CI平均耗时：29min
+- CI平均执行时间：29min
 - CI高峰期可能排队：60min
 - 执行脚本：`paddle/scripts/paddle_build.sh test_model_benchmark`
 
@@ -218,7 +218,7 @@ git commit -m 'test=document_fix'
 
 该CI主要的功能是检测PR中的修改是否通过了审批。
 
-- CI平均耗时：2min
+- CI平均执行时间：2min
 - CI高峰期可能排队：30min
 - 执行脚本：`paddle/scripts/paddle_build.sh assert_file_approvals`
 
@@ -230,7 +230,7 @@ git commit -m 'test=document_fix'
 
 该CI主要的功能是检测PR中的修改能否在MUSL操作系统编译通过。
 
-- CI平均耗时：6min
+- CI平均执行时间：6min
 - CI高峰期可能排队：10min
 - 执行脚本：`paddle/scripts/musl_build/build_paddle.sh`
 
@@ -242,7 +242,7 @@ git commit -m 'test=document_fix'
 
 该CI主要的功能是检测PR中的修改能否在曙光芯片上编译通过。
 
-- CI平均耗时：30min
+- CI平均执行时间：30min
 - CI高峰期可能排队：60min
 - 执行脚本：`paddle/scripts/musl_build/build_paddle.sh build_only`
 
@@ -256,7 +256,7 @@ git commit -m 'test=document_fix'
 
 该CI主要的功能是检测PR中的修改能否在昆仑芯片上通过单测检查。
 
-- CI平均耗时：5-10min
+- CI平均执行时间：5-10min
 - CI高峰期可能排队：60min
 - 执行脚本：`paddle/scripts/paddle_build.sh check_xpu_coverage`
 
@@ -271,7 +271,7 @@ git commit -m 'test=document_fix'
 
 该CI是为了检测当前PR在MAC系统下python35版本的编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
 
-- CI平均耗时：30min 
+- CI平均执行时间：30min 
 - 高峰期可能排队：10min
 - 执行脚本：`paddle/scripts/paddle_build.sh maccheck_py35`
 
@@ -291,7 +291,7 @@ git commit -m 'test=document_fix'
 
 该CI是为了检测当前PR在Windows系统下MKL版本的GPU编译与单测是否通过，以及做develop与当前PR的单测增量检测，如有不同，提示需要approval。
 
-- CI平均耗时：90min 
+- CI平均执行时间：90min 
 - 高峰期可能排队：30min
 
 此CI会经过以下步骤：
@@ -311,7 +311,7 @@ git commit -m 'test=document_fix'
 
 该CI是为了检测当前PR在Windows系统下OPENBLAS版本的CPU编译与单测是否通过。
 
-- CI平均耗时：30min 
+- CI平均执行时间：30min 
 - 高峰期可能排队：10min
 
 此CI会经过以下步骤：
