@@ -296,7 +296,7 @@ git commit -m 'test=document_fix'
 
 此CI会经过以下步骤：
 
-> 1. 清理后台编辑进程环境，并配置编译环境
+> 1. 清理后台编译进程环境，并配置编译环境
 > 2. 编译当前PR的Windows版本MKL+GPU
 > 3. whl包安装测试
 > 4. 运行单测
