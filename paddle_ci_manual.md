@@ -339,6 +339,8 @@ git commit -m 'test=document_fix'
 
 ![](https://github.com/lelelelelez/OtherProject/blob/master/rerun.png)
 
+如果CI失败您无法判断原因，可进【CI and CE值班群】咨询，群号请联系 @[lelelelelez](https://github.com/lelelelelez)。
+
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
 若遇到其他问题，请联系 @[lelelelelez](https://github.com/lelelelelez)。
