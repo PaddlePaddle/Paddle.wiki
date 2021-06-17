@@ -323,7 +323,7 @@ git commit -m 'test=document_fix'
 > 5. Testing fluid library for inference
 > 6. 再次清理后台编译进程环境
 
-
+![](https://github.com/lelelelelez/OtherProject/blob/master/paddle-bot-comment.png)
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
 若遇到其他问题，请联系 @[lelelelelez](https://github.com/lelelelelez)。
