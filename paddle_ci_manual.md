@@ -76,10 +76,12 @@
   </tr>
 </table>
 
+
 如上表所示，提交一个`PR`，您需要：
 
 - 签署CLA协议
-- 通过三个不同平台`（Linux/Mac/XPU/Windows）`的编译与单测
+- PR描述需要符合规范
+- 通过不同平台`（Linux/XPU/Mac/Windows）`的编译与单测
 
 **<font color=red>需要注意的是：如果您的PR只修改文档部分，您可以在commit中添加说明（commit message）以只触发文档相关的CI，写法如下：</font>**
 
@@ -323,7 +325,21 @@ git commit -m 'test=document_fix'
 > 5. Testing fluid library for inference
 > 6. 再次清理后台编译进程环境
 
+## CI失败如何处理
+
+当您的`PR`的CI失败时，`paddle-bot`会在您的`PR`页面发出一条评论，同时此评论GitHub会同步到您的邮箱，让您第一时间感知到`PR`的状态变化（注意：只有第一条CI失败的时候会发邮件，之后失败的CI只会更新`PR`页面的评论。）
+
 ![](https://github.com/lelelelelez/OtherProject/blob/master/paddle-bot-comment.png)
+
+![](https://github.com/lelelelelez/OtherProject/blob/master/ci-details.png)
+
+您可以通过点击`paddle-bot`评论中的CI名字，也可通过点击CI列表中的`Details`来查看CI的运行日志，如上图。通常运行日志的末尾会告诉您CI失败的原因。
+
+由于网络代理、机器不稳定等原因，有时候CI的失败也并不是您的`PR`自身的原因，这时候您只需要rerun此CI即可。
+
+https://github.com/lelelelelez/OtherProject/blob/master/rerun.png
+
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
 若遇到其他问题，请联系 @[lelelelelez](https://github.com/lelelelelez)。
+
