@@ -337,7 +337,7 @@ git commit -m 'test=document_fix'
 
 由于网络代理、机器不稳定等原因，有时候CI的失败也并不是您的`PR`自身的原因，这时候您只需要rerun此CI即可。
 
-https://github.com/lelelelelez/OtherProject/blob/master/rerun.png
+![](https://github.com/lelelelelez/OtherProject/blob/master/rerun.png)
 
 常见[FAQ](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_guide/addon_development/contribute_code/faq.html#faq)。
 
