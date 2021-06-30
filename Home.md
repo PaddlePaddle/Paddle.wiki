@@ -20,4 +20,4 @@ Welcome to PaddlePaddle wiki!
 
 ## Repository
 * [Book](https://github.com/PaddlePaddle/book)
-* [FluidDoc](https://github.com/PaddlePaddle/FluidDoc)
+* [docs](https://github.com/PaddlePaddle/docs)
