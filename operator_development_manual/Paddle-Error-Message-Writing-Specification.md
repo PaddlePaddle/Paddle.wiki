@@ -591,7 +591,7 @@ Paddle Exception mapping rules:
    - ExternalError -> OSError
 ```
 
-#### 2.1 静态图报错格式优化
+#### 1.1 静态图报错格式优化
 
 改动前Paddle报错信息示例：
 
@@ -603,7 +603,7 @@ Paddle Exception mapping rules:
 
 > 隐藏C++栈的过渡期保留了如何显示C++栈的提示（见上图），该提示在2.0正式版中已删除
 
-#### 2.2 动态图报错格式优化
+#### 1.2 动态图报错格式优化
 
 改动前Paddle报错信息示例：
 
