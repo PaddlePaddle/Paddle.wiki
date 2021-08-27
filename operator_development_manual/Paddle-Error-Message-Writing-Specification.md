@@ -22,12 +22,12 @@
 > 4. 规范匹配情况较为复杂，可能出现符合规范的写法被匹配为不合规，届时请找 chenwhql(陈威行) approve
 
 
-- [Paddle报错信息文案书写规范](#paddle----------)
-  * [1. 报错文案书写模板](#1---------)
-      - [三段式报错文案书写（错误 - 预期 - 建议）](#-----------------------)
-  * [2. 强制性规范条目](#2--------)
-  * [3. 报错信息规范示例库](#3----------)
-      - [1. InvalidArgument - 参数有误](#1-invalidargument-------)
+- [Paddle报错信息文案书写规范](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification#paddle%E6%8A%A5%E9%94%99%E4%BF%A1%E6%81%AF%E6%96%87%E6%A1%88%E4%B9%A6%E5%86%99%E8%A7%84%E8%8C%83)
+  * [1. 报错文案书写模板](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification#1-%E6%8A%A5%E9%94%99%E6%96%87%E6%A1%88%E4%B9%A6%E5%86%99%E6%A8%A1%E6%9D%BF)
+      - [三段式报错文案书写（错误 - 预期 - 建议）](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification#%E4%B8%89%E6%AE%B5%E5%BC%8F%E6%8A%A5%E9%94%99%E6%96%87%E6%A1%88%E4%B9%A6%E5%86%99%E9%94%99%E8%AF%AF---%E9%A2%84%E6%9C%9F---%E5%BB%BA%E8%AE%AE)
+  * [2. 强制性规范条目](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification#2-%E5%BC%BA%E5%88%B6%E6%80%A7%E8%A7%84%E8%8C%83%E6%9D%A1%E7%9B%AE)
+  * [3. 报错信息规范示例库](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification#3-%E6%8A%A5%E9%94%99%E4%BF%A1%E6%81%AF%E8%A7%84%E8%8C%83%E7%A4%BA%E4%BE%8B%E5%BA%93)
+      - [1. InvalidArgument - 参数有误](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-Error-Message-Writing-Specification#1-invalidargument---%E5%8F%82%E6%95%B0%E6%9C%89%E8%AF%AF)
       - [2. NotFound - 未找到目标](#2-notfound--------)
       - [3. OutOfRange - 越界错误](#3-outofrange-------)
       - [4. AlreadyExists - 目标已存在 / 目标重复](#4-alreadyexists---------------)
@@ -50,7 +50,6 @@
     + [2. Paddle报错信息优化改动说明（2019.11.13上线）](#2-paddle-----------20191113---)
     + [3. 错误类型新增方法](#3---------)
     + [4. 错误类型扩展记录](#4---------)
-
 
 ## 1. 报错文案书写模板
 
