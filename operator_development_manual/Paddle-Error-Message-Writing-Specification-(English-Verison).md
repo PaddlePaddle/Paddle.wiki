@@ -45,10 +45,10 @@
     + [4. Add BOOST_GET series macros and prohibit direct use of `boost :: get`](#4-add-boost-get-series-macros-and-prohibit-direct-use-of--boost----get-)
     + [5. Prohibit the use of LOG (FATAL)](#5-prohibit-the-use-of-log--fatal-)
   * [Appendix](#appendix)
-    + [1. Recent Paddle error message optimization changes](#1-recent-paddle-error-message-optimization-changes)
-    + [2. Error type new method](#2-error-type-new-method)
-    + [3. Error type extension record](#3-error-type-extension-record)
-    + [Other update records](#other-update-records)
+    + [1. Recent Paddle error message optimization changes (from 2021.01.13)](#1-recent-paddle-error-message-optimization-changes)
+    + [2. Recent Paddle error message optimization changes (from 2019.11.13)](#2-recent-paddle-error-message-optimization-changes)
+    + [3. Error type adding process](#2-error-type-new-method)
+    + [4. Error type extension record](#3-error-type-extension-record)
 
 ## 1. Error message writing template
 
@@ -561,7 +561,54 @@ For details, see [PR24175] (https://github.com/PaddlePaddle/Paddle/pull/24175)
 
 Updates for the filing specification
 
-### 1. Recent Paddle error message optimization changes
+### 1. Recent Paddle error message optimization changes (from 2021.01.12)
+
+The main changes to the error format include two points:
+
+1. Further streamline the error stack, the 2.0 version hides the C++ stack by default, and can be restored by setting `FLAGS_call_stack_level=2`. In addition, the C++ stack is not hidden when a SegmentFault type serious error occurs, which is convenient for debugging.
+2. Replace the uncommon `paddle.fluid.core_avx.EnforceNotMet` with the python native exception type. The exception mapping relationship is as follows:
+
+```
+Paddle Exception mapping rules:
+   -InvalidArgumentError -> ValueError
+   -NotFoundError -> RuntimeError
+   -OutOfRangeError -> IndexError
+   -AlreadyExistsError -> RuntimeError
+   -ResourceExhaustedError -> MemoryError
+   -PreconditionNotMetError -> RuntimeError
+   -PermissionDeniedError -> RuntimeError
+   -ExecutionTimeoutError -> RuntimeError
+   -UnimplementedError -> NotImplementedError
+   -UnavailableError -> RuntimeError
+   -FatalError -> SystemError
+   -ExternalError -> OSError
+```
+
+#### 1.1 Static image error format optimization
+
+Example of Paddle error message before the change:
+
+![Paddle error message example before the change](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_orig.png)
+
+Example of Paddle error message after the change:
+
+![Example of Paddle error message after change](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_new.png)
+
+> The transition period of hiding the C++ stack retains the prompt on how to display the C++ stack (see above), which has been deleted in the 2.0 official version
+
+#### 1.2 Dynamic graph error format optimization
+
+Example of Paddle error message before the change:
+
+![Example of Paddle error message before the change](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_dy_orig.png)
+
+Example of Paddle error message after the change:
+
+![Paddle error message example after modification](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/2.0_error_dy_new.png)
+
+> The transition period of hiding the C++ stack retains the prompt on how to display the C++ stack (see above), which has been deleted in the 2.0 official version
+
+### 2. Recent Paddle error message optimization changes (from 2019.11.13)
 
 Original Paddle error message example:
 
@@ -571,7 +618,7 @@ Example of Paddle error message after optimization:
 
 ![Example of Paddle error message after optimization](https://raw.githubusercontent.com/wiki/PaddlePaddle/Paddle/operator_development_manual/error-new.png)
 
-### 2. Error type new method
+### 3. Error type adding process
 
 Take the error type `UNKNOWN` as an example:
 
@@ -594,12 +641,10 @@ Step 4: Use in the code
 PADDLE_ENFORCE_EQ(flag, true, platform::errors::Unknown("example"));
 ```
 
-### 3. Error type extension record
+### 4. Error type extension record
 
 If the existing 12 error types cannot cover the errors encountered in the actual scene, you can apply for a new error type, which is clarified here.
 
 - Added error type name
 - Added error type application scenario description
 - Added error type PADDLE_ENFORCE example (not less than 3)
-
-### Other update records
