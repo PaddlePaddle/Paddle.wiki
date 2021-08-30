@@ -90,4 +90,4 @@ For OP 'slice':
 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec` 
 
 
-若遇到问题，请联系 @[liym27](https://github.com/liym27)。
+若遇到问题，请联系 @[winter-wang](https://github.com/winter-wang)。
