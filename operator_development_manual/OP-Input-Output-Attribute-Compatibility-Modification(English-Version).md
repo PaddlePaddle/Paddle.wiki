@@ -19,7 +19,10 @@
 ## 1. Background
 
 At present, there is a situation that users use the Paddle inference library of new version to load model trained by the old version. In order to ensure that the model can be loaded successfully, developers must ensure that the old and new versions are compatible when adding, deleting, or modifying the Input, Output or Attribute of OPs (refer to [official documentation](https://www.paddlepaddle.org.cn/documentation/docs/en/advanced_usage/development/new_op/op_notes_en.html#op-compatibility-issue)).  
-That means that developers should ensure that the Input, Output and Attribute of OPs cannot be modified (except for documents) or deleted. And developers can add Input, Output and Attribute, but the added Input and Output must be set to be dispensable, and the default value of added Attribute must be set.
+
+Starting from version 2.2rc, the OP can be horizontally divided into three parts: Def (definition), Quant (quantization), and Extra. Among them, the Def part represents the native definition of the operator, which is an operator function that all paddle backends need to support, and is also the external standard of the paddle operator; the Quant part represents the quantization expansion of the operator; the Extra part represents some runtime State information and some special back-end extensions to operators will not be exposed to the outside, and their modifications do not belong to operator upgrades. For a normal fp32 model, only the Def part of the operator will be included, and Quant and Extra will be clipped when the model is exported; for a quantized model, only the Def and Quant parts of the operator will be included, and the Extra part will be cropped when the model is exported. Simply put, the modification of the Extra part will not affect the compatibility of the operator, and the modification of the non-Extra part must consider compatibility issues.
+
+In order to ensure compatibility, the Input, Output, and Attributes belonging to the non-Extra part of the OP are not allowed to be modified (except for documents) or deleted. They can be added, but the new Input and Output must be set to AsDispensable, and the new Attribute must be set to the default value.
 
 ## 2. Input/Output/Attribute Compatibility Modification
 
@@ -43,13 +46,19 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
     - duplicable (bool): Default: false. Set to true by call `.AsDuplicable()`.
     - intermediate (bool): Default: false. Set to true by call `.AsIntermediate()`.
     - dispensable (bool): Default: false. Set to true by call `.AsDispensable()`.
+    - extra (bool)：Default: false. Set to true by call `.AsExtra()`。
+    - quant (bool)：Default: false. Set to true by call `.AsQuant()`。
 -  Attribute:
     - type (int): Set by `AddAttr<>`. For example, `AddAttr<std::vector<int>>` indicates that the type is `std::vector<int>`, and the value of `type` is the AttrTypeID corresponding to `std::vector<int>`.
     - generated (bool): The third parameter of the function `AddAttr<T>()`. Default: false.
     - default value: Set by `.SetDefault()`. For example, `.SetDefault({})` indicates the default value of the attribute is empty vector.
+    - extra (bool)：Default: false. Set to true by call `.AsExtra()`。
+    - quant (bool)：Default: false. Set to true by call `.AsQuant()`。
 
 
 #### Details of Modification Requirements:
+
+There is no compatibility requirement for the modification of Input/Output/Attribute whose extra is true. For non-extra Input/Output/Attribute modification, the following requirements must be met:
 
 | | Add | Delete | Modify | 
 |---|---|---|---|
@@ -84,8 +93,5 @@ If you want to repeat the process of CI, please follow these steps:
 `python tools/print_op_desc.py  > OP_DESC_PR.spec`
 5. Compare the two op desc, run:  
 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec`
-
-
-
 
 If you have problems, please contact @ [liym27](https://github.com/liym27).
