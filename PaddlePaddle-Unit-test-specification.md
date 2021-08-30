@@ -42,4 +42,4 @@
 
 （1）由于单测数量多，可以并行执行的单测，禁止独占执行，单个单测的耗时控制在15S以内。
 + **独占，两卡单测（`RUN_TYPE=EXCLUSIVE`和`RUN_TYPE=DIST`）需要QA approval**，除非必须，否则不建议修改。
-+ **其他自定义设置TIMEOUT字段，需要加监控，必须由指定QA approve才能merge**
++ **其他自定义设置TIMEOUT字段，必须由指定QA approve才能merge**
