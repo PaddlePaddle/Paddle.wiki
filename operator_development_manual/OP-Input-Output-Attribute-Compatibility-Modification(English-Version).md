@@ -94,4 +94,4 @@ If you want to repeat the process of CI, please follow these steps:
 5. Compare the two op desc, run:  
 `python tools/check_op_desc.py OP_DESC_DEV.spec OP_DESC_PR.spec`
 
-If you have problems, please contact @ [liym27](https://github.com/liym27).
+If you have problems, please contact @ [winter-wang](https://github.com/winter-wang).
