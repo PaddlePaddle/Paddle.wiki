@@ -21,3 +21,6 @@ Welcome to PaddlePaddle wiki!
 ## Repository
 * [Book](https://github.com/PaddlePaddle/book)
 * [docs](https://github.com/PaddlePaddle/docs)
+
+## FAQ
+* [FAQ](https://github.com/PaddlePaddle/Paddle/wiki/%E7%94%A8%E6%88%B7%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
