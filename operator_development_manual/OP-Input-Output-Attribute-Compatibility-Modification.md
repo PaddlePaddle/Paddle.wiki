@@ -42,7 +42,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
     - intermediate (bool)：默认false，通过`.AsIntermediate()`设置为true。
     - dispensable (bool)：默认false，通过`.AsDispensable()`设置为true。
     - extra (bool)：默认false，通过`.AsExtra()`设置为true。
-    - quant (bool)：默认quant，通过`.AsQuant()`设置为true。
+    - quant (bool)：默认false，通过`.AsQuant()`设置为true。
 -  Attribute:
     - type（int）：通过`AddAttr<>`设置，如`AddAttr<std::vector<int>>`表示该参数类型是`std::vector<int>`，type值是`std::vector<int>`对应的AttrTypeID值。
     - generated (bool)：函数AddAttr<T>()的第3个参数，默认false。
