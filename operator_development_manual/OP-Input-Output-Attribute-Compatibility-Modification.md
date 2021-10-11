@@ -48,7 +48,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
     - generated (bool)：函数AddAttr<T>()的第3个参数，默认false。
     - default value：通过函数`.SetDefault()`设置默认值，如`.SetDefault({})`表示该参数默认值是空vector。
     - extra (bool)：默认false，通过`.AsExtra()`设置为true。
-    - quant (bool)：默认quant，通过`.AsQuant()`设置为true。
+    - quant (bool)：默认false，通过`.AsQuant()`设置为true。
 	
 #### 修改要求细节：  
 
