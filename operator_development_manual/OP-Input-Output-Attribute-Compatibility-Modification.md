@@ -19,7 +19,7 @@
 目前，存在用户使用新版本的Paddle预测库加载旧版本训练的模型的情况。为了保证模型被顺利加载，开发者在OP新增、删除或者修改Input、Output、Attribute时须保证新旧版本兼容（见[官网说明](https://www.paddlepaddle.org.cn/documentation/docs/zh/advanced_usage/development/new_op/op_notes.html#id7)）。  
 
 从 2.2rc 版本开始，算子组成可以横向分为 Def(definition)、Quant(quantization)、Extra三部分。
-
+| | |
 |---|---|
 |Def | 算子的原生定义|
 |Quant | 算子的量化扩展|
