@@ -45,18 +45,23 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
 
 #### 涉及内容如下：
 - Input/Output:
-    - duplicable (bool)：默认false，通过`.AsDuplicable()`设置为true。
-    - intermediate (bool)：默认false，通过`.AsIntermediate()`设置为true。
-    - dispensable (bool)：默认false，通过`.AsDispensable()`设置为true。
-    - extra (bool)：默认false，通过`.AsExtra()`设置为true。
-    - quant (bool)：默认false，通过`.AsQuant()`设置为true。
+| | 类型|默认值|设置方式|
+|---|---|---|---|
+|duplicable | bool| flase|通过`.AsDuplicable()`设置为true|
+|intermediate | bool| flase|通过`.AsIntermediate()`设置为true|
+|dispensable | bool| flase|通过`.AsDispensable()`设置为true|
+|extra | bool| flase|通过`.AsExtra()`设置为true|
+|quant | bool| flase|通过`.AsQuant()`设置为true|
+
 -  Attribute:
-    - type（int）：通过`AddAttr<>`设置，如`AddAttr<std::vector<int>>`表示该参数类型是`std::vector<int>`，type值是`std::vector<int>`对应的AttrTypeID值。
-    - generated (bool)：函数AddAttr<T>()的第3个参数，默认false。
-    - default value：通过函数`.SetDefault()`设置默认值，如`.SetDefault({})`表示该参数默认值是空vector。
-    - extra (bool)：默认false，通过`.AsExtra()`设置为true。
-    - quant (bool)：默认false，通过`.AsQuant()`设置为true。
-	
+
+| | 类型|默认值|设置方式|
+|---|---|---|---|
+|type | int| 无|由函数`AddAttr<T>`的模板参数T决定设置，是`T`对应的AttrTypeID值。|
+|generated | bool| false|函数AddAttr<T>()的第3个参数|
+|default value | 由type字段决定| 无|通过`.SetDefault()`来设置|
+|extra | bool| flase|通过`.AsExtra()`设置为true|
+|quant | bool| flase|通过`.AsQuant()`设置为true|	
 #### 修改要求细节：  
 
 对于extra为true的Input/Output/Attribute的修改没有兼容性要求。非extra的Input/Output/Attribute修改，则必须满足以下要求：
