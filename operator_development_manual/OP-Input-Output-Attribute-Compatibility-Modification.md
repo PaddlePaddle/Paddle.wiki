@@ -20,13 +20,13 @@
 
 从 2.2rc 版本开始，算子组成可以横向分为 Def(definition)、Quant(quantization)、Extra三部分。
 
-| | |
-|---|---|
-|Def | 算子的原生定义|
-|Quant | 算子的量化扩展|
-|Extra | 算子的运行时内部扩展|
+| 模块|fp32模型导出时是否裁剪|量化模型导出时是否裁剪| 说明|
+|---|---|---|---|
+|Def   |否|否| 算子的原生定义，所有paddle后端都需要支持的算子功能，也是paddle算子的对外标准|
+|Quant |否|是| 算子的量化扩展|
+|Extra |是|是|算子的运行时内部扩展|
 
-其中，Def部分是所有paddle后端都需要支持的算子功能，也是paddle算子的对外标准；Quant部分代表了算子的量化扩展；Extra部分表示一些运行态信息以及某些特殊后端的扩展，不会对外暴露，对其的修改不属于算子升级。对于正常的fp32模型，只会包含了算子的Def部分，Quant和Extra在模型导出时会被裁剪掉；对于量化模型，只会包含算子的Def和Quant部分，Extra部分在模型导出时会被裁剪掉。简单地说，**对Extra部分的修改不会影响到算子的兼容性，非Extra部分的修改则必须考虑兼容性问题。**
+**对Extra部分的修改不会影响到算子的兼容性，非Extra部分的修改则必须考虑兼容性问题。**
 
 为了保证兼容性，OP中属于非Extra部分的Input、Output、Attribute不允许被修改（文档除外）或删除，可以新增，但是新增的Input，Output必须设置AsDispensable，新增的Attribute必须设置默认值。
 ## 2.Input/Output/Attribute兼容性修改
