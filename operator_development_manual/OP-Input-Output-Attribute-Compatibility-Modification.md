@@ -20,8 +20,8 @@
 
 从 2.2rc 版本开始，算子组成可以横向分为 Def(definition)、Quant(quantization)、Extra三部分。
 
-|Def | 算子的原生定义|
 |---|---|
+|Def | 算子的原生定义|
 |Quant | 算子的量化扩展|
 |Extra | 算子的运行时扩展|
 
