@@ -60,7 +60,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
 | | 类型|默认值|设置方式|
 |---|---|---|---|
 |type | int| 无|由函数`AddAttr<T>`的模板参数`T`决定设置，是`T`对应的AttrTypeID值。|
-|generated | bool| false|函数AddAttr<T>()的第3个参数|
+|generated | bool| false|函数`AddAttr<T>()`的第3个参数|
 |default value | 由type字段决定| 无|通过`.SetDefault()`来设置|
 |extra | bool| flase|通过`.AsExtra()`设置为true|
 |quant | bool| flase|通过`.AsQuant()`设置为true|	
