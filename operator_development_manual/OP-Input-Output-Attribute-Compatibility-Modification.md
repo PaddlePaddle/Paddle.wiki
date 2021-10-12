@@ -47,7 +47,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
 #### 涉及内容如下：
 - Input/Output:
 
-| | 类型|默认值|设置方式|
+| 字段| 类型|默认值|设置方式|
 |---|---|---|---|
 |duplicable | bool| flase|通过`.AsDuplicable()`设置为true|
 |intermediate | bool| flase|通过`.AsIntermediate()`设置为true|
@@ -57,7 +57,7 @@ class SliceOpMaker : public framework::OpProtoAndCheckerMaker {
 
 -  Attribute:
 
-| | 类型|默认值|设置方式|
+|字段 | 类型|默认值|设置方式|
 |---|---|---|---|
 |type | int| 无|由函数`AddAttr<T>`的模板参数`T`决定设置，是`T`对应的AttrTypeID值。|
 |generated | bool| false|函数`AddAttr<T>()`的第3个参数|
