@@ -17,6 +17,8 @@ Welcome to PaddlePaddle wiki!
 ## PaddlePaddle 2.1 related
 * [Paddle projects notes along with PaddlePaddle2.1](https://github.com/PaddlePaddle/Paddle/wiki/Paddle-projects-notes-along-with-PaddlePaddle2.1)
 
+## PaddlePaddle 2.2 related
+* [PaddlePaddle 2.2.0-rc0 Release Note]
 
 ## Repository
 * [Book](https://github.com/PaddlePaddle/book)
