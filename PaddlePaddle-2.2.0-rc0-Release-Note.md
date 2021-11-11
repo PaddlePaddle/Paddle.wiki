@@ -385,7 +385,7 @@ paddle.int64
   - Provide dependent helper functions needed to analyze the control flow in `Program`.  ([#33439](https://github.com/PaddlePaddle/Paddle/pull/33439))
   - `Program` and `Graph` retain the values of the `stop_gradient` and `persistable` attributes needed for training after converting each other.  ([#33771](https://github.com/PaddlePaddle/Paddle/pull/33771)) 
   - `Pass` now supports processing the main `Graph` and all its sub-graphs, while the original `Pass` only processed the main `Graph` and ignored the sub-graphs.  ([#34158](https://github.com/PaddlePaddle/Paddle/pull/34158)) 
-  - Handle some topological ordering problems for `Program` and `Graph` inter-conversion in the prediction cases. ([#34121](https://github.com/PaddlePaddle/Paddle/pull/34121), [#34521](https://github.com/PaddlePaddle/Paddle/pull/34521)). **《== **
+  - Handle some topological ordering problems for `Program` and `Graph` inter-conversion in the prediction cases. ([#34121](https://github.com/PaddlePaddle/Paddle/pull/34121), [#34521](https://github.com/PaddlePaddle/Paddle/pull/34521)).
 
 - Pass development  
   - Add the Pass development for subgraph replacement scenarios such as fusion on the Python side.  ([#35708](https://github.com/PaddlePaddle/Paddle/pull/35708), [#35602](https://github.com/PaddlePaddle/Paddle/pull/35602))
