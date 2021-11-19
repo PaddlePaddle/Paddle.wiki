@@ -22,7 +22,6 @@ Welcome to PaddlePaddle wiki!
 * [PaddlePaddle 2.2.0-rc0 Release Note](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.2.0-rc0-Release-Note)
 
 ## Repository
-* [Book](https://github.com/PaddlePaddle/book)
 * [docs](https://github.com/PaddlePaddle/docs)
 
 ## FAQ
