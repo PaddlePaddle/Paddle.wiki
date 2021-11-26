@@ -24,3 +24,4 @@
 |test_analyzer_capi_int|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
 |test_analyzer_capi_ner|winter-wang|重构了新的inference c api，删除旧api的相关单测|2021.4.21 [PR32225](https://github.com/PaddlePaddle/Paddle/pull/32225)||
 |test_sparse_attention_op|Liu-xiandong|目前sparse_attebtion只支持LinuxX86的CUDA11.2，屏蔽了其他环境的相关单测|2021.10.11 [PR35757](https://github.com/PaddlePaddle/Paddle/pull/35757)
+|test_fleet_launch_rank_mapping|aoyulong|rank_mapping功能重构，完全采用新的单测测试，因此删除旧单测|2021.11.26 [PR37482](https://github.com/PaddlePaddle/Paddle/pull/37482)
