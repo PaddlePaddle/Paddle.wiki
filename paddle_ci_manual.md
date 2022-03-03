@@ -209,6 +209,7 @@ git commit -m 'test=document_fix'
 - 如果您的cla一直是pending状态，那么需要等其他CI都通过后，点击 Close pull request ，再点击 Reopen pull request ，并等待几分钟（建立在您已经签署cla协议的前提下）；如果上述操作重复2次仍未生效，请重新提一个PR或评论区留言。
 - 如果您的cla是失败状态，可能原因是您提交PR的账号并非您签署cla协议的账号，如下图所示：
 
+
 建议您在提交PR前设置：
 
 `git config –local user.email “你的邮箱”`
