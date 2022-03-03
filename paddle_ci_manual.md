@@ -1,3 +1,5 @@
+[toc]
+
 ## 整体介绍
 
 当您提交一个PR`(Pull_Request)`，您的PR需要经过一些CI`(Continuous Integration)`，以触发`develop`分支的为例为您展示CI执行的顺序：
@@ -208,8 +210,7 @@ git commit -m 'test=document_fix'
 
 - 如果您的cla一直是pending状态，那么需要等其他CI都通过后，点击 Close pull request ，再点击 Reopen pull request ，并等待几分钟（建立在您已经签署cla协议的前提下）；如果上述操作重复2次仍未生效，请重新提一个PR或评论区留言。
 - 如果您的cla是失败状态，可能原因是您提交PR的账号并非您签署cla协议的账号，如下图所示：
-
-
+![](https://github.com/lelelelelez/OtherProject/blob/master/cla.png)
 建议您在提交PR前设置：
 
 `git config –local user.email “你的邮箱”`
@@ -218,7 +219,8 @@ git commit -m 'test=document_fix'
 ### CheckPRTemplate失败
 
 如果您的`CheckPRTemplate`状态一直未变化，这是由于通信原因状态未返回到GitHub。您只需要重新编辑一下PR描述保存后就可以重新触发该条CI，步骤如下：
-
+![](https://github.com/lelelelelez/OtherProject/blob/master/checkPRtemplate1.png)
+![](https://github.com/lelelelelez/OtherProject/blob/master/checkPRTemplate2.png)
 其他CI失败
 
 当您的`PR`的CI失败时，`paddle-bot`会在您的`PR`页面发出一条评论，同时此评论GitHub会同步到您的邮箱，让您第一时间感知到`PR`的状态变化（注意：只有第一条CI失败的时候会发邮件，之后失败的CI只会更新`PR`页面的评论。）
