@@ -204,6 +204,21 @@ git commit -m 'test=document_fix'
 
 
 ## CI失败如何处理
+### CLA失败
+
+- 如果您的cla一直是pending状态，那么需要等其他CI都通过后，点击 Close pull request ，再点击 Reopen pull request ，并等待几分钟（建立在您已经签署cla协议的前提下）；如果上述操作重复2次仍未生效，请重新提一个PR或评论区留言。
+- 如果您的cla是失败状态，可能原因是您提交PR的账号并非您签署cla协议的账号，如下图所示：
+
+建议您在提交PR前设置：
+
+`git config –local user.email “你的邮箱”`
+`git config –local user.name “你的名字”`
+
+### CheckPRTemplate失败
+
+如果您的`CheckPRTemplate`状态一直未变化，这是由于通信原因状态未返回到GitHub。您只需要重新编辑一下PR描述保存后就可以重新触发该条CI，步骤如下：
+
+其他CI失败
 
 当您的`PR`的CI失败时，`paddle-bot`会在您的`PR`页面发出一条评论，同时此评论GitHub会同步到您的邮箱，让您第一时间感知到`PR`的状态变化（注意：只有第一条CI失败的时候会发邮件，之后失败的CI只会更新`PR`页面的评论。）
 
@@ -213,7 +228,7 @@ git commit -m 'test=document_fix'
 
 您可以通过点击`paddle-bot`评论中的CI名字，也可通过点击CI列表中的`Details`来查看CI的运行日志，如上图。通常运行日志的末尾会告诉您CI失败的原因。
 
-由于网络代理、机器不稳定等原因，有时候CI的失败也并不是您的`PR`自身的原因，这时候您只需要rerun此CI即可。
+由于网络代理、机器不稳定等原因，有时候CI的失败也并不是您的`PR`自身的原因，这时候您只需要rerun此CI即可（您需要将您的GitHub授权于效率云CI平台）。
 
 ![](https://github.com/lelelelelez/OtherProject/blob/master/rerun.png)
 
