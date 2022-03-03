@@ -9,6 +9,7 @@
 - 签署CLA协议
 - PR描述需要符合规范
 - 通过不同平台`（Linux/Mac/Windows/XPU/NPU等）`的编译与单测
+- 通过静态代码扫描工具的检测
 
 **<font color=red>需要注意的是：如果您的PR只修改文档部分，您可以在commit中添加说明（commit message）以只触发文档相关的CI，写法如下：</font>**
 
