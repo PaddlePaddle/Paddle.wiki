@@ -26,3 +26,4 @@
 |test_sparse_attention_op|Liu-xiandong|目前sparse_attebtion只支持LinuxX86的CUDA11.2，屏蔽了其他环境的相关单测|2021.10.11 [PR35757](https://github.com/PaddlePaddle/Paddle/pull/35757)
 |test_fleet_launch_rank_mapping|aoyulong|rank_mapping功能重构，完全采用新的单测测试，因此删除旧单测|2021.11.26 [PR37482](https://github.com/PaddlePaddle/Paddle/pull/37482)
 |interceptor_pass_the_parcel|LiYuRio|FleetExecutor改用新的多carrier接口，原本的测试讨论后为无用需求，因此删除旧单测|2022.1.4 [PR38650](https://github.com/PaddlePaddle/Paddle/pull/38650)
+|test_quantile|Asthestarsfalll|合并test_quantile.py与test_nanquantile.py至test_quantile_and_nanquantile.py，因此删除原有的test_quantile.py|2022.4.14 [PR41343](https://github.com/PaddlePaddle/Paddle/pull/41343)
