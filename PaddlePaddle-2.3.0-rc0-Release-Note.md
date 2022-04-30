@@ -1,6 +1,3 @@
-
-# 2.3.0-rc0 Release Note
-
 ## 1. **Important Updates**
 
 We are excited to release the PaddlePaddle Framework V2.3.0-rc0. This version contains the following highlights.
