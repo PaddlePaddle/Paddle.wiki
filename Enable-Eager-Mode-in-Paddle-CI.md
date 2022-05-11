@@ -32,6 +32,6 @@ FLAGS_enable_eager_mode=1 python test_xxx.py
 
 注：
 
-- 需要注释说明该单测无法执行在新动态图模式下的原因，并且需要特殊人员审核，否则PR-CI-approval无法通过。
+- 需要注释说明该单测无法执行在新动态图模式下的原因，并且需要特殊人员审核，否则PR-CI-APPROVAL无法通过。
 - 在单测文件中，设置环境变量FLAGS_enable_eager_mode=0，无法让单测切换到老动态图执行。
 
