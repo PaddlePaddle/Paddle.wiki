@@ -29,10 +29,10 @@ FLAGS_enable_eager_mode=1 python test_xxx.py
 如果有特殊原因，需要跳过新动态图模式下对该单测的检查，可以尝试让该单测只执行在老动态图模式下。方法如下：
 
 - 在新动态图模式下报错的单测文件中，调用`_enable_legacy_dygraph`方法，让该单测切换到老动态图模式下执行。
-```
-from paddle.fluid.framework import _enable_legacy_dygraph
-_enable_legacy_dygraph()
-```
+    ```
+    from paddle.fluid.framework import _enable_legacy_dygraph
+    _enable_legacy_dygraph()
+    ```
 
 注：
 
