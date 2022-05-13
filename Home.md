@@ -22,6 +22,14 @@ Welcome to PaddlePaddle wiki!
 * [PaddlePaddle 2.2.0 Release Note](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.2.0--Release-Note)
 * [PaddlePaddle 2.2.0-rc0 Release Note](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.2.0-rc0-Release-Note)
 
+## PaddlePaddle 2.3 related
+* [PaddlePaddle 2.3.0-rc0 Release Note EN](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.3.0-rc0-Release-Note)
+* [PaddlePaddle 2.3.0-rc0 Release Note CN](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.3.0-rc0-Release-Note---CN)
+* [PaddlePaddle 2.3.0 Release Note EN](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.3.0-Release-Note-EN)
+* [PaddlePaddle 2.3.0 Release Note CN](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.3.0-Release-Note-CN)
+
+
+
 ## Repository
 * [docs](https://github.com/PaddlePaddle/docs)
 
