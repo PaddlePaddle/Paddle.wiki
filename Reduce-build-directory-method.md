@@ -6,4 +6,5 @@
 
     3. 减少不必要的头文件引用`paddle/phi/kernels/declarations.h`。参考[PR39830](https://github.com/PaddlePaddle/Paddle/pull/39830)
 
-    4.[PR 39830](https://github.com/PaddlePaddle/Paddle/pull/39830)
+    4) [PR 39830](https://github.com/PaddlePaddle/Paddle/pull/39830)
+https://github.com/PaddlePaddle/Paddle/pull/39830
