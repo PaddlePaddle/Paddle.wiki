@@ -5,7 +5,8 @@
 > - 第1节，背景
 > - 第2节，PR-CI-Py3流水线单测失败的复现方法
 > - 第3节，PR-CI-Windows-OPENBLAS流水线单测失败的复现方法
-> - 第4节，跳过失败单测方法
+> - 第4节，PR-CI-Coverage-Eager-Test流水线单测失败的复现方法
+> - 第5节，跳过失败单测方法
 
 ## 1. 背景
 
@@ -29,9 +30,12 @@ FLAGS_enable_eager_mode=1 python test_xxx.py
 
 ## 3. PR-CI-Windows-OPENBLAS流水线单测失败的复现方法
 
-若 PR-CI-Windows-OPENBLAS 流水线执行失败，在本地复现单测问题时，需要使用`set FLAGS_enable_eager_mode=1' 进配置环境变量，确保单测跑在新动态图模式下。
+若 PR-CI-Windows-OPENBLAS 流水线执行失败，在本地复现单测问题时，需要使用`set FLAGS_enable_eager_mode=1` 进配置环境变量，确保单测跑在新动态图模式下。
 
-## 4. 跳过失败单测方法
+## 4. PR-CI-Coverage-Eager-Test流水线单测失败的复现方法
+若 PR-CI-Coverage-Eager-Test 流水线执行失败，在本地复现单测问题时，需要将 python/paddle/fluid/framework.py 内的 `_in_eager_mode_ = (os.environ.get('FLAGS_enable_eager_mode') == '1')` 改为 `_in_eager_mode_ = True` 进行全局切换，确保单测跑在新动态图模式下。
+
+## 5. 跳过失败单测方法
 
 如果有特殊原因，需要跳过新动态图模式下对该单测的检查，可以尝试让该单测只执行在老动态图模式下。方法如下：
 
