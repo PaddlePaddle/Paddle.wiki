@@ -4,8 +4,7 @@
 
 当您提交一个PR`(Pull_Request)`，您的PR需要经过一些CI`(Continuous Integration)`，以触发`develop`分支的为例为您展示CI执行的顺序：
 
-<img width="435" alt="image" src="https://user-images.githubusercontent.com/29832297/167378033-6548638c-50bb-4d7f-8a3f-a0217772247d.png">
-
+<img width="262" alt="image" src="https://user-images.githubusercontent.com/29832297/176612762-0ea6b571-8d48-40a2-a653-8a68908a4c8a.png">
 
 如上图所示，提交一个`PR`，您需要：
 
