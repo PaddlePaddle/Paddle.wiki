@@ -27,3 +27,4 @@
 |test_fleet_launch_rank_mapping|aoyulong|rank_mapping功能重构，完全采用新的单测测试，因此删除旧单测|2021.11.26 [PR37482](https://github.com/PaddlePaddle/Paddle/pull/37482)
 |interceptor_pass_the_parcel|LiYuRio|FleetExecutor改用新的多carrier接口，原本的测试讨论后为无用需求，因此删除旧单测|2022.1.4 [PR38650](https://github.com/PaddlePaddle/Paddle/pull/38650)
 |test_quantile|Asthestarsfalll|合并test_quantile.py与test_nanquantile.py至test_quantile_and_nanquantile.py，因此删除原有的test_quantile.py|2022.4.14 [PR41343](https://github.com/PaddlePaddle/Paddle/pull/41343)
+|trt_reshape2_matmul_fuse_pass|zhoutianzi666|Paddle-TRT中不需要这个Pass，因此删除单测test_trt_reshape2_matmul_fuse_pass.py|2022.9.20 [PR46090](https://github.com/PaddlePaddle/Paddle/pull/46090)
