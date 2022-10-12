@@ -28,3 +28,4 @@
 |interceptor_pass_the_parcel|LiYuRio|FleetExecutor改用新的多carrier接口，原本的测试讨论后为无用需求，因此删除旧单测|2022.1.4 [PR38650](https://github.com/PaddlePaddle/Paddle/pull/38650)
 |test_quantile|Asthestarsfalll|合并test_quantile.py与test_nanquantile.py至test_quantile_and_nanquantile.py，因此删除原有的test_quantile.py|2022.4.14 [PR41343](https://github.com/PaddlePaddle/Paddle/pull/41343)
 |trt_reshape2_matmul_fuse_pass|zhoutianzi666|Paddle-TRT中不需要这个Pass，因此删除单测test_trt_reshape2_matmul_fuse_pass.py|2022.9.20 [PR46090](https://github.com/PaddlePaddle/Paddle/pull/46090)
+|test_mpi_comm|wuhuachaocoding|设置WITH_MPI编译选项默认为OFF,因为MPI功能用户很少用到，单测依赖WITH_MPI为ON|2022.10.9 [PR46400](https://github.com/PaddlePaddle/Paddle/pull/46400)
