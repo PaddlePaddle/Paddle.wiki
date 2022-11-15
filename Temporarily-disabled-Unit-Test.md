@@ -31,3 +31,8 @@
 |test_mpi_comm|wuhuachaocoding|设置WITH_MPI编译选项默认为OFF,因为MPI功能用户很少用到，单测依赖WITH_MPI为ON|2022.10.9 [PR46400](https://github.com/PaddlePaddle/Paddle/pull/46400)
 |test_compat|SigureMo|移除为 Python2 所设计的兼容模块 `paddle.compat`，因此其单测也需要删除|2022.10.23 [PR47269](https://github.com/PaddlePaddle/Paddle/pull/47269)
 |test_lod_append_op|Vvsmile|清理fluid API工作中需要移除lod_append，因此其单测也需要删除|2022.11.15 [PR47941](https://github.com/PaddlePaddle/Paddle/pull/47941)
+|test_lrn_op|Vvsmile|清理fluid API工作中需要移除lrn，因此其单测也需要删除|2022.11.15 [PR47945](https://github.com/PaddlePaddle/Paddle/pull/47945)
+|test_pad_constant_like|Vvsmile|清理fluid API工作中需要移除pad_constant_like，因此其单测也需要删除|2022.11.15 [PR47949](https://github.com/PaddlePaddle/Paddle/pull/47949)
+|test_random_crop_op|Vvsmile|清理fluid API工作中需要移除random_crop，因此其单测也需要删除|2022.11.15 [PR47962](https://github.com/PaddlePaddle/Paddle/pull/47962)
+|test_selu_op|Vvsmile|清理fluid API工作中需要移除selu，因此其单测也需要删除|2022.11.15 [PR47969](https://github.com/PaddlePaddle/Paddle/pull/47969)
+|test_mean_iou|Vvsmile|清理fluid API工作中需要移除mean_iou，因此其单测也需要删除|2022.11.15 [PR47971](https://github.com/PaddlePaddle/Paddle/pull/47971)
