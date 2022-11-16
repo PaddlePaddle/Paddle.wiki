@@ -89,4 +89,4 @@ current pr ${GIT_PR_ID} has got approvals. So, Pass CI directly!
 
 - 检测通过！
 
-若遇到其他问题，请联系 @[zhouwei25](https://github.com/zhouwei25)。
+若遇到其他问题，请联系 @[xieyunshen]。
