@@ -36,3 +36,4 @@
 |test_random_crop_op|Vvsmile|清理fluid API工作中需要移除random_crop，因此其单测也需要删除|2022.11.15 [PR47962](https://github.com/PaddlePaddle/Paddle/pull/47962)
 |test_selu_op|Vvsmile|清理fluid API工作中需要移除selu，因此其单测也需要删除|2022.11.15 [PR47969](https://github.com/PaddlePaddle/Paddle/pull/47969)
 |test_mean_iou|Vvsmile|清理fluid API工作中需要移除mean_iou，因此其单测也需要删除|2022.11.15 [PR47971](https://github.com/PaddlePaddle/Paddle/pull/47971)
+|test_parallel_executor_crf|ccrrong|清理fluid API工作中需要移除linear_chain_crf，因此其单测也需要删除|2022.11.16 [PR47939](https://github.com/PaddlePaddle/Paddle/pull/47939)
