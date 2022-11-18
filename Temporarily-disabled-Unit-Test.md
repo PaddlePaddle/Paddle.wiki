@@ -37,3 +37,4 @@
 |test_selu_op|Vvsmile|清理fluid API工作中需要移除selu，因此其单测也需要删除|2022.11.15 [PR47969](https://github.com/PaddlePaddle/Paddle/pull/47969)
 |test_mean_iou|Vvsmile|清理fluid API工作中需要移除mean_iou，因此其单测也需要删除|2022.11.15 [PR47971](https://github.com/PaddlePaddle/Paddle/pull/47971)
 |test_auto_search_dist_matmul_op|kangguangli|清理fluid API工作中需要移除matmul，这个单测是用来验证matmul和matmul_v2的一致性的，需要删除|2022.11.16 [PR47988](https://github.com/PaddlePaddle/Paddle/pull/47988)
+|test_beam_search_decoder.py|GGBond8488|移除fluid下beam_search_decoder api，因此同步删除测试该API的单测|2022.11.18 [PR48096](https://github.com/PaddlePaddle/Paddle/pull/48096)
