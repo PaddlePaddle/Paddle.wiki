@@ -32,3 +32,4 @@
 |test_compat|SigureMo|移除为 Python2 所设计的兼容模块 `paddle.compat`，因此其单测也需要删除|2022.10.23 [PR47269](https://github.com/PaddlePaddle/Paddle/pull/47269)
 |test_auto_search_dist_matmul_op|kangguangli|清理fluid API工作中需要移除matmul，这个单测是用来验证matmul和matmul_v2的一致性的，需要删除|2022.11.16 [PR47988](https://github.com/PaddlePaddle/Paddle/pull/47988)
 |test_beam_search_decoder|GGBond8488|移除fluid下beam_search_decoder API，因此同步删除测试该API的单测|2022.11.18 [PR48096](https://github.com/PaddlePaddle/Paddle/pull/48096)
+|test_trt_reduce_mean_op|heyanru01|移除fluid下reduce_mean API，因此同步删除测试该API的单测|2022.11.22 [PR48196](https://github.com/PaddlePaddle/Paddle/pull/48196)
