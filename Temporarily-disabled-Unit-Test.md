@@ -34,6 +34,7 @@
 |test_beam_search_decoder|GGBond8488|移除fluid下beam_search_decoder API，因此同步删除测试该API的单测|2022.11.18 [PR48096](https://github.com/PaddlePaddle/Paddle/pull/48096)
 |test_trt_reduce_mean_op|heyanru01|移除fluid下reduce_mean API，因此同步删除测试该API的单测|2022.11.22 [PR48196](https://github.com/PaddlePaddle/Paddle/pull/48196)
 |test_argsort_op|heyanru01|移除fluid下argsort API，因此同步删除测试该API的单测|2022.11.29 [PR48456](https://github.com/PaddlePaddle/Paddle/pull/48456)
+|test_dygraph_weight_norm|heyanru01|移除fluid下l2_normalize API，因此同步删除测试该API的单测|2022.11.30 [PR48274](https://github.com/PaddlePaddle/Paddle/pull/48274)
 |test_dynrnn_gradient_check|LiYuRio|移除fluid下DynamicRNN API，因此同步删除测试该API的单测|2022.11.24 [PR48279](https://github.com/PaddlePaddle/Paddle/pull/48279)
 |test_dyn_rnn|LiYuRio|移除fluid下DynamicRNN API，因此同步删除测试该API的单测|2022.11.24 [PR48279](https://github.com/PaddlePaddle/Paddle/pull/48279)
 |test_dynrnn_static_input|LiYuRio|移除fluid下DynamicRNN API，因此同步删除测试该API的单测|2022.11.24 [PR48279](https://github.com/PaddlePaddle/Paddle/pull/48279)
