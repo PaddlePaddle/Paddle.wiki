@@ -43,3 +43,4 @@
 |test_lod_tensor_array_ops|LiYuRio|移除fluid下lod_tensor_to_array和array_to_lod_tensor API，因此同步删除测试该API的单测|2022.11.24 [PR48279](https://github.com/PaddlePaddle/Paddle/pull/48279)
 |test_trt_anchor_generator_op|HydrogenSulfate|移除fluid下anchor_generator API，因此同步删除测试该API的单侧|2022.11.30 [PR48377](https://github.com/PaddlePaddle/Paddle/pull/48377)
 |test_shrink_rnn_memory|HermitSun|移除 fluid.shrink_memory，同步删除测试该 API 的单测|2022.11.30 [PR48287](https://github.com/PaddlePaddle/Paddle/pull/48287)
+|test_parallel_executor_crf|ccrrong|移除 fluid下linear_chain_crf，同步删除测试该 API 的单测|2022.12.12 [PR48996](https://github.com/PaddlePaddle/Paddle/pull/48996)
