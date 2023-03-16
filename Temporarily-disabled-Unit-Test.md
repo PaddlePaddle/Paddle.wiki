@@ -45,5 +45,3 @@
 |test_shrink_rnn_memory|HermitSun|移除 fluid.shrink_memory，同步删除测试该 API 的单测|2022.11.30 [PR48287](https://github.com/PaddlePaddle/Paddle/pull/48287)
 |test_parallel_executor_crf|ccrrong|移除 fluid下linear_chain_crf，同步删除测试该 API 的单测|2022.12.12 [PR48996](https://github.com/PaddlePaddle/Paddle/pull/48996)
 |test_imperative_save_load|GGBond8488|移除fluid下save_dygraph 以及 load_dygraph API，因此同步删除测试该API的单测|2022.1.3 [PR48096](https://github.com/PaddlePaddle/Paddle/pull/48709)
-|test_fused_adam_op|zhangyuqin1998|移除fused_adam op，因此同步删除测试该API的单测|2023.3.16 [PR51695](https://github.com/PaddlePaddle/Paddle/pull/51695)
-|test_dist_fuse_adam_pass|zhangyuqin1998|移除fused_adam op，因此同步删除测试该API的单测|2023.3.16 [PR51695](https://github.com/PaddlePaddle/Paddle/pull/51695)
