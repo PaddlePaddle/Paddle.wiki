@@ -1,0 +1,1 @@
+**Here are performance optimization notes in PaddlePaddle.**
