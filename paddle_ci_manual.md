@@ -85,12 +85,6 @@ git commit -m 'test=document_fix'
 - 框架API测试脚本（[PaddlePaddle/PaddleTest](https://github.com/PaddlePaddle/PaddleTest)）：`PaddleTest/framework/api/run_paddle_ci.sh`
 - 预测API测试脚本（[PaddlePaddle/PaddleTest](https://github.com/PaddlePaddle/PaddleTest)）：`PaddleTest/inference/python_api_test/parallel_run.sh `
 
-#### PR-CI-ScienceTest
-
-该CI主要是为了科学计算相关的单测是否通过。此CI使用`PR-CI-Build`的编译产物，无需单独编译。
-
-- 测试脚本（[PaddlePaddle/PaddleScience](https://github.com/PaddlePaddle/PaddleScience)）：`PaddleScience/tests/test_examples/run.sh`
-
 #### PR-CI-OP-benchmark
 
 该CI主要的功能是PR中的修改是否会造成OP性能下降或者精度错误。此CI使用`PR-CI-Build`的编译产物，无需单独编译。
@@ -113,13 +107,6 @@ git commit -m 'test=document_fix'
 
 - 编译脚本：`paddle/scripts/paddle_build.sh build_and_check_cpu`
 - 示例文档检测脚本：`paddle/scripts/paddle_build.sh build_and_check_gpu`
-
-#### PR-CI-infrt
-
-该CI主要是为了检测infrt是否编译与单测通过
-
-- 编译脚本：`paddle/scripts/infrt_build.sh build_only`
-- 测试脚本：`paddle/scripts/infrt_build.sh test_only`
 
 #### PR-CI-CINN
 
@@ -171,20 +158,11 @@ git commit -m 'test=document_fix'
 
 ### XPU机器
 
-#### PR-CI-Kunlun
+#### PR-CI-Kunlun-200
 
 该CI主要的功能是检测PR中的修改能否在昆仑芯片上编译与单测通过。
 
 - 执行脚本：`paddle/scripts/paddle_build.sh check_xpu_coverage`
-
-### NPU机器
-
-#### PR-CI-NPU
-
-该CI主要是为了检测当前PR对NPU代码编译跟测试是否通过。
-
-- 编译脚本：`paddle/scripts/paddle_build.sh build_only`
-- 测试脚本：`paddle/scripts/paddle_build.sh gpu_cicheck_py35`
 
 ### Sugon-DCU机器
 
@@ -193,18 +171,6 @@ git commit -m 'test=document_fix'
 该CI主要的功能是检测PR中的修改能否在曙光芯片上编译通过。
 
 - 执行脚本：`paddle/scripts/musl_build/build_paddle.sh build_only`
-
-### 静态代码扫描
-
-#### PR-CI-iScan-C
-
-该CI是为了检测当前PR的C++代码是否可以通过静态代码扫描。
-
-#### PR-CI-iScan- Python
-
-该CI是为了检测当前PR的Python代码是否可以通过静态代码扫描。
-
-
 
 ## CI失败如何处理
 ### CLA失败
