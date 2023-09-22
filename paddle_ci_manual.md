@@ -11,7 +11,7 @@
 
 CI 测试包含的具体测试任务和执行顺序如下图所示：
 
-![image](https://github.com/PaddlePaddle/Paddle/assets/62429225/0ee59152-042e-45b7-9ffc-58ec066c482d)
+![image](https://github.com/PaddlePaddle/Paddle/assets/29832297/02d3b19c-b068-4c6f-adc8-59fec8570fbf)
 
 如上图所示，CI 测试任务将从左向右逐层执行，同一层任务并发执行。
 
