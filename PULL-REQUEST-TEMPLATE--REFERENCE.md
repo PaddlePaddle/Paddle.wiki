@@ -1,5 +1,9 @@
-    当我们向https://github.com/paddlepaddle/paddle仓库中提交代码时，CheckPRTemplate任务会检测PR描述信息是否符合模板要求，模板主要包含'PR Category'、'PR Types'以及'Description'三项内容；其中，'PR Category'和'PR Types'主要包含内容如下：
+# PR模板参考内容
 
+## 一、概述
+当我们向PaddlePaddle/Paddle仓库中提交代码时，CheckPRTemplate任务会检测PR描述信息是否符合模板要求，模板主要包含'PR Category'、'PR Types'以及'Description'三项内容；其中，'PR Category'和'PR Types'主要包含内容如下：
+
+## 二、PR Category分类及描述
 PR Category | 主要内容
 -- | --
 用户体验（User Experience） | User Experience是指飞桨深度学习框架中影响用户体验的相关功能。<br>相关开发内容包含不限于:<br>* 动态图机制、函数式编程、交互式编程；<br>* 新增、增强或修改Paddle 公开API；<br>* 支持用户输入各种数据类型（如 复数/各种int/各种fp）及相关运算；<br>* 支持用户创建和运算各种Tensor（如(0维/高维Tensor）等；<br>* 改进行为以符合业界习惯，如 Tensor索引功能和性能完善、支持隐式类型提升、升级Inplace机制以能够批量增加Inplace API 等；<br>* 单机动态图各种bug fix等。
@@ -16,7 +20,7 @@ PR Category | 主要内容
 安装（Environment Adaptation） | Environment Adaptation主要包括在面对不同的运行环境时，能够自动或半自动地进行调整和适应，确保其在各种硬件、软件、网络等环境条件下都能够顺利运行。这包括对编译安装的优化、第三方依赖的管理、对新版本Python的支持、以及对特定硬件架构的适应性等方面的调整和优化工作。<br>相关开发内容包含不限于:<br>* 编译安装相关优化，如源码编译效率提升，第三方依赖治理，支持Python 3.12，支持H100（sm90架构）等；<br>* CI体系建设，如C++单测从链接静态库的方式转变为链接动态库，减小编译体积。
 其它（Others） | 对于上述分类完全不覆盖或者涉及多个分类不好确定准确分类的，可以选择其它（Others）分类。
 
-
+## 三、PR Types分类及描述
 PR Types | 含义
 -- | --
 BC Breaking | 不兼容改动
