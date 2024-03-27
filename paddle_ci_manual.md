@@ -41,19 +41,25 @@ CI 测试包含的具体测试任务和执行顺序如下图所示：
 - **【条目描述】** 检查 PR 描述信息是否按照模板填写，模板如下：
 
 ```md
-### PR types
-<!-- One of [ New features | Bug fixes | Function optimization | Performance optimization | Breaking changes | Others ] -->
-(必填)从上述选项中，选择并填写 PR 类型
-### PR changes
-<!-- One of [ OPs | APIs | Docs | Others ] -->
-(必填)从上述选项中，选择并填写 PR 所修改的内容
-### Describe
-<!-- Describe what this PR does -->
+<!-- TemplateReference: https://github.com/PaddlePaddle/Paddle/wiki/PULL-REQUEST-TEMPLATE--REFERENCE -->
+<!-- Demo: https://github.com/PaddlePaddle/Paddle/pull/24810 -->
+
+### PR Category
+<!-- One of [ User Experience | Execute Infrastructure | Operator Mechanism | CINN | Custom Device | Performance Optimization | Distributed Strategy | Parameter Server | Communication Library | Auto Parallel | Inference | Environment Adaptation | Others ] -->
+(必填)从上述选项中，选择并填写 PR 分类
+
+### PR Types
+<!-- One of [ New features | Bug fixes | Improvements | Performance | BC Breaking | Deprecations | Docs | Devs | Not User Facing | Security | Deprecations | Others ] -->
+(必填)从上述选项中，选择并填写 PR 类别
+
+### Description
+<!-- Describe what you’ve done -->
 (必填)请填写 PR 的具体修改内容
 ```
 
 - **【触发条件】** 自动触发。
 - **【注意事项】** 通常 10 秒内检查完成，如遇长时间未更新状态，请编辑一下 PR 描述以重新触发。
+- **【报错解决】** 遇到CheckPRTemplate报错，报错信息中的模板内容与PR模板内容不符合，请copy最新的[PR模板内容](https://raw.githubusercontent.com/PaddlePaddle/Paddle/develop/.github/PULL_REQUEST_TEMPLATE.md);使用最新的PR模板内容更新自己的PR并重新触发CheckPRTemplate任务
 
 ### Linux 平台测试项
 
