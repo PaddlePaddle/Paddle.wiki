@@ -36,6 +36,9 @@ Welcome to PaddlePaddle wiki!
 ## PaddlePaddle 2.6 related
 * [PaddlePaddle 2.6.0 Release Note EN](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-2.%EF%BC%96.0-Release-Note-EN)
 
+## PaddlePaddle 3.0 related
+* [PaddlePaddle 3.0.0-beta0 Release Note CN](https://github.com/PaddlePaddle/Paddle/wiki/PaddlePaddle-3.0.0%E2%80%90beta0-Release-Note-CN)
+
 ## Repository
 * [docs](https://github.com/PaddlePaddle/docs)
 
