@@ -115,9 +115,6 @@ PIR 全面推全并默认开启，支持一键动转静，保证了框架卓越�
 
 ### 性能优化
 
-。 [#70877](https://github.com/PaddlePaddle/Paddle/pull/70877)
-。 [#71407](https://github.com/PaddlePaddle/Paddle/pull/71407)
-
 - 优化动态shape场景性能。 [#68491](https://github.com/PaddlePaddle/Paddle/pull/68491), [#68629](https://github.com/PaddlePaddle/Paddle/pull/68629)
 - 加速PIR执行器执行速度。 [#69513](https://github.com/PaddlePaddle/Paddle/pull/69513)
 - 优化PIR保存和加载性能。 [#69683](https://github.com/PaddlePaddle/Paddle/pull/69683)
