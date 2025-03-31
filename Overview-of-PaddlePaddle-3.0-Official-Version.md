@@ -119,9 +119,6 @@ PIR is fully implemented and enabled by default, supporting one-click transition
 
 ### Performance optimization
 
-. [#70877](https://github.com/PaddlePaddle/Paddle/pull/70877)
-. [#71407](https://github.com/PaddlePaddle/Paddle/pull/71407)
-
 - Optimize the performance of dynamic shape scenarios.  [#68491](https://github.com/PaddlePaddle/Paddle/pull/68491), [#68629](https://github.com/PaddlePaddle/Paddle/pull/68629)
 - Accelerate the execution speed of PIR executor.  [#69513](https://github.com/PaddlePaddle/Paddle/pull/69513)
 - Optimize PIR saving and loading performance.  [#69683](https://github.com/PaddlePaddle/Paddle/pull/69683)
